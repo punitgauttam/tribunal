@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import threading
 import time
 import uuid
@@ -119,8 +120,24 @@ def load_models_config(path: Path | None = None, arrangement: str | None = None)
     )
 
 
+def clean_key(raw: str | None) -> str:
+    """Undo common paste mistakes: whitespace, quotes, a `Bearer ` or `OPENROUTER_API_KEY=` prefix."""
+    key = (raw or "").strip()
+    for prefix in (f"{API_KEY_ENV}=", "Bearer ", "bearer "):
+        if key.startswith(prefix):
+            key = key[len(prefix):].strip()
+    if len(key) >= 2 and key[0] == key[-1] and key[0] in "\"'":
+        key = key[1:-1].strip()
+    return key
+
+
 def api_key_present() -> bool:
-    return bool(os.environ.get(API_KEY_ENV, "").strip())
+    return bool(clean_key(os.environ.get(API_KEY_ENV)))
+
+
+def api_key_shape_ok() -> bool:
+    """True if the key looks like an OpenRouter key (prefix and characters only; reveals nothing else)."""
+    return bool(re.fullmatch(r"sk-or-v1-[A-Za-z0-9]{20,}", clean_key(os.environ.get(API_KEY_ENV))))
 
 
 # --------------------------------------------------------------------------- results
@@ -172,7 +189,7 @@ class ModelClient:
 
     # -- key handling (overridden by the fake client, which needs no key)
     def _get_key(self, api_key: str | None) -> str:
-        key = (api_key or os.environ.get(API_KEY_ENV, "")).strip()
+        key = clean_key(api_key or os.environ.get(API_KEY_ENV))
         if not key:
             raise MissingKeyError(f"{API_KEY_ENV} is not set")
         return key

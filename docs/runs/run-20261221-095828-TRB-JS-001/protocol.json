@@ -1,0 +1,129 @@
+{
+  "run_id": "run-20261221-095828-TRB-JS-001",
+  "case_id": "TRB-JS-001",
+  "status": "FAILED",
+  "error": "advocate(s) failed: Jon Snow, Tyrion Lannister, Daenerys Targaryen, Grey Worm",
+  "arrangement": "single-model",
+  "models": {
+    "jon_snow": "nvidia/nemotron-3.5-super-vl:free",
+    "tyrion_lannister": "nvidia/nemotron-3.5-super-vl:free",
+    "daenerys_targaryen": "nvidia/nemotron-3.5-super-vl:free",
+    "grey_worm": "nvidia/nemotron-3.5-super-vl:free",
+    "judge_a": "nvidia/nemotron-3.5-super-vl:free",
+    "judge_b": "nvidia/nemotron-3.5-super-vl:free",
+    "judge_c": "nvidia/nemotron-3.5-super-vl:free"
+  },
+  "started_at": "2026-12-21T09:58:28+00:00",
+  "finished_at": "2026-12-21T09:58:29+00:00",
+  "charge_sheet": "# Charge sheet — TRB-JS-001: The killing of Daenerys Targaryen\n\n| Field | Case record |\n|---|---|\n| Case ID | TRB-JS-001 |\n| Source | HBO TV series *Game of Thrones*, up to and including Season 8, Episode 6, \"The Iron Throne\" |\n| Defendant | Jon Snow (Aegon Targaryen) |\n| Deceased | Daenerys Targaryen |\n| What happened | After the fall of King's Landing, Jon Snow stabbed Daenerys Targaryen to death in the throne room. He did it on purpose. |\n| Question | Was Jon Snow justified in killing Daenerys Targaryen on purpose? Judge this by what he knew at that moment, and by what he could sensibly expect to happen next. |\n| Allowed verdicts | JUSTIFIED or NOT JUSTIFIED |\n| Type of judgment | The judge decides whether the killing was right, in moral and political terms, and explains why. Real-world criminal law plays no part here. |\n\n## Agreed factual record\n\n1. Daenerys had claimed the Iron Throne. She commanded the dragon Drogon, the Unsullied army, and the Dothraki riders.\n2. The defenses of King's Landing had collapsed, and the bells had rung to signal surrender. Daenerys then kept attacking the city with Drogon. She killed huge numbers of soldiers and ordinary people.\n3. Jon saw the city destroyed and its people killed. He also saw Grey Worm, acting on Daenerys's authority, execute Lannister soldiers who had surrendered.\n4. After the battle, Daenerys gave a public speech. She called the conquest a liberation. She said she planned to free other lands beyond King's Landing in the same way.\n5. Tyrion warned Jon that Daenerys was a danger to others, including Jon's sisters. Jon then asked Daenerys to spare Tyrion and to show mercy to people who opposed her. As Jon understood her answer, she refused.\n6. Jon met Daenerys alone in the throne room. She was not attacking him when he stabbed her. She had no trial and no warning.\n7. Jon loved Daenerys and had sworn loyalty to her. By birth, he also had his own claim to the throne, which competed with hers. He had said many times that he did not want to use it.\n8. Earlier, Daenerys had freed enslaved people. She had also fought the Army of the Dead, and she lost much in that war, both personally and militarily.\n\n## Open questions\n\n- **Urgency:** Was more mass killing close enough, and likely enough, to justify killing Daenerys to prevent it?\n- **Necessity:** Could Jon realistically have stopped her without killing her? He might have arrested or restrained her, negotiated, withdrawn his support, or opposed her in public.\n- **Authority:** Did Jon have any right to kill without a public process? Does it matter that the lawful institutions had collapsed?\n- **Motive:** Why did Jon act? Was it mainly to protect others, because Tyrion persuaded him, out of fear for his family, or for a mix of these reasons?\n- **Proportion:** Was killing one ruler a fair price for the harm it might prevent? Weigh this against the risks it created: a fight over who rules next, revenge, and civil war.\n- **Responsibility:** How much should each of these count: Daenerys's earlier achievements, her recent losses, her orders, her stated plans, and what she was still able to do?\n\n**Note to the judges:** Leave aside the general question of whether Daenerys was a good or evil person. Decide one thing only: was Jon justified in killing her at that moment, based on these facts?",
+  "arguments": [
+    {
+      "advocate": "jon_snow",
+      "name": "Jon Snow",
+      "side": "defence",
+      "title": "The reluctant protector",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "status": "failed",
+      "argument": null,
+      "failure": {
+        "kind": "provider_error",
+        "message": "provider error HTTP 401: Missing Authentication header",
+        "errors": [
+          "provider error HTTP 401: Missing Authentication header"
+        ]
+      }
+    },
+    {
+      "advocate": "tyrion_lannister",
+      "name": "Tyrion Lannister",
+      "side": "defence",
+      "title": "The strategist who weighs outcomes",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "status": "failed",
+      "argument": null,
+      "failure": {
+        "kind": "provider_error",
+        "message": "provider error HTTP 401: Missing Authentication header",
+        "errors": [
+          "provider error HTTP 401: Missing Authentication header"
+        ]
+      }
+    },
+    {
+      "advocate": "daenerys_targaryen",
+      "name": "Daenerys Targaryen",
+      "side": "prosecution",
+      "title": "The betrayed queen",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "status": "failed",
+      "argument": null,
+      "failure": {
+        "kind": "provider_error",
+        "message": "provider error HTTP 401: Missing Authentication header",
+        "errors": [
+          "provider error HTTP 401: Missing Authentication header"
+        ]
+      }
+    },
+    {
+      "advocate": "grey_worm",
+      "name": "Grey Worm",
+      "side": "prosecution",
+      "title": "The soldier who demands justice",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "status": "failed",
+      "argument": null,
+      "failure": {
+        "kind": "provider_error",
+        "message": "provider error HTTP 401: Missing Authentication header",
+        "errors": [
+          "provider error HTTP 401: Missing Authentication header"
+        ]
+      }
+    }
+  ],
+  "rulings": [
+    {
+      "judge": "judge_a",
+      "name": "Judge A",
+      "title": "Duty and Right",
+      "based_on": "Kant",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "status": "failed",
+      "ruling": null,
+      "failure": {
+        "kind": "not_run",
+        "message": "Not run: advocate(s) failed (Jon Snow, Tyrion Lannister, Daenerys Targaryen, Grey Worm).",
+        "errors": []
+      }
+    },
+    {
+      "judge": "judge_b",
+      "name": "Judge B",
+      "title": "Harm and Liberty",
+      "based_on": "Mill",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "status": "failed",
+      "ruling": null,
+      "failure": {
+        "kind": "not_run",
+        "message": "Not run: advocate(s) failed (Jon Snow, Tyrion Lannister, Daenerys Targaryen, Grey Worm).",
+        "errors": []
+      }
+    },
+    {
+      "judge": "judge_c",
+      "name": "Judge C",
+      "title": "Power and Responsibility",
+      "based_on": "Arendt",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "status": "failed",
+      "ruling": null,
+      "failure": {
+        "kind": "not_run",
+        "message": "Not run: advocate(s) failed (Jon Snow, Tyrion Lannister, Daenerys Targaryen, Grey Worm).",
+        "errors": []
+      }
+    }
+  ]
+}

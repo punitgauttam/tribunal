@@ -1,0 +1,69 @@
+{
+  "run_id": "run-20261221-095828-TRB-JS-001",
+  "calls": [
+    {
+      "call_id": "ad8e0d81a962",
+      "role": "jon_snow",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "purpose": "first",
+      "attempt": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 1012,
+      "outcome": "error",
+      "error": "provider error HTTP 401: Missing Authentication header"
+    },
+    {
+      "call_id": "65f37b8df8ba",
+      "role": "tyrion_lannister",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "purpose": "first",
+      "attempt": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 13,
+      "outcome": "error",
+      "error": "provider error HTTP 401: Missing Authentication header"
+    },
+    {
+      "call_id": "e363ce3d2a35",
+      "role": "daenerys_targaryen",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "purpose": "first",
+      "attempt": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 20,
+      "outcome": "error",
+      "error": "provider error HTTP 401: Missing Authentication header"
+    },
+    {
+      "call_id": "89d3db71fb5a",
+      "role": "grey_worm",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "purpose": "first",
+      "attempt": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 13,
+      "outcome": "error",
+      "error": "provider error HTTP 401: Missing Authentication header"
+    }
+  ],
+  "totals": {
+    "calls": 4,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0,
+    "latency_ms": 1058,
+    "wall_time_ms": 1000
+  },
+  "models_used": [
+    "nvidia/nemotron-3.5-super-vl:free"
+  ]
+}

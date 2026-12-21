@@ -237,3 +237,18 @@ def test_call_deadline_stops_a_hanging_provider(tmp_path: Path):
     result = client.complete("judge_a", MSGS)
     assert result.outcome == "error" and "timeout" in result.errors[0]
     assert read_calls(tmp_path)[0]["outcome"] == "error"
+
+
+@pytest.mark.parametrize("raw", ['"sk-or-v1-abc123"', "'sk-or-v1-abc123'", "Bearer sk-or-v1-abc123",
+                                 "OPENROUTER_API_KEY=sk-or-v1-abc123", "  sk-or-v1-abc123\n"])
+def test_clean_key_undoes_paste_mistakes(raw):
+    from tribunal.model_client import clean_key
+    assert clean_key(raw) == "sk-or-v1-abc123"
+
+
+def test_key_shape_check(monkeypatch):
+    from tribunal.model_client import api_key_shape_ok
+    monkeypatch.setenv("OPENROUTER_API_KEY", '"sk-or-v1-' + "a1" * 20 + '"')
+    assert api_key_shape_ok()
+    monkeypatch.setenv("OPENROUTER_API_KEY", "my-key")
+    assert not api_key_shape_ok()

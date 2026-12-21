@@ -24,7 +24,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from tribunal import PROJECT_ROOT, runs_dir
 from tribunal.case_loader import CaseError, list_cases, load_case
-from tribunal.model_client import ConfigError, ModelClient, api_key_present, load_models_config
+from tribunal.model_client import ConfigError, ModelClient, api_key_present, api_key_shape_ok, load_models_config
 from tribunal.protocol import BUDGET_JSON, PROTOCOL_JSON, PROTOCOL_MD, list_runs, load_protocol
 from tribunal.runner import Runner
 
@@ -134,7 +134,8 @@ def create_app(*, client_factory: Callable[[Path], ModelClient] | None = None,
 
     @app.get("/healthz")
     def healthz() -> dict[str, Any]:
-        return {"ok": True, "api_key_configured": key_check()}
+        # booleans only: never any part of the key
+        return {"ok": True, "api_key_configured": key_check(), "api_key_shape_ok": api_key_shape_ok()}
 
     @app.get("/", response_class=HTMLResponse)
     def home(request: Request) -> HTMLResponse:
