@@ -51,4 +51,4 @@ Asked: Turn 3 of `docs/BUILD_PLAN.md` — implement `src/tribunal/model_client.p
 Did: Added `model_client.py`: `load_models_config` (resolves a model for every role), `ModelClient.complete(role, messages, validator=)` which logs every HTTP attempt (outcome `ok` / `invalid_format` / `retry` / `error`), keeps the provider's reason for errors, sends the key only in the Authorization header. `tests/fakes.py` subclasses the client and replaces only `_send`, so tests run the real retry/validation/logging code with no network.
 Checked: `python -m pytest -q` → 66 passed (logging fields, 429 retry then ok, two failures → error, 400 not retried, invalid format, missing key, key absent from request body and calls.jsonl, real config resolves 7 roles, single-client grep check). Live smoke test of one call through the client: `z-ai/glm-5.3:free` and `google/gemma-4-31b-it:free` returned HTTP 429 "temporarily rate-limited upstream"; `nvidia/nemotron-3.5-super-vl:free` and `prime-intellect/intellect-4:free` answered valid JSON.
 Result: accepted
-Commit: <pending>
+Commit: 3d12c6c
