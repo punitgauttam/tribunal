@@ -1,0 +1,28 @@
+# Decisions
+
+Each decision: date, what was decided, why, and what else was considered. Newest at the bottom.
+
+---
+
+### D-001 · 2026-12-21 · The case pack is stored as Markdown files, one per role
+**Decision:** The official asset pack (TRB-JS-001) is transcribed into `case/TRB-JS-001/`: charge sheet, rules, output formats, 4 advocate files, 3 judge files.
+**Why:** Each role's prompt is built from exactly one profile file, so isolation can be checked by reading the prompt builder. Plain text diffs well in git.
+**Considered:** one JSON file for the whole case (harder to read and review).
+
+### D-002 · 2026-12-21 · Python + FastAPI, server-rendered pages
+**Decision:** FastAPI back end, Jinja2 pages, a little vanilla JS for live progress (SSE).
+**Why:** Small surface, one language, easy to test, runs on a free Render web service. A run of 7 calls can take minutes; a long-lived server process avoids serverless time limits.
+**Considered:** Next.js on Vercel (function time limits are a risk for a multi-minute run).
+
+### D-003 · 2026-12-21 · OpenRouter free models, one model to start
+**Decision:** Step 1 of the arrangement: all 7 roles on one free OpenRouter model, set in `config/models.yaml`.
+**Why:** Lowest cost, simplest baseline; later steps (advocates vs judges, then up to 7 models) compare against it.
+**Considered:** paid models from the start (cost).
+
+### D-004 · 2026-12-21 · Structured JSON output, validated, one retry
+**Decision:** Each role answers in JSON matching its format. Invalid output gets one retry with the validation error; then it is FAILED.
+**Why:** The definition of done requires every output to follow the format and failures to be visible.
+
+### D-005 · 2026-12-21 · A judge needs all four arguments
+**Decision:** If any advocate fails, the run stops before the judges.
+**Why:** The pack says each judge gets all four arguments. Ruling on three would be a different trial.

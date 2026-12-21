@@ -1,0 +1,21 @@
+# Model arrangement for each role. All calls go through src/tribunal/model_client.py.
+# Step 1 (current): all 7 roles on one model.
+# Free OpenRouter models end in ":free". Check the current list at
+# https://openrouter.ai/models (filter: free) and record every change in docs/DECISIONS.md.
+
+arrangement: single-model
+default_model: "REPLACE_WITH_A_FREE_OPENROUTER_MODEL_ID"
+
+roles:
+  jon_snow: default
+  tyrion_lannister: default
+  daenerys_targaryen: default
+  grey_worm: default
+  judge_a: default
+  judge_b: default
+  judge_c: default
+
+settings:
+  temperature: 0.4
+  timeout_seconds: 90
+  max_retries: 1

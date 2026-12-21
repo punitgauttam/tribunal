@@ -1,0 +1,22 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# Run output (evidence runs are copied to docs/runs/ on purpose)
+/runs/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Local agent settings (not part of the project record)
+CLAUDE.md
+.claude/
