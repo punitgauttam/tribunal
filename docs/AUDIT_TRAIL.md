@@ -24,4 +24,4 @@ Asked: —
 Did: Added `docs/SPECIFICATION.md`, `AGENTS.md`, `docs/DECISIONS.md`, `docs/BUILD_PLAN.md`, the TRB-JS-001 case files, `.gitignore`, `.env.example`, `requirements.txt`.
 Checked: Case files compared line by line with the course asset pack (version 1.0).
 Result: accepted
-Commit: <fill in after the first commit>
+Commit: e850c42
