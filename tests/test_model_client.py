@@ -199,3 +199,17 @@ def test_unknown_arrangement(tmp_path: Path):
     path.write_text(ARRANGED.format(which="nope", grey="default"), encoding="utf-8")
     with pytest.raises(ConfigError, match="arrangement"):
         load_models_config(path)
+
+
+def test_arrangement_override(tmp_path: Path):
+    path = tmp_path / "models.yaml"
+    path.write_text(ARRANGED.format(which="single-model", grey="default"), encoding="utf-8")
+    cfg = load_models_config(path, arrangement="split")
+    assert cfg.arrangement == "split" and cfg.roles["judge_b"] == "vendor/two:free"
+
+
+def test_real_config_split_uses_two_models():
+    cfg = load_models_config(arrangement="split")
+    advocates = {cfg.roles[r] for r in ("jon_snow", "tyrion_lannister", "daenerys_targaryen", "grey_worm")}
+    judges = {cfg.roles[r] for r in ("judge_a", "judge_b", "judge_c")}
+    assert len(advocates) == 1 and len(judges) == 1 and advocates != judges

@@ -74,12 +74,13 @@ def _resolve(value: Any, default_model: str, aliases: dict[str, str]) -> str:
     return aliases.get(value, value)
 
 
-def load_models_config(path: Path | None = None) -> ModelsConfig:
+def load_models_config(path: Path | None = None, arrangement: str | None = None) -> ModelsConfig:
     """Read config/models.yaml and resolve the model for every role.
 
     `arrangement` names an entry under `arrangements:`; each arrangement gives a
     model for `advocates` and `judges` (spec §5 steps 1–2). Per-role entries under
     `roles:` that are not "default" override the arrangement (step 3).
+    `arrangement`, if given, overrides the file's `arrangement` key (CLI `--arrangement`).
     """
     path = path or CONFIG_PATH
     try:
@@ -91,7 +92,7 @@ def load_models_config(path: Path | None = None) -> ModelsConfig:
     if "/" not in default_model:
         raise ConfigError("default_model must be an OpenRouter model ID such as 'vendor/model:free'")
     aliases = {str(k): str(v) for k, v in (raw.get("models") or {}).items()}
-    arrangement = str(raw.get("arrangement") or "single-model")
+    arrangement = str(arrangement or raw.get("arrangement") or "single-model")
     arrangements = raw.get("arrangements") or {}
     if arrangements and arrangement not in arrangements:
         raise ConfigError(f"arrangement '{arrangement}' is not defined under 'arrangements'")

@@ -9,7 +9,7 @@ from dotenv import load_dotenv
 
 from tribunal import PROJECT_ROOT, runs_dir
 from tribunal.case_loader import list_cases
-from tribunal.model_client import api_key_present
+from tribunal.model_client import ConfigError, ModelClient, api_key_present, load_models_config
 from tribunal.protocol import list_runs
 from tribunal.runner import COMPLETE, Runner
 
@@ -22,12 +22,19 @@ def _print_event(event: dict) -> None:
         print(f"Run {event['run_id']} started", flush=True)
 
 
-def cmd_run(case_id: str) -> int:
+def cmd_run(case_id: str, arrangement: str | None = None) -> int:
     if not api_key_present():
         print("error: OPENROUTER_API_KEY is not set (put it in .env or the environment). No run started.",
               file=sys.stderr)
         return 2
-    result = Runner(case_id, on_event=_print_event).run()
+    try:
+        config = load_models_config(arrangement=arrangement)
+    except ConfigError as exc:
+        print(f"error: {exc}. No run started.", file=sys.stderr)
+        return 2
+    print(f"Arrangement: {config.arrangement}")
+    result = Runner(case_id, on_event=_print_event,
+                    client_factory=lambda run_dir: ModelClient(run_dir, config=config)).run()
     print(f"Status: {result.status}" + (f" — {result.error}" if result.error else ""))
     print(f"Files:  {result.run_dir}")
     return 0 if result.status == COMPLETE else 1
@@ -49,9 +56,10 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     run = sub.add_parser("run", help="run a case once")
     run.add_argument("case_id", help="case folder under case/, e.g. TRB-JS-001")
+    run.add_argument("--arrangement", help="override `arrangement` in config/models.yaml, e.g. split")
     sub.add_parser("list", help="list cases and earlier runs")
     args = parser.parse_args(argv)
-    return cmd_run(args.case_id) if args.command == "run" else cmd_list()
+    return cmd_run(args.case_id, args.arrangement) if args.command == "run" else cmd_list()
 
 
 if __name__ == "__main__":
