@@ -28,6 +28,7 @@ from tribunal.formats import (
     validate_judge,
 )
 from tribunal.model_client import INVALID_FORMAT, OK, CallResult, MissingKeyError, ModelClient
+from tribunal.protocol import write_run
 from tribunal.prompts import advocate_messages, format_retry_messages, judge_messages
 
 COMPLETE, PARTIAL, FAILED, RUNNING = "COMPLETE", "PARTIAL", "FAILED", "RUNNING"
@@ -72,6 +73,7 @@ class RunResult:
     started_at: str = ""
     finished_at: str | None = None
     error: str | None = None
+    charge_sheet: str | None = None
     advocates: list[RoleRecord] = field(default_factory=list)
     judges: list[RoleRecord] = field(default_factory=list)
 
@@ -174,7 +176,13 @@ class Runner:
         return self.result
 
     def _finish(self) -> None:
-        """Hook for writing output files (protocol.py)."""
+        """Write protocol.json, protocol.md, budget.json and the history index (spec §6)."""
+        try:
+            write_run(self.result)
+        except Exception as exc:  # the files are the record: failing to write them is a failed run
+            self.result.status = FAILED
+            self.result.error = f"could not write run files: {type(exc).__name__}: {exc}"
+            (self.run_dir / "error.txt").write_text(traceback.format_exc(), encoding="utf-8")
 
     def _run(self) -> None:
         try:
@@ -198,6 +206,7 @@ class Runner:
 
     def _run_case(self, case: Case, client: ModelClient) -> None:
         self.result.arrangement = client.config.arrangement
+        self.result.charge_sheet = case.charge_sheet
         self.result.advocates = [_record(a) for a in case.advocates]
         self.result.judges = [_record(j) for j in case.judges]
         for rec in self.result.advocates + self.result.judges:

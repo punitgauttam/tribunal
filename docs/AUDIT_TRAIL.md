@@ -61,3 +61,12 @@ Did: `prompts.py`: advocate prompt = rules + own profile + advocate format (+ JS
 Checked: `python -m pytest -q` → 78 passed. New tests: complete run (7 calls logged), no advocate prompt contains any tagged output, no judge prompt contains another judge's tagged ruling while each contains all four arguments, rules in every prompt, garbage → FAILED with judges never called, format retry recovers, one bad judge → PARTIAL, all judges 503 → FAILED, one advocate 429 → FAILED before judges, invalid case / path-traversal ID → FAILED with no client created.
 Result: accepted
 Commit: e6acbaa
+
+### T-05 · 2026-12-21 · Protocol and budget files, CLI
+Spec: §6
+Agent: Claude Code (Claude Opus 5.5)
+Asked: Turn 5 of `docs/BUILD_PLAN.md` — implement `src/tribunal/protocol.py` writing `protocol.json`, `protocol.md` and `budget.json` into `runs/<run_id>/`, rulings shown separately with no field or sentence combining verdicts, budget totals equal to the sum of calls in calls.jsonl; add the CLI `python -m tribunal run TRB-JS-001`; add tests.
+Did: `protocol.py` builds protocol.json (status, arrangement, models, charge sheet, 4 arguments, 3 rulings each with `ruling` or `failure`), protocol.md (charge sheet → arguments by side → the three rulings as three equal columns → budget table → closing line), budget.json built only from calls.jsonl, and the SQLite history index `runs/index.db`. The runner writes them at the end of every run, including failed ones. `__main__.py` adds `run <CASE_ID>` and `list`; it loads `.env` with python-dotenv and refuses to start without a key.
+Checked: `python -m pytest -q` → 87 passed. New tests: four files written; protocol keys fixed and no key/line matches majority/tally/consensus/score/"2 of 3"/"2-1"; verdicts appear once per column; budget totals equal the sums over calls.jsonl with a 429 retry and a format retry in the mix (9 calls); FAILED run shows failure cards and no verdict; history index; CLI without key exits 2. The real run is recorded under Step 3 (R-01) after T-07.
+Result: accepted
+Commit: <pending>
