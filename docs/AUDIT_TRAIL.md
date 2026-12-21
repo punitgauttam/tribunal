@@ -88,4 +88,4 @@ Did: Added `render.yaml` (free Python web service, build `pip install -r require
 Checked: `python -m pytest -q` → 104 passed. Manual: fresh `git clone` (no `.env`) started with the exact start command and the key unset → `/healthz` `{"ok":true,"api_key_configured":false}`, home shows "No API key configured", `POST /run` → 503 and no run, `/history` "No runs yet.", case view and CSS 200.
 Deployed URL: recorded below once Render is live.
 Result: accepted
-Commit: <pending>
+Commit: 6a2b27e
