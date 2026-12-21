@@ -34,3 +34,12 @@ Did: Added `case_loader.py` (`Case`/`Profile` dataclasses, `load_case`, `list_ca
 Checked: `python -m pytest -q` → 16 passed (real case, copy, missing folder, bad IDs, missing rules, 3 advocates, unbalanced sides, 4 judges, no front matter, bad side, duplicate IDs, CRLF files).
 Result: accepted
 Commit: 097cc59
+
+### T-02 · 2026-12-21 · Output formats
+Spec: §4 steps 3 and 6
+Agent: Claude Code (Claude Opus 5.5)
+Asked: Turn 2 of `docs/BUILD_PLAN.md` — implement `src/tribunal/formats.py` with JSON schemas and validators for advocate output (position, argument with exactly 3 points, strongest_point_against, doubt, closing ≤ 120 words) and judge output (verdict exactly "JUSTIFIED"/"NOT JUSTIFIED", main_principle, reasons ≥ 2, strongest_objection, doubt), returning human-readable errors; add `tests/test_formats.py`.
+Did: Added `formats.py` (`ADVOCATE_SCHEMA`, `JUDGE_SCHEMA`, `parse_json_output` that only tolerates a ```json fence, `validate_advocate`, `validate_judge`, `clean_*` that keep only the format's fields so no extra field such as a tally can leak into the protocol). Each argument point and each reason carries its own `facts`; objections carry `objection` + `answer`. Added `tests/samples.py` and `tests/test_formats.py`.
+Checked: `python -m pytest -q` → 53 passed (missing fields, closing 121 vs 120 words, 0/2/4 points, 9 near-miss verdicts such as "justified", " JUSTIFIED", "PARTLY JUSTIFIED", 1 reason, garbage JSON).
+Result: accepted
+Commit: <pending>
