@@ -1,0 +1,157 @@
+import json
+import re
+from pathlib import Path
+
+import pytest
+
+from tests.fakes import FakeModelClient, HTTPFailure, NetworkFailure, fake_config
+from tribunal import PROJECT_ROOT
+from tribunal.formats import parse_json_output, validate_judge
+from tribunal.model_client import (
+    ConfigError,
+    MissingKeyError,
+    ModelClient,
+    load_models_config,
+    read_calls,
+)
+
+MSGS = [{"role": "system", "content": "sys"}, {"role": "user", "content": "hello"}]
+BUDGET_FIELDS = {"model", "role", "prompt_tokens", "completion_tokens", "cost_usd", "latency_ms", "outcome"}
+
+
+def judge_validator(text):
+    data, errors = parse_json_output(text)
+    return errors or validate_judge(data)
+
+
+def test_ok_call_is_logged(tmp_path: Path):
+    client = FakeModelClient(tmp_path / "run-x")
+    result = client.complete("judge_a", MSGS, validator=judge_validator)
+    assert result.ok and result.text
+    calls = read_calls(tmp_path / "run-x")
+    assert len(calls) == 1
+    rec = calls[0]
+    assert BUDGET_FIELDS <= rec.keys()
+    assert rec["role"] == "judge_a" and rec["model"] == "fake/model:free" and rec["outcome"] == "ok"
+    assert rec["request"]["messages"] == MSGS
+    assert rec["response_text"] == result.text
+    assert rec["run_id"] == "run-x"
+    assert rec["request"]["response_format"] == {"type": "json_object"}
+
+
+def test_retry_once_on_429_then_ok(tmp_path: Path):
+    client = FakeModelClient(tmp_path, responder=lambda r, m, n: HTTPFailure(429) if n == 1 else '{"a": 1}')
+    result = client.complete("jon_snow", MSGS)
+    assert result.ok
+    assert [c["outcome"] for c in read_calls(tmp_path)] == ["retry", "ok"]
+
+
+@pytest.mark.parametrize("failure", [HTTPFailure(503), HTTPFailure(429), NetworkFailure()])
+def test_two_failures_is_error(tmp_path: Path, failure):
+    client = FakeModelClient(tmp_path, responder=lambda r, m, n: failure)
+    result = client.complete("jon_snow", MSGS)
+    assert result.outcome == "error" and result.text is None and result.errors
+    assert [c["outcome"] for c in read_calls(tmp_path)] == ["retry", "error"]
+
+
+def test_provider_reason_is_kept(tmp_path: Path):
+    client = FakeModelClient(tmp_path, responder=lambda r, m, n: HTTPFailure(429))
+    client._send_orig = client._send
+
+    def send(payload, *, role):
+        sent = client._send_orig(payload, role=role)
+        sent.body["error"]["metadata"] = {"raw": "model is temporarily rate-limited upstream"}
+        return sent
+
+    client._send = send
+    result = client.complete("jon_snow", MSGS)
+    assert "rate-limited upstream" in result.errors[0]
+
+
+def test_400_is_not_retried(tmp_path: Path):
+    client = FakeModelClient(tmp_path, responder=lambda r, m, n: HTTPFailure(400, "bad model"))
+    result = client.complete("jon_snow", MSGS)
+    assert result.outcome == "error" and "400" in result.errors[0]
+    assert len(read_calls(tmp_path)) == 1
+
+
+def test_invalid_format_outcome(tmp_path: Path):
+    client = FakeModelClient(tmp_path, responder=lambda r, m, n: "I think he was right.")
+    result = client.complete("judge_a", MSGS, validator=judge_validator)
+    assert result.outcome == "invalid_format" and result.errors
+    rec = read_calls(tmp_path)[0]
+    assert rec["outcome"] == "invalid_format" and rec["validation_errors"]
+
+
+def test_missing_key_raises(tmp_path: Path, monkeypatch):
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    with pytest.raises(MissingKeyError):
+        ModelClient(tmp_path, config=fake_config())
+
+
+class _StubResponse:
+    status_code = 200
+
+    def json(self):
+        return {"model": "fake/model:free", "choices": [{"message": {"content": "{}"}}],
+                "usage": {"prompt_tokens": 3, "completion_tokens": 2, "cost": 0}}
+
+
+class _StubHTTP:
+    def __init__(self):
+        self.calls = []
+
+    def post(self, url, json, headers):
+        self.calls.append((url, json, headers))
+        return _StubResponse()
+
+    def close(self):
+        pass
+
+
+def test_real_send_uses_header_and_never_logs_key(tmp_path: Path):
+    secret = "sk-or-v1-THIS-IS-A-TEST-SECRET"
+    client = ModelClient(tmp_path, config=fake_config(), api_key=secret)
+    stub = _StubHTTP()
+    client._http = stub
+    assert client.complete("judge_c", MSGS).ok
+    url, body, headers = stub.calls[0]
+    assert url == "https://openrouter.ai/api/v1/chat/completions"
+    assert headers["Authorization"] == f"Bearer {secret}"
+    assert secret not in json.dumps(body)
+    assert secret not in (tmp_path / "calls.jsonl").read_text(encoding="utf-8")
+
+
+def test_real_config_resolves_every_role():
+    cfg = load_models_config()
+    assert set(cfg.roles) == {"jon_snow", "tyrion_lannister", "daenerys_targaryen", "grey_worm",
+                              "judge_a", "judge_b", "judge_c"}
+    for model in cfg.roles.values():
+        assert model.endswith(":free")
+
+
+def test_bad_config(tmp_path: Path):
+    path = tmp_path / "models.yaml"
+    path.write_text("default_model: REPLACE_ME\n", encoding="utf-8")
+    with pytest.raises(ConfigError):
+        load_models_config(path)
+
+
+def _python_files():
+    for base in ("src", "tests"):
+        for path in (PROJECT_ROOT / base).rglob("*.py"):
+            yield path
+
+
+def test_single_model_client():
+    """No file other than model_client.py references openrouter.ai or imports httpx (spec §9)."""
+    offenders = []
+    this_file = Path(__file__).resolve()
+    for path in _python_files():
+        if path.name == "model_client.py" or path.resolve() == this_file:
+            continue
+        text = path.read_text(encoding="utf-8")
+        if "openrouter.ai" in text or re.search(r"^\s*(import|from)\s+(httpx|requests|openai|aiohttp)\b",
+                                                 text, re.MULTILINE):
+            offenders.append(str(path.relative_to(PROJECT_ROOT)))
+    assert offenders == []

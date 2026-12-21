@@ -43,3 +43,12 @@ Did: Added `formats.py` (`ADVOCATE_SCHEMA`, `JUDGE_SCHEMA`, `parse_json_output` 
 Checked: `python -m pytest -q` → 53 passed (missing fields, closing 121 vs 120 words, 0/2/4 points, 9 near-miss verdicts such as "justified", " JUSTIFIED", "PARTLY JUSTIFIED", 1 reason, garbage JSON).
 Result: accepted
 Commit: 38c739e
+
+### T-03 · 2026-12-21 · The one model client
+Spec: §5, §6
+Agent: Claude Code (Claude Opus 5.5)
+Asked: Turn 3 of `docs/BUILD_PLAN.md` — implement `src/tribunal/model_client.py` (one `ModelClient`, OpenRouter chat completions via httpx, key from the environment, JSON output, 90 s timeout, one retry on network error/429/5xx, one line per call in `runs/<run_id>/calls.jsonl` with model, role, tokens, cost, latency, outcome, raw messages and response, never log the key, model per role from `config/models.yaml`); add `tests/fakes.py` (`FakeModelClient`) and a test that no other file references openrouter.ai or imports httpx.
+Did: Added `model_client.py`: `load_models_config` (resolves a model for every role), `ModelClient.complete(role, messages, validator=)` which logs every HTTP attempt (outcome `ok` / `invalid_format` / `retry` / `error`), keeps the provider's reason for errors, sends the key only in the Authorization header. `tests/fakes.py` subclasses the client and replaces only `_send`, so tests run the real retry/validation/logging code with no network.
+Checked: `python -m pytest -q` → 66 passed (logging fields, 429 retry then ok, two failures → error, 400 not retried, invalid format, missing key, key absent from request body and calls.jsonl, real config resolves 7 roles, single-client grep check). Live smoke test of one call through the client: `z-ai/glm-5.3:free` and `google/gemma-4-31b-it:free` returned HTTP 429 "temporarily rate-limited upstream"; `nvidia/nemotron-3.5-super-vl:free` and `prime-intellect/intellect-4:free` answered valid JSON.
+Result: accepted
+Commit: <pending>
