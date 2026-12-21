@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}History · Tribunal{% endblock %}
+{% block content %}
+<h1>History</h1>
+{% if runs %}
+<div class="card table-wrap">
+<table class="history">
+  <thead><tr><th>Run</th><th>Case</th><th>Status</th><th>Date (UTC)</th><th>Total cost</th></tr></thead>
+  <tbody>
+  {% for r in runs %}
+  <tr>
+    <td><a href="/runs/{{ r.run_id }}">{{ r.run_id }}</a></td>
+    <td>{{ r.case_id }}</td>
+    <td><span class="pill pill-{{ r.status | lower }}">{{ r.status }}</span></td>
+    <td>{{ (r.started_at or "")[:19] | replace("T", " ") }}</td>
+    <td>${{ "%.6f" | format(r.total_cost_usd or 0) }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="card empty">No runs yet.</p>
+{% endif %}
+{% endblock %}

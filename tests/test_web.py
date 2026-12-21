@@ -1,0 +1,171 @@
+import json
+import re
+import threading
+import time
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+
+from tests.fakes import FakeModelClient, default_responder
+from tests.samples import judge_output
+from tribunal.web.app import create_app
+
+CASE = "TRB-JS-001"
+COMBINING = re.compile(r"majority|tally|unanim|consensus|combined verdict|overall verdict|score|"
+                       r"\b[0-3] of 3\b|[0-3]\s*[-–]\s*[0-3] (split|ruling|decision)", re.IGNORECASE)
+
+
+def make(tmp_path: Path, responder=default_responder, key=True):
+    app = create_app(client_factory=lambda d: FakeModelClient(d, responder=responder), runs_base=tmp_path,
+                     key_check=lambda: key)
+    return app, TestClient(app)
+
+
+def wait_done(app, run_id: str, timeout: float = 10.0):
+    live = app.state.manager.get(run_id)
+    end = time.time() + timeout
+    while not live.done and time.time() < end:
+        time.sleep(0.02)
+    assert live.done
+
+
+def start_run(app, client) -> str:
+    resp = client.post("/run", data={"case_id": CASE}, follow_redirects=False)
+    assert resp.status_code == 303, resp.text
+    match = re.match(r"^/runs/(run-[^/]+)/live$", resp.headers["location"])
+    assert match
+    return match.group(1)
+
+
+def visible_text(html: str) -> str:
+    html = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", html, flags=re.DOTALL)
+    return re.sub(r"<[^>]+>", " ", html)
+
+
+def test_home(tmp_path):
+    _, client = make(tmp_path)
+    html = client.get("/").text
+    assert "Four advocates argue. Three judges rule alone. You decide." in html
+    assert f'<option value="{CASE}" selected>' in html
+    assert "Run tribunal" in html and "disabled" not in html.split("Run tribunal")[0].split("<button")[-1]
+
+
+def test_case_view_shows_everything_sent(tmp_path):
+    _, client = make(tmp_path)
+    html = client.get(f"/case/{CASE}").text
+    for name in ("Jon Snow", "Tyrion Lannister", "Daenerys Targaryen", "Grey Worm", "Judge A", "Judge B",
+                 "Judge C", "Duty and Right", "Harm and Liberty", "Power and Responsibility"):
+        assert name in html
+    assert "Agreed factual record" in html and "What counts as evidence" in html
+
+
+def test_unknown_case(tmp_path):
+    _, client = make(tmp_path)
+    assert client.get("/case/NOPE-1").status_code == 404
+
+
+def test_no_key_error_page_and_no_run(tmp_path):
+    _, client = make(tmp_path, key=False)
+    home = client.get("/").text
+    assert "No API key configured" in home
+    resp = client.post("/run", data={"case_id": CASE}, follow_redirects=False)
+    assert resp.status_code == 503 and "No API key configured" in resp.text
+    assert not any(p.name.startswith("run-") for p in tmp_path.iterdir())
+
+
+def test_complete_run_flow(tmp_path):
+    app, client = make(tmp_path)
+    run_id = start_run(app, client)
+    live_html = client.get(f"/runs/{run_id}/live").text
+    assert live_html.count('class="role-row"') == 7 and "/static/live.js" in live_html
+    wait_done(app, run_id)
+
+    stream = client.get(f"/runs/{run_id}/events").text
+    events = [json.loads(line[6:]) for line in stream.splitlines() if line.startswith("data: ")]
+    roles_done = {e["role"] for e in events if e["type"] == "role" and e["status"] == "done"}
+    assert len(roles_done) == 7 and events[-1]["type"] == "done" and events[-1]["status"] == "COMPLETE"
+
+    html = client.get(f"/runs/{run_id}").text
+    assert "banner-complete" in html
+    assert html.count('class="card ruling"') == 3
+    assert html.count('class="verdict"') == 3
+    order = [html.index(f'data-judge="{j}"') for j in ("judge_a", "judge_b", "judge_c")]
+    assert order == sorted(order)
+    assert html.index("Defence") < html.index("Prosecution")
+    assert "The judges have ruled. The judgment is yours." in html
+    assert not COMBINING.search(visible_text(html))
+    for name in ("protocol.md", "budget.json"):
+        assert f"/runs/{run_id}/{name}" in html
+        assert client.get(f"/runs/{run_id}/{name}").status_code == 200
+
+
+def test_failed_run_is_shown_as_failure(tmp_path):
+    app, client = make(tmp_path, responder=lambda r, m, n: "no json here")
+    run_id = start_run(app, client)
+    wait_done(app, run_id)
+    html = client.get(f"/runs/{run_id}").text
+    assert "banner-failed" in html and "It produced no verdict" in html
+    assert 'class="verdict"' not in html
+    assert html.count('class="failure-card"') == 7  # 4 advocates + 3 judges not run
+    assert "The judges have ruled" not in html
+    text = visible_text(html).replace("JUSTIFIED or NOT JUSTIFIED", "")
+    assert "JUSTIFIED" not in text
+
+
+def test_partial_run_shows_failure_card_in_place(tmp_path):
+    def responder(role, messages, n):
+        return json.dumps(judge_output(verdict="BOTH")) if role == "judge_b" else default_responder(role, messages, n)
+
+    app, client = make(tmp_path, responder=responder)
+    run_id = start_run(app, client)
+    wait_done(app, run_id)
+    html = client.get(f"/runs/{run_id}").text
+    assert "banner-partial" in html
+    assert html.count('class="verdict"') == 2 and html.count('class="failure-card"') == 1
+    b = html.split('data-judge="judge_b"')[1].split("</article>")[0]
+    assert "FAILED — Judge B" in b and "invalid format" in b
+
+
+def test_second_run_is_refused_while_running(tmp_path):
+    gate = threading.Event()
+
+    def slow(role, messages, n):
+        gate.wait(5)
+        return default_responder(role, messages, n)
+
+    app, client = make(tmp_path, responder=slow)
+    run_id = start_run(app, client)
+    assert "disabled" in client.get("/").text.split("Run tribunal")[0].split("<button")[-1]
+    second = client.post("/run", data={"case_id": CASE}, follow_redirects=False)
+    assert second.status_code == 409 and "already in progress" in second.text
+    assert client.get(f"/runs/{run_id}", follow_redirects=False).status_code == 303
+    gate.set()
+    wait_done(app, run_id)
+    assert len([p for p in tmp_path.iterdir() if p.name.startswith("run-")]) == 1
+
+
+def test_history(tmp_path):
+    app, client = make(tmp_path)
+    assert "No runs yet." in client.get("/history").text
+    run_id = start_run(app, client)
+    wait_done(app, run_id)
+    html = client.get("/history").text
+    assert run_id in html and "COMPLETE" in html and "$" in html
+
+
+@pytest.mark.parametrize("path", ["/runs/nope", "/runs/../../etc/live", "/runs/run-20261221-000000-X/secret.txt",
+                                  "/runs/run-20261221-000000-X/protocol.md"])
+def test_bad_paths_are_404(tmp_path, path):
+    _, client = make(tmp_path)
+    assert client.get(path).status_code == 404
+
+
+def test_module_app_starts_without_key(monkeypatch):
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    import tribunal.web.app as web
+    monkeypatch.setattr(web, "load_dotenv", lambda *a, **k: None)
+    app = web.create_app()
+    client = TestClient(app)
+    assert client.get("/healthz").json()["api_key_configured"] is False
+    assert "No API key configured" in client.get("/").text

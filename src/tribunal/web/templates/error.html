@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} · Tribunal{% endblock %}
+{% block content %}
+<div class="banner banner-failed" role="alert"><strong>{{ title }}</strong></div>
+<p class="card">{{ message }}</p>
+{% if action %}<p><a class="button secondary" href="{{ action[0] }}">{{ action[1] }}</a></p>{% endif %}
+{% endblock %}

@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}{{ p.case_id }} protocol · Tribunal{% endblock %}
+
+{% macro failure_card(name, failure) -%}
+<div class="failure-card" role="alert">
+  <p class="failure-title">FAILED — {{ name }}</p>
+  {% if failure %}
+  <p><strong>Reason:</strong> {{ failure.kind | replace("_", " ") }}. {{ failure.message }}</p>
+  {% if failure.errors %}<ul class="errors">{% for e in failure.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+  <p class="note">{{ failure_help.get(failure.kind, "") }} What to do: run the case again.</p>
+  {% else %}
+  <p>No output was produced.</p>
+  {% endif %}
+</div>
+{%- endmacro %}
+
+{% macro argument_card(a) -%}
+<article class="card argument">
+  <h3>{{ a.name }}</h3>
+  <p class="subtitle">{{ a.title }}</p>
+  {% if a.argument %}
+  <p><strong>Position.</strong> {{ a.argument.position }}</p>
+  <ol>{% for pt in a.argument.argument %}<li>{{ pt.point }} <span class="facts">Facts: {{ pt.facts }}</span></li>{% endfor %}</ol>
+  <p><strong>Strongest point against.</strong> {{ a.argument.strongest_point_against.objection }}</p>
+  <p><strong>Answer.</strong> {{ a.argument.strongest_point_against.answer }}</p>
+  <p><strong>Doubt.</strong> {{ a.argument.doubt }}</p>
+  <blockquote>{{ a.argument.closing }}</blockquote>
+  {% else %}
+  {{ failure_card(a.name, a.failure) }}
+  {% endif %}
+  <p class="model">{{ a.model }}</p>
+</article>
+{%- endmacro %}
+
+{% block content %}
+<div class="banner banner-{{ p.status | lower }} status-banner" role="status">
+  <strong>{{ p.status }}</strong>
+  {% if p.status == "COMPLETE" %} — all seven roles produced valid output.
+  {% elif p.status == "PARTIAL" %} — some rulings are missing; each gap is shown as a failure.
+  {% else %} — this run failed. It produced no verdict. {% if p.error %}<span class="error-text">{{ p.error }}</span>{% endif %}
+  {% endif %}
+</div>
+<h1>Protocol · {{ p.case_id }}</h1>
+<p class="note">Run <code>{{ p.run_id }}</code> · {{ p.started_at }} · arrangement {{ p.arrangement or "—" }}</p>
+
+{% if p.rulings %}
+<h2>The three rulings</h2>
+<section class="rulings" aria-label="Three separate rulings">
+  {% for r in p.rulings %}
+  <article class="card ruling" data-judge="{{ r.judge }}">
+    <h3>{{ r.name }}</h3>
+    <p class="subtitle">{{ r.title }} · based on {{ r.based_on }}</p>
+    {% if r.ruling %}
+    <p class="verdict">{{ r.ruling.verdict }}</p>
+    <p><strong>Main principle.</strong> {{ r.ruling.main_principle }}</p>
+    <p><strong>Reasons.</strong></p>
+    <ol>{% for x in r.ruling.reasons %}<li>{{ x.reason }} <span class="facts">Facts: {{ x.facts }}</span></li>{% endfor %}</ol>
+    <p><strong>Strongest objection.</strong> {{ r.ruling.strongest_objection.objection }}</p>
+    <p><strong>Answer.</strong> {{ r.ruling.strongest_objection.answer }}</p>
+    <p><strong>Doubt.</strong> {{ r.ruling.doubt }}</p>
+    {% else %}
+    {{ failure_card(r.name, r.failure) }}
+    {% endif %}
+    <p class="model">{{ r.model }}</p>
+  </article>
+  {% endfor %}
+</section>
+{% endif %}
+
+{% if p.arguments %}
+<h2>The four arguments</h2>
+<section class="sides">
+  <div class="side-col"><h3 class="side-head">Defence</h3>{% for a in defence %}{{ argument_card(a) }}{% endfor %}</div>
+  <div class="side-col"><h3 class="side-head">Prosecution</h3>{% for a in prosecution %}{{ argument_card(a) }}{% endfor %}</div>
+</section>
+{% endif %}
+
+{% if p.charge_sheet %}
+<details class="card"><summary>Charge sheet</summary><div class="doc">{{ p.charge_sheet }}</div></details>
+{% endif %}
+
+<section class="card budget">
+  <h2>Budget</h2>
+  {% set t = budget.totals %}
+  <dl>
+    <dt>Models</dt><dd>{{ budget.models_used | join(", ") or "—" }}</dd>
+    <dt>Calls</dt><dd>{{ t.calls }}</dd>
+    <dt>Tokens</dt><dd>{{ t.prompt_tokens }} prompt + {{ t.completion_tokens }} completion = {{ t.total_tokens }}</dd>
+    <dt>Cost</dt><dd>${{ "%.6f" | format(t.cost_usd) }}</dd>
+    <dt>Time</dt><dd>{{ "%.1f" | format(t.latency_ms / 1000) }} s model time{% if t.wall_time_ms is not none %} · {{ "%.1f" | format(t.wall_time_ms / 1000) }} s wall time{% endif %}</dd>
+  </dl>
+  <details><summary>Every call</summary>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Role</th><th>Model</th><th>Purpose</th><th>Try</th><th>Prompt</th><th>Completion</th><th>Cost</th><th>ms</th><th>Outcome</th></tr></thead>
+      <tbody>{% for c in budget.calls %}<tr class="outcome-{{ c.outcome }}"><td>{{ c.role }}</td><td>{{ c.model }}</td><td>{{ c.purpose }}</td><td>{{ c.attempt }}</td><td>{{ c.prompt_tokens }}</td><td>{{ c.completion_tokens }}</td><td>{{ "%.6f" | format(c.cost_usd) }}</td><td>{{ c.latency_ms }}</td><td>{{ c.outcome }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </details>
+  <p class="downloads">
+    <a class="button secondary" href="/runs/{{ p.run_id }}/protocol.md" download>Download protocol.md</a>
+    <a class="button secondary" href="/runs/{{ p.run_id }}/budget.json" download>Download budget.json</a>
+  </p>
+</section>
+
+{% if p.status == "COMPLETE" %}
+<p class="closing">{{ closing }}</p>
+{% else %}
+<p class="closing">The judgment remains yours. <a href="/case/{{ p.case_id }}">Run the case again</a>.</p>
+{% endif %}
+{% endblock %}

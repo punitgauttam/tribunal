@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>The Tribunal</h1>
+  <p class="tagline">{{ tagline }}</p>
+</section>
+
+{% if cases %}
+<form class="card run-form" method="post" action="/run">
+  <label for="case_id">Case</label>
+  <select id="case_id" name="case_id">
+    {% for c in cases %}<option value="{{ c }}" {% if c == default_case %}selected{% endif %}>{{ c }}</option>{% endfor %}
+  </select>
+  <div class="actions">
+    <a class="button secondary" id="view-case" href="/case/{{ default_case }}">Read the case first</a>
+    <button type="submit" {% if busy or not key_ok %}disabled{% endif %}>Run tribunal</button>
+  </div>
+  {% if busy %}
+  <p class="note">A run is in progress. <a href="/runs/{{ busy.run_id }}/live">Watch it</a>. A new run can start when it ends.</p>
+  {% endif %}
+</form>
+{% else %}
+<p class="card">No cases found.</p>
+{% endif %}
+
+<section class="card explain">
+  <h2>How a run works</h2>
+  <ol>
+    <li>Four advocates (two defence, two prosecution) each argue alone from the same charge sheet.</li>
+    <li>Three judges each read the charge sheet and all four arguments, and rule alone.</li>
+    <li>No judge sees another judge's ruling. The three rulings are shown side by side, never combined.</li>
+  </ol>
+  <p>A run takes a few minutes on free models. A run that fails is shown as a failure, never as a verdict.</p>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+  const sel = document.getElementById("case_id"), link = document.getElementById("view-case");
+  if (sel && link) sel.addEventListener("change", () => { link.href = "/case/" + sel.value; });
+</script>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ case.case_id }} · Tribunal{% endblock %}
+{% block content %}
+<h1>Case {{ case.case_id }}</h1>
+<p class="note">Everything on this page is sent to the models: the rules and charge sheet go to every role, each profile only to its own role.</p>
+
+<form class="card run-form inline" method="post" action="/run">
+  <input type="hidden" name="case_id" value="{{ case.case_id }}">
+  <button type="submit" {% if busy or not key_ok %}disabled{% endif %}>Run tribunal</button>
+  {% if busy %}<span class="note">A run is in progress — <a href="/runs/{{ busy.run_id }}/live">watch it</a>.</span>{% endif %}
+</form>
+
+<section class="card">
+  <h2>Charge sheet</h2>
+  <div class="doc">{{ case.charge_sheet }}</div>
+</section>
+
+<section class="grid-2">
+  <div class="card">
+    <h2>Advocates</h2>
+    <ul class="roles">
+      {% for a in case.advocates %}
+      <li><strong>{{ a.name }}</strong> <span class="side side-{{ a.side }}">{{ a.side }}</span><br><em>{{ a.title }}</em>
+        {% if models %}<span class="model">{{ models.roles.get(a.id, "") }}</span>{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Judges</h2>
+    <ul class="roles">
+      {% for j in case.judges %}
+      <li><strong>{{ j.name }}</strong> — {{ j.title }}<br><em>profile based on {{ j.based_on }}</em>
+        {% if models %}<span class="model">{{ models.roles.get(j.id, "") }}</span>{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<details class="card"><summary>Rules of the Tribunal</summary><div class="doc">{{ case.rules }}</div></details>
+<details class="card"><summary>Required output formats</summary><div class="doc">{{ case.output_formats }}</div></details>
+{% for p in case.advocates + case.judges %}
+<details class="card"><summary>Profile: {{ p.name }}</summary><div class="doc">{{ p.body }}</div></details>
+{% endfor %}
+{% if models %}<p class="note">Model arrangement: <strong>{{ models.arrangement }}</strong>.</p>{% endif %}
+{% endblock %}

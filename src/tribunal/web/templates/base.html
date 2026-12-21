@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Tribunal{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="site">
+    <a class="brand" href="/">Tribunal</a>
+    <nav><a href="/">Cases</a><a href="/history">History</a></nav>
+  </header>
+  {% if not key_ok %}
+  <div class="banner banner-failed" role="alert">
+    <strong>No API key configured.</strong> OPENROUTER_API_KEY is not set on this server, so runs cannot start.
+  </div>
+  {% endif %}
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site">The Tribunal never decides for you. Rulings are shown apart and never merged.</footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

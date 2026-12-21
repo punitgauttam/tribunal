@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Running {{ case_id }} · Tribunal{% endblock %}
+{% block content %}
+<h1>Running {{ case_id }}</h1>
+<p class="note">Run <code>{{ run_id }}</code> · Elapsed <span id="elapsed">0:00</span> · <span id="run-state">running</span></p>
+
+<ol class="card progress" id="progress" data-run="{{ run_id }}" data-started="{{ started }}">
+  {% for r in roles %}
+  <li class="role-row" id="role-{{ r.id }}" data-status="waiting">
+    <span class="dot" aria-hidden="true"></span>
+    <span class="who"><strong>{{ r.name }}</strong> <span class="kind">{{ r.kind }} · {{ r.detail }}</span></span>
+    <span class="status">waiting</span>
+    <span class="reason"></span>
+  </li>
+  {% endfor %}
+</ol>
+<p class="note">Advocates argue one at a time; the three judges then rule in parallel, each alone. When the run ends the protocol opens.</p>
+<p id="fallback" class="note" hidden>Live updates were interrupted. <a href="/runs/{{ run_id }}">Open the protocol</a> once the run has ended.</p>
+{% endblock %}
+{% block scripts %}<script src="/static/live.js"></script>{% endblock %}
