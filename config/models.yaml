@@ -4,7 +4,7 @@
 # https://openrouter.ai/models (filter: free) and record every change in docs/DECISIONS.md.
 
 arrangement: single-model
-default_model: "REPLACE_WITH_A_FREE_OPENROUTER_MODEL_ID"
+default_model: "z-ai/glm-5.3:free"
 
 roles:
   jon_snow: default

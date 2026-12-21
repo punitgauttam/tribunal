@@ -26,3 +26,8 @@ Each decision: date, what was decided, why, and what else was considered. Newest
 ### D-005 · 2026-12-21 · A judge needs all four arguments
 **Decision:** If any advocate fails, the run stops before the judges.
 **Why:** The pack says each judge gets all four arguments. Ruling on three would be a different trial.
+
+### D-006 · 2026-12-21 · Default model: `z-ai/glm-5.3:free`
+**Decision:** Step 1 arrangement uses `z-ai/glm-5.3:free` for all 7 roles (`config/models.yaml`, `default_model`).
+**Why:** Taken from the live list at `https://openrouter.ai/api/v1/models` on 2026-12-21. Among the `:free` models it is a large general instruct model with a 1M-token context, and it supports `response_format` / `structured_outputs`, which suits long rule-heavy prompts that must answer in strict JSON.
+**Considered:** `nvidia/nemotron-3-ultra-550b-a55b:free` (large, but no `response_format` support listed); `google/gemma-4-31b-it:free` (smaller; kept as the second model for the step-2 arrangement); small models such as `liquid/lfm-3-1.7b:free` (too small for this instruction load).
