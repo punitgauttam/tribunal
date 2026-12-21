@@ -52,3 +52,12 @@ Did: Added `model_client.py`: `load_models_config` (resolves a model for every r
 Checked: `python -m pytest -q` → 66 passed (logging fields, 429 retry then ok, two failures → error, 400 not retried, invalid format, missing key, key absent from request body and calls.jsonl, real config resolves 7 roles, single-client grep check). Live smoke test of one call through the client: `z-ai/glm-5.3:free` and `google/gemma-4-31b-it:free` returned HTTP 429 "temporarily rate-limited upstream"; `nvidia/nemotron-3.5-super-vl:free` and `prime-intellect/intellect-4:free` answered valid JSON.
 Result: accepted
 Commit: 3d12c6c
+
+### T-04 · 2026-12-21 · Prompts and runner
+Spec: §4
+Agent: Claude Code (Claude Opus 5.5)
+Asked: Turn 4 of `docs/BUILD_PLAN.md` — implement `src/tribunal/prompts.py` (messages for each advocate and judge exactly as spec §4) and `src/tribunal/runner.py` (4 advocates separately, validate with one retry, stop if any fail, then 3 judges separately with all 4 arguments, validate with one retry, status COMPLETE/PARTIAL/FAILED); tests with the fake client for advocate isolation, judge isolation, and garbage → FAILED.
+Did: `prompts.py`: advocate prompt = rules + own profile + advocate format (+ JSON schema) + charge sheet; judge prompt = rules + own profile + judge format + charge sheet + all four validated arguments labelled by name and side; format-retry prompt adds only the role's own bad reply and the errors. Isolation is structural (builders take no other output / no rulings). `runner.py`: `Runner` runs advocates one by one, judges in parallel threads, records a `Failure` (invalid_format / provider_error / timeout / not_run / internal_error) instead of any output when a role fails, emits progress events for the live page, and turns any unexpected exception into a FAILED run.
+Checked: `python -m pytest -q` → 78 passed. New tests: complete run (7 calls logged), no advocate prompt contains any tagged output, no judge prompt contains another judge's tagged ruling while each contains all four arguments, rules in every prompt, garbage → FAILED with judges never called, format retry recovers, one bad judge → PARTIAL, all judges 503 → FAILED, one advocate 429 → FAILED before judges, invalid case / path-traversal ID → FAILED with no client created.
+Result: accepted
+Commit: <pending>
