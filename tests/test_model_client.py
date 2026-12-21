@@ -252,3 +252,12 @@ def test_key_shape_check(monkeypatch):
     assert api_key_shape_ok()
     monkeypatch.setenv("OPENROUTER_API_KEY", "my-key")
     assert not api_key_shape_ok()
+
+
+def test_real_config_per_role_arrangement():
+    cfg = load_models_config(arrangement="per-role")
+    assert cfg.arrangement == "per-role"
+    assert len(set(cfg.roles.values())) >= 4
+    judges = [cfg.roles[j] for j in ("judge_a", "judge_b", "judge_c")]
+    assert len(set(judges)) == 3
+    assert all(m.endswith(":free") for m in cfg.roles.values())

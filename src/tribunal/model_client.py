@@ -80,8 +80,9 @@ def load_models_config(path: Path | None = None, arrangement: str | None = None)
     """Read config/models.yaml and resolve the model for every role.
 
     `arrangement` names an entry under `arrangements:`; each arrangement gives a
-    model for `advocates` and `judges` (spec §5 steps 1–2). Per-role entries under
-    `roles:` that are not "default" override the arrangement (step 3).
+    model for `advocates` and `judges` (spec §5 steps 1–2) and may add its own
+    `roles:` map, one model per role (step 3). Top-level `roles:` entries that are
+    not "default" override everything.
     `arrangement`, if given, overrides the file's `arrangement` key (CLI `--arrangement`).
     """
     path = path or CONFIG_PATH
@@ -104,6 +105,9 @@ def load_models_config(path: Path | None = None, arrangement: str | None = None)
     for role, value in (raw.get("roles") or {}).items():
         group = "judges" if str(role).startswith("judge") else "advocates"
         base = _resolve(groups.get(group), default_model, aliases)
+        per_role = (groups.get("roles") or {}).get(role)
+        if per_role not in (None, "", "default"):
+            base = _resolve(per_role, default_model, aliases)
         roles[str(role)] = base if value in (None, "", "default") else _resolve(value, default_model, aliases)
 
     s = raw.get("settings") or {}

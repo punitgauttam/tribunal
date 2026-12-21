@@ -5,8 +5,8 @@
 # `arrangement` picks one entry under `arrangements` (spec §5):
 #   single-model -> step 1: all 7 roles on default_model
 #   split        -> step 2: advocates on one model, judges on another
-# Step 3 (up to 7 models): set a model ID or alias per role under `roles`;
-# a role set to `default` follows the arrangement.
+#   per-role     -> step 3: up to one model per role (the arrangement's own `roles` map)
+# Top-level `roles` entries other than `default` override any arrangement.
 
 arrangement: single-model
 default_model: "nvidia/nemotron-3.5-super-vl:free"
@@ -16,6 +16,8 @@ models:   # aliases usable in `arrangements` and `roles`
   intellect: "prime-intellect/intellect-4:free"
   flint: "recursive/flint-v1.1:free"
   lightning: "nvidia/nemotron-3.5-lightning:free"
+  nano: "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+  lfm: "liquid/lfm-3-1.7b:free"
 
 arrangements:
   single-model:
@@ -24,6 +26,15 @@ arrangements:
   split:
     advocates: lightning
     judges: nemotron
+  per-role:   # D-010: the free models that answered full-size prompts on 2026-12-21
+    roles:
+      jon_snow: lightning
+      tyrion_lannister: nano
+      daenerys_targaryen: lfm
+      grey_worm: nemotron
+      judge_a: nemotron
+      judge_b: nano
+      judge_c: intellect
 
 roles:
   jon_snow: default

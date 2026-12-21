@@ -1,6 +1,6 @@
 # Tribunal — Specification
 
-Version 0.1 · 21 December 2026 · Owner: Punit Gautam (with Abhay Dixit)
+Version 0.2 · 21 December 2026 · Owner: Punit Gautam (with Abhay Dixit)
 
 This is the specification for the Tribunal, the running project of the Agentic Software Engineering course. Every agent turn is checked against this file. When a decision changes, this file changes first, and the reason goes into `docs/DECISIONS.md`.
 
@@ -65,7 +65,7 @@ Structured output: each role is asked to answer in JSON matching its format sche
   2. advocates on one model, judges on another;
   3. up to 7 models, one per role, still through OpenRouter.
 - Default models are free OpenRouter models (`:free` suffix). Free model names change; the current list is at openrouter.ai/models (filter: free). Each change goes into `docs/DECISIONS.md`.
-- Timeouts: 90 s per call. One retry on network error or HTTP 429/5xx, with backoff. No silent fallback to another model: a fallback, if added, must be visible in the call log and protocol.
+- Timeouts: 90 s with no response from the provider, and a hard cap of 240 s per call (changed in v0.2, see `docs/DECISIONS.md` D-008). One retry on network error or HTTP 429/5xx, with backoff. No silent fallback to another model: a fallback, if added, must be visible in the call log and protocol.
 
 ## 6. Outputs of every run
 
