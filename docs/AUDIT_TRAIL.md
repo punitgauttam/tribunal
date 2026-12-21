@@ -115,7 +115,7 @@ Asked: (team) "D-008 approved: update docs/SPECIFICATION.md §5 to '90 s with no
 Did: Spec §5 now reads "90 s with no response from the provider, and a hard cap of 240 s per call", version 0.2. D-008 is marked resolved, with the evidence (valid 130 s ruling; a provider holding a call for 9 minutes) and a note that the code came first as a flagged deviation and the spec followed. For the deployed 401: `model_client.clean_key()` undoes common paste mistakes (quotes, `Bearer `, `OPENROUTER_API_KEY=` prefix, whitespace); `/healthz` adds `api_key_shape_ok` (boolean only, never any part of the key). Note: the spec and DECISIONS edits were committed inside `6ff3e32` ("pre-T-10 …") by `git add -A`, not in a commit of their own.
 Checked: `python -m pytest -q` → 115 passed (new: five paste-mistake cases, shape check). The deployed service had not picked up commit `cec4079` about 25 minutes after the push (`/healthz` still without `api_key_shape_ok`), so auto-deploy did not fire. A manual deploy on Render is needed; see T-FINAL.
 Result: accepted (spec change); deployed fix pending redeploy
-Commit: <pending>
+Commit: 90b2371
 
 ### T-10 · 2026-12-21 · Model arrangement step 3 (per-role)
 Spec: §5 step 3
@@ -124,4 +124,4 @@ Asked: (team) "Run arrangement step 3: as many different free models as currentl
 Did: Arrangements may carry their own `roles` map; added `per-role` to `config/models.yaml`. Probed all 12 listed free models with a tiny prompt (7 answered), then the uncertain ones with a full judge prompt (Flint latest and v1.1 timed out at 240 s; LFM 1.7B and Nano Omni valid; Intellect 429). Ran `run-20261221-100551-TRB-JS-001` with 5 models → PARTIAL (Judge C on Intellect: 429). A second try with Judge C on LFM, `run-20261221-101243-TRB-JS-001`, → FAILED at Grey Worm: `429 free-models-per-day`, the account's daily free quota. No more runs were possible. Evidence for both in `docs/runs/`; comparison of steps 1–3 in D-010.
 Checked: `python -m pytest -q` → 116 passed (new: real per-role config gives 3 different judge models). By hand on `100551`: 4 arguments valid (closings 72/38/63/94 words); Judge A `NOT JUSTIFIED`, Judge B `JUSTIFIED`, Judge C FAILED card (provider_error); no judge request contains another ruling's doubt; all judge requests contain all four closings; budget totals = calls.jsonl sums (8 calls, 46 127 tokens, $0, 374.1 s model time).
 Result: accepted (step 3 PARTIAL, reported as such)
-Commit: <pending>
+Commit: 90b2371
