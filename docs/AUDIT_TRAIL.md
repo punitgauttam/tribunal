@@ -42,4 +42,4 @@ Asked: Turn 2 of `docs/BUILD_PLAN.md` — implement `src/tribunal/formats.py` wi
 Did: Added `formats.py` (`ADVOCATE_SCHEMA`, `JUDGE_SCHEMA`, `parse_json_output` that only tolerates a ```json fence, `validate_advocate`, `validate_judge`, `clean_*` that keep only the format's fields so no extra field such as a tally can leak into the protocol). Each argument point and each reason carries its own `facts`; objections carry `objection` + `answer`. Added `tests/samples.py` and `tests/test_formats.py`.
 Checked: `python -m pytest -q` → 53 passed (missing fields, closing 121 vs 120 words, 0/2/4 points, 9 near-miss verdicts such as "justified", " JUSTIFIED", "PARTLY JUSTIFIED", 1 reason, garbage JSON).
 Result: accepted
-Commit: <pending>
+Commit: 38c739e
