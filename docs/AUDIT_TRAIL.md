@@ -84,8 +84,8 @@ Commit: e090698
 Spec: §8
 Agent: Claude Code (Claude Opus 5.5)
 Asked: Turn 7 of `docs/BUILD_PLAN.md` — add `render.yaml` and a Uvicorn start command so the app runs on Render's free web service, reading `OPENROUTER_API_KEY` from the environment; update README with deploy steps; no secrets.
-Did: Added `render.yaml` (free Python web service, build `pip install -r requirements.txt`, start `uvicorn tribunal.web.app:app --host 0.0.0.0 --port $PORT --app-dir src`, health check `/healthz`, `OPENROUTER_API_KEY` with `sync: false`, Python 3.11.9). README: local run commands, CLI, deploy steps. `tests/test_deploy.py`: blueprint shape, key has no value, requirements pinned, no `.env` / `CLAUDE.md` / `.claude/` / `sk-or-v1-` key tracked by git.
-Checked: `python -m pytest -q` → 104 passed. Manual: fresh `git clone` (no `.env`) started with the exact start command and the key unset → `/healthz` `{"ok":true,"api_key_configured":false}`, home shows "No API key configured", `POST /run` → 503 and no run, `/history` "No runs yet.", case view and CSS 200.
+Did: Added `render.yaml` (free Python web service, build `pip install -r requirements.txt`, start `uvicorn tribunal.web.app:app --host 0.0.0.0 --port $PORT --app-dir src`, health check `/healthz`, `OPENROUTER_API_KEY` with `sync: false`, Python 3.11.9). README: local run commands, CLI, deploy steps. `tests/test_deploy.py`: blueprint shape, key has no value, requirements pinned, no `.env` / `CLAUDE.md` / `.claude/` / real-looking OpenRouter key tracked by git.
+Checked: `python -m pytest -q` → first 103 passed, 1 failed: the secret scan matched the bare key prefix written in this audit entry (false positive), and commit 6a2b27e went in before the result was read. Fixed by matching only the shape of a real key (`sk-or-v1-` + 32+ hex chars) → 104 passed. Manual: fresh `git clone` (no `.env`) started with the exact start command and the key unset → `/healthz` `{"ok":true,"api_key_configured":false}`, home shows "No API key configured", `POST /run` → 503 and no run, `/history` "No runs yet.", case view and CSS 200.
 Deployed URL: recorded below once Render is live.
 Result: accepted
 Commit: 6a2b27e

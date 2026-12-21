@@ -1,5 +1,6 @@
 """Deployment config checks (spec §8, AGENTS.md fixed point 6)."""
 
+import re
 import subprocess
 
 import yaml
@@ -35,5 +36,5 @@ def test_no_secrets_or_agent_files_tracked():
     for f in files:
         path = PROJECT_ROOT / f
         if path.is_file() and path.suffix in {".py", ".md", ".yaml", ".yml", ".json", ".txt", ".html", ".js"}:
-            assert "sk-or-v1-" not in path.read_text(encoding="utf-8", errors="ignore").replace(
-                "sk-or-v1-THIS-IS-A-TEST-SECRET", ""), f
+            text = path.read_text(encoding="utf-8", errors="ignore")
+            assert not re.search(r"sk-or-v1-[0-9a-f]{32,}", text), f  # shape of a real OpenRouter key
