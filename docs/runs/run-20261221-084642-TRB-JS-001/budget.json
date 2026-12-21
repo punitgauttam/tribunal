@@ -1,0 +1,121 @@
+{
+  "run_id": "run-20261221-084642-TRB-JS-001",
+  "calls": [
+    {
+      "call_id": "78769b38c80e",
+      "role": "jon_snow",
+      "model": "z-ai/glm-5.3:free",
+      "purpose": "first",
+      "attempt": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 1564,
+      "outcome": "retry",
+      "error": "provider error HTTP 429: z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"
+    },
+    {
+      "call_id": "1ffec058f549",
+      "role": "jon_snow",
+      "model": "z-ai/glm-5.3:free",
+      "purpose": "first",
+      "attempt": 2,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 1235,
+      "outcome": "error",
+      "error": "provider error HTTP 429: z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"
+    },
+    {
+      "call_id": "177a72c6dcd8",
+      "role": "tyrion_lannister",
+      "model": "z-ai/glm-5.3:free",
+      "purpose": "first",
+      "attempt": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 572,
+      "outcome": "retry",
+      "error": "provider error HTTP 429: z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"
+    },
+    {
+      "call_id": "5e9e8ef6b39c",
+      "role": "tyrion_lannister",
+      "model": "z-ai/glm-5.3:free",
+      "purpose": "first",
+      "attempt": 2,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 592,
+      "outcome": "error",
+      "error": "provider error HTTP 429: z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"
+    },
+    {
+      "call_id": "baa022076fb1",
+      "role": "daenerys_targaryen",
+      "model": "z-ai/glm-5.3:free",
+      "purpose": "first",
+      "attempt": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 827,
+      "outcome": "retry",
+      "error": "provider error HTTP 429: z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"
+    },
+    {
+      "call_id": "9244ebfb3d58",
+      "role": "daenerys_targaryen",
+      "model": "z-ai/glm-5.3:free",
+      "purpose": "first",
+      "attempt": 2,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 639,
+      "outcome": "error",
+      "error": "provider error HTTP 429: z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"
+    },
+    {
+      "call_id": "73348b9e5d1c",
+      "role": "grey_worm",
+      "model": "z-ai/glm-5.3:free",
+      "purpose": "first",
+      "attempt": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 601,
+      "outcome": "retry",
+      "error": "provider error HTTP 429: z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"
+    },
+    {
+      "call_id": "3f8a1a9e476a",
+      "role": "grey_worm",
+      "model": "z-ai/glm-5.3:free",
+      "purpose": "first",
+      "attempt": 2,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 565,
+      "outcome": "error",
+      "error": "provider error HTTP 429: z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"
+    }
+  ],
+  "totals": {
+    "calls": 8,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "cost_usd": 0.0,
+    "latency_ms": 6595,
+    "wall_time_ms": 27000
+  },
+  "models_used": [
+    "z-ai/glm-5.3:free"
+  ]
+}

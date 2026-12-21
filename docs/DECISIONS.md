@@ -31,3 +31,12 @@ Each decision: date, what was decided, why, and what else was considered. Newest
 **Decision:** Step 1 arrangement uses `z-ai/glm-5.3:free` for all 7 roles (`config/models.yaml`, `default_model`).
 **Why:** Taken from the live list at `https://openrouter.ai/api/v1/models` on 2026-12-21. Among the `:free` models it is a large general instruct model with a 1M-token context, and it supports `response_format` / `structured_outputs`, which suits long rule-heavy prompts that must answer in strict JSON.
 **Considered:** `nvidia/nemotron-3-ultra-550b-a55b:free` (large, but no `response_format` support listed); `google/gemma-4-31b-it:free` (smaller; kept as the second model for the step-2 arrangement); small models such as `liquid/lfm-3-1.7b:free` (too small for this instruction load).
+
+### D-007 · 2026-12-21 · Default model changed to `nvidia/nemotron-3.5-super-vl:free`; arrangements in config
+**Decision:** `default_model` is now `nvidia/nemotron-3.5-super-vl:free`. `config/models.yaml` gains `models` (aliases) and `arrangements` (`single-model`, `split`); the `arrangement` key selects one. Per-role entries other than `default` override it (step 3).
+**Why:** `z-ai/glm-5.3:free` (D-006) answered HTTP 429 "temporarily rate-limited upstream" (shared free pool) on a smoke test and on two real runs about 15 minutes apart: `run-20261221-084144-TRB-JS-001` (3 of 4 advocates failed) and `run-20261221-084642-TRB-JS-001` (4 of 4 failed; kept in `docs/runs/` as evidence of a real FAILED run). In the same smoke test, Nemotron 3.5 Super (large, 1M context, supports `response_format`) and `prime-intellect/intellect-4:free` answered valid JSON. The next real run on Nemotron was COMPLETE.
+**Considered:** waiting longer for GLM (no guarantee for the graders' runs); `google/gemma-4-31b-it:free` (also rate-limited at the time).
+
+### D-008 · 2026-12-21 · Open: what "90 s per call" means
+**Finding:** The client passes `timeout_seconds: 90` to httpx, which limits each network wait (connect, and each wait between bytes), not the total time of a call. OpenRouter keeps the connection alive while a model works, so a call can take longer than 90 s in total. In R-01, Judge C took 130 s and returned a valid ruling.
+**Status:** Not changed. A hard 90 s total limit would have failed Judge C in R-01; with free models it would make FAILED runs frequent. Proposed spec change for the team: "90 s without any response from the provider", or a larger total limit. Until then this is a known difference from spec §5.

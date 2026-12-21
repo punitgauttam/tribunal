@@ -89,3 +89,12 @@ Checked: `python -m pytest -q` → first 103 passed, 1 failed: the secret scan m
 Deployed URL: recorded below once Render is live.
 Result: accepted
 Commit: 6a2b27e
+
+### R-01 · 2026-12-21 · First real run (step 1: one model for all roles)
+Spec: §4, §6, §9 (end-to-end, budget complete)
+Agent: Claude Code (Claude Opus 5.5)
+Asked: Step 3 of the session brief — run `python -m tribunal run TRB-JS-001` for real, check the output by hand against the spec, commit protocol and budget under `docs/runs/`.
+Did: Two runs on `z-ai/glm-5.3:free` failed with upstream HTTP 429 (shown as FAILED, judges not run, reasons kept). Switched the default to `nvidia/nemotron-3.5-super-vl:free` (D-007) and restructured `config/models.yaml` around the `arrangement` key (tests added for the switch). Run `run-20261221-084810-TRB-JS-001` → COMPLETE. Evidence: `docs/runs/run-20261221-084810-TRB-JS-001/` (COMPLETE) and `docs/runs/run-20261221-084642-TRB-JS-001/` (FAILED, real provider errors).
+Checked (by hand, script over the run files): 4 arguments valid (3 points each; closings 96/105/84/99 words); verdicts exactly `NOT JUSTIFIED` (A), `JUSTIFIED` (B), `NOT JUSTIFIED` (C); in the logged requests, no judge prompt contains another judge's principle or doubt, every judge prompt contains all four closings, and no advocate prompt contains another closing; budget totals equal the sums over calls.jsonl (8 calls; 27 055 prompt + 28 161 completion tokens; cost $0.00; model time 572.0 s; wall time 461 s); Daenerys's first reply had 4 points → `invalid_format`, format retry → `ok`; protocol.md has no majority/tally/consensus/"n of 3" text. Judge C took 130 s (see D-008). `python -m pytest -q` → 106 passed.
+Result: accepted
+Commit: <pending>

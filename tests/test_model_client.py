@@ -155,3 +155,47 @@ def test_single_model_client():
                                                  text, re.MULTILINE):
             offenders.append(str(path.relative_to(PROJECT_ROOT)))
     assert offenders == []
+
+
+ARRANGED = """
+arrangement: {which}
+default_model: "vendor/one:free"
+models:
+  judge_model: "vendor/two:free"
+arrangements:
+  single-model:
+    advocates: default
+    judges: default
+  split:
+    advocates: default
+    judges: judge_model
+roles:
+  jon_snow: default
+  tyrion_lannister: default
+  daenerys_targaryen: default
+  grey_worm: {grey}
+  judge_a: default
+  judge_b: default
+  judge_c: default
+"""
+
+
+def test_arrangement_switch(tmp_path: Path):
+    path = tmp_path / "models.yaml"
+    path.write_text(ARRANGED.format(which="single-model", grey="default"), encoding="utf-8")
+    assert set(load_models_config(path).roles.values()) == {"vendor/one:free"}
+    path.write_text(ARRANGED.format(which="split", grey="default"), encoding="utf-8")
+    cfg = load_models_config(path)
+    assert cfg.arrangement == "split"
+    assert {cfg.roles[r] for r in ("jon_snow", "tyrion_lannister", "daenerys_targaryen", "grey_worm")} == {"vendor/one:free"}
+    assert {cfg.roles[r] for r in ("judge_a", "judge_b", "judge_c")} == {"vendor/two:free"}
+    # step 3: a per-role entry overrides the arrangement
+    path.write_text(ARRANGED.format(which="split", grey='"vendor/three:free"'), encoding="utf-8")
+    assert load_models_config(path).roles["grey_worm"] == "vendor/three:free"
+
+
+def test_unknown_arrangement(tmp_path: Path):
+    path = tmp_path / "models.yaml"
+    path.write_text(ARRANGED.format(which="nope", grey="default"), encoding="utf-8")
+    with pytest.raises(ConfigError, match="arrangement"):
+        load_models_config(path)

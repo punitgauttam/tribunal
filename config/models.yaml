@@ -1,10 +1,27 @@
 # Model arrangement for each role. All calls go through src/tribunal/model_client.py.
-# Step 1 (current): all 7 roles on one model.
 # Free OpenRouter models end in ":free". Check the current list at
 # https://openrouter.ai/models (filter: free) and record every change in docs/DECISIONS.md.
+#
+# `arrangement` picks one entry under `arrangements` (spec §5):
+#   single-model -> step 1: all 7 roles on default_model
+#   split        -> step 2: advocates on one model, judges on another
+# Step 3 (up to 7 models): set a model ID or alias per role under `roles`;
+# a role set to `default` follows the arrangement.
 
 arrangement: single-model
-default_model: "z-ai/glm-5.3:free"
+default_model: "nvidia/nemotron-3.5-super-vl:free"
+
+models:   # aliases usable in `arrangements` and `roles`
+  nemotron: "nvidia/nemotron-3.5-super-vl:free"
+  intellect: "prime-intellect/intellect-4:free"
+
+arrangements:
+  single-model:
+    advocates: default
+    judges: default
+  split:
+    advocates: nemotron
+    judges: intellect
 
 roles:
   jon_snow: default
@@ -19,3 +36,4 @@ settings:
   temperature: 0.4
   timeout_seconds: 90
   max_retries: 1
+  retry_backoff_seconds: 10
