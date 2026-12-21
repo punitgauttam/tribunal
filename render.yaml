@@ -1,0 +1,16 @@
+# Render Blueprint: one free Python web service.
+# The API key is NOT stored here: `sync: false` makes Render ask for it when the Blueprint is applied.
+services:
+  - type: web
+    name: tribunal
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn tribunal.web.app:app --host 0.0.0.0 --port $PORT --app-dir src
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: PYTHON_VERSION
+        value: 3.11.9
