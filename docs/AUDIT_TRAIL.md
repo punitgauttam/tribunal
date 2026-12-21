@@ -125,3 +125,37 @@ Did: Arrangements may carry their own `roles` map; added `per-role` to `config/m
 Checked: `python -m pytest -q` → 116 passed (new: real per-role config gives 3 different judge models). By hand on `100551`: 4 arguments valid (closings 72/38/63/94 words); Judge A `NOT JUSTIFIED`, Judge B `JUSTIFIED`, Judge C FAILED card (provider_error); no judge request contains another ruling's doubt; all judge requests contain all four closings; budget totals = calls.jsonl sums (8 calls, 46 127 tokens, $0, 374.1 s model time).
 Result: accepted (step 3 PARTIAL, reported as such)
 Commit: 90b2371
+
+### T-FINAL · 2026-12-21 · Verification against the definition of done
+Spec: §9, §11
+Agent: Claude Code (Claude Opus 5.5)
+Asked: (team) "Check every definition-of-done point and every spec §9 check. Confirm git ls-files contains no CLAUDE.md, .claude/ or .env, and that git history never contained the API key."
+
+**Definition of done (§11)**
+
+| # | Point | Result | Evidence |
+|---|---|---|---|
+| 1 | User submits a charge sheet in the agreed format | Met | Case picker + case view (`test_home`, `test_case_view_shows_everything_sent`); `case_loader.py` validates the folder format (16 tests). Pasting a *new* charge sheet is a v1 non-goal (spec §3, §10). |
+| 2 | 4 advocates and 3 judges run separately; no judge sees another's ruling | Met | Structural in `prompts.py`; `test_no_advocate_sees_another_argument`, `test_no_judge_sees_another_ruling`; checked by hand in the logged requests of runs `084810`, `092813`, `100551`. |
+| 3 | Each output follows the required format | Met | `formats.py` (37 tests); one retry then FAILED (`test_format_retry_recovers`, `test_garbage_everywhere_is_failed`); real retry in `084810` (4 points → retry → valid). Every saved argument and ruling passes the validators. |
+| 4 | The 3 verdicts side by side, never combined | Met | Three equal columns, stacked on mobile; no majority/tally/score field or text (`test_protocol_keeps_three_rulings_apart`, `test_markdown_has_no_combined_verdict`, `test_complete_run_flow`); every `protocol.md` in `docs/runs/`. |
+| 5 | A failed run is shown as a failure, never as a verdict | Met | `test_failed_run_is_shown_as_failure`, `test_partial_run_shows_failure_card_in_place`; real FAILED/PARTIAL runs in `docs/runs/`, including the deployed one (red banner, 7 failure cards, no verdict). |
+| 6 | Deployed; public repository with audit trail | Met, with one gap | https://tribunal-qf0m.onrender.com is live (home, case view, history 200) and the repository is public with this audit trail. **Gap:** no COMPLETE run on the deployed app yet (see §9 end-to-end below). |
+
+**Spec §9 checks**
+
+| Check | Result |
+|---|---|
+| Case loads and validates | `tests/test_case_loader.py`: 16 passed |
+| Formats reject bad output | `tests/test_formats.py`: 37 passed (missing field, closing > 120 words, 9 near-miss verdicts) |
+| Isolation | `tests/test_runner.py`: advocate and judge isolation tests pass; hand check of real requests |
+| No merging | `tests/test_protocol.py` + `tests/test_web.py`: no combining field or text; exactly 3 ruling cards |
+| Failure is visible | garbage → FAILED, bad judge → PARTIAL with failure card (fake client); real 429/401/quota failures shown as such |
+| Single model client | `test_single_model_client` passes; grep of `src/` for `openrouter.ai` / `import httpx` finds only `model_client.py` |
+| Budget complete | `test_budget_totals_equal_sum_of_calls` passes; hand check on the real runs: totals = calls.jsonl sums |
+| End-to-end on the deployed app | **Not yet COMPLETE.** The one deployed run (`run-20261221-095828`) got HTTP 401 from OpenRouter for every call (key value on Render not accepted) and was correctly shown as FAILED. A fix for common key-paste mistakes (T-09) is pushed, but Render had not redeployed it. In addition, the account's free-model daily quota was used up (`429 free-models-per-day`, T-10), so no free-model run can succeed with this key until the quota resets or credits are added. Locally the same code produced COMPLETE runs (`084810`, `092813`). |
+
+**Repository hygiene:** `git ls-files | grep -iE "claude|\.env$"` → nothing. `git log -p --all` searched for `sk-or`: only the bare prefix `sk-or-v1-` (docs, regex), and the fake test keys `sk-or-v1-THIS-IS-A-TEST-SECRET` and `sk-or-v1-abc123`. A script compared the real key from `.env` against the full history without printing it → not present.
+Checked: `python -m pytest -q` → 116 passed (case_loader 16, formats 37, model_client 25, runner 12, protocol 9, web 14, deploy 3).
+Result: accepted, with the deployed end-to-end run open (needs a manual redeploy on Render, a correct key value, and free quota or credits)
+Commit: <pending>
