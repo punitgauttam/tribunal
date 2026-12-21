@@ -1,0 +1,125 @@
+{
+  "run_id": "run-20261221-100551-TRB-JS-001",
+  "calls": [
+    {
+      "call_id": "e435bf40ad7b",
+      "role": "jon_snow",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "purpose": "first",
+      "attempt": 1,
+      "prompt_tokens": 2378,
+      "completion_tokens": 10697,
+      "cost_usd": 0.0,
+      "latency_ms": 159725,
+      "outcome": "ok",
+      "error": null
+    },
+    {
+      "call_id": "5e9e9ab13985",
+      "role": "tyrion_lannister",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "purpose": "first",
+      "attempt": 1,
+      "prompt_tokens": 2400,
+      "completion_tokens": 1734,
+      "cost_usd": 0.0,
+      "latency_ms": 25955,
+      "outcome": "ok",
+      "error": null
+    },
+    {
+      "call_id": "86ac02b98d47",
+      "role": "daenerys_targaryen",
+      "model": "liquid/lfm-3-1.7b:free",
+      "purpose": "first",
+      "attempt": 1,
+      "prompt_tokens": 2385,
+      "completion_tokens": 5647,
+      "cost_usd": 0.0,
+      "latency_ms": 28499,
+      "outcome": "ok",
+      "error": null
+    },
+    {
+      "call_id": "46ee08152ff6",
+      "role": "grey_worm",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "purpose": "first",
+      "attempt": 1,
+      "prompt_tokens": 2323,
+      "completion_tokens": 3235,
+      "cost_usd": 0.0,
+      "latency_ms": 42448,
+      "outcome": "ok",
+      "error": null
+    },
+    {
+      "call_id": "c7385c1042e7",
+      "role": "judge_c",
+      "model": "prime-intellect/intellect-4:free",
+      "purpose": "first",
+      "attempt": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 825,
+      "outcome": "retry",
+      "error": "provider error HTTP 429: prime-intellect/intellect-4:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"
+    },
+    {
+      "call_id": "4f22382b4db8",
+      "role": "judge_c",
+      "model": "prime-intellect/intellect-4:free",
+      "purpose": "first",
+      "attempt": 2,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 442,
+      "outcome": "error",
+      "error": "provider error HTTP 429: prime-intellect/intellect-4:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"
+    },
+    {
+      "call_id": "e3ddaac32c4c",
+      "role": "judge_b",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "purpose": "first",
+      "attempt": 1,
+      "prompt_tokens": 4597,
+      "completion_tokens": 2271,
+      "cost_usd": 0.0,
+      "latency_ms": 40409,
+      "outcome": "ok",
+      "error": null
+    },
+    {
+      "call_id": "e6ce5864d6df",
+      "role": "judge_a",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "purpose": "first",
+      "attempt": 1,
+      "prompt_tokens": 4580,
+      "completion_tokens": 3880,
+      "cost_usd": 0.0,
+      "latency_ms": 75805,
+      "outcome": "ok",
+      "error": null
+    }
+  ],
+  "totals": {
+    "calls": 8,
+    "prompt_tokens": 18663,
+    "completion_tokens": 27464,
+    "total_tokens": 46127,
+    "cost_usd": 0.0,
+    "latency_ms": 374108,
+    "wall_time_ms": 332000
+  },
+  "models_used": [
+    "liquid/lfm-3-1.7b:free",
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "nvidia/nemotron-3.5-lightning:free",
+    "nvidia/nemotron-3.5-super-vl:free",
+    "prime-intellect/intellect-4:free"
+  ]
+}

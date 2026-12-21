@@ -1,0 +1,85 @@
+{
+  "run_id": "run-20261221-101243-TRB-JS-001",
+  "calls": [
+    {
+      "call_id": "6f25963e6527",
+      "role": "jon_snow",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "purpose": "first",
+      "attempt": 1,
+      "prompt_tokens": 2378,
+      "completion_tokens": 10282,
+      "cost_usd": 0.0,
+      "latency_ms": 118576,
+      "outcome": "ok",
+      "error": null
+    },
+    {
+      "call_id": "935d40f72bd7",
+      "role": "tyrion_lannister",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "purpose": "first",
+      "attempt": 1,
+      "prompt_tokens": 2400,
+      "completion_tokens": 2562,
+      "cost_usd": 0.0,
+      "latency_ms": 31352,
+      "outcome": "ok",
+      "error": null
+    },
+    {
+      "call_id": "b3bbe38ca105",
+      "role": "daenerys_targaryen",
+      "model": "liquid/lfm-3-1.7b:free",
+      "purpose": "first",
+      "attempt": 1,
+      "prompt_tokens": 2385,
+      "completion_tokens": 5506,
+      "cost_usd": 0.0,
+      "latency_ms": 38294,
+      "outcome": "ok",
+      "error": null
+    },
+    {
+      "call_id": "f17571735faf",
+      "role": "grey_worm",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "purpose": "first",
+      "attempt": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 50,
+      "outcome": "retry",
+      "error": "provider error HTTP 429: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    },
+    {
+      "call_id": "ab401df54f5b",
+      "role": "grey_worm",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "purpose": "first",
+      "attempt": 2,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 102,
+      "outcome": "error",
+      "error": "provider error HTTP 429: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+    }
+  ],
+  "totals": {
+    "calls": 5,
+    "prompt_tokens": 7163,
+    "completion_tokens": 18350,
+    "total_tokens": 25513,
+    "cost_usd": 0.0,
+    "latency_ms": 188374,
+    "wall_time_ms": 199000
+  },
+  "models_used": [
+    "liquid/lfm-3-1.7b:free",
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "nvidia/nemotron-3.5-lightning:free",
+    "nvidia/nemotron-3.5-super-vl:free"
+  ]
+}

@@ -86,7 +86,7 @@ Agent: Claude Code (Claude Opus 5.5)
 Asked: Turn 7 of `docs/BUILD_PLAN.md` — add `render.yaml` and a Uvicorn start command so the app runs on Render's free web service, reading `OPENROUTER_API_KEY` from the environment; update README with deploy steps; no secrets.
 Did: Added `render.yaml` (free Python web service, build `pip install -r requirements.txt`, start `uvicorn tribunal.web.app:app --host 0.0.0.0 --port $PORT --app-dir src`, health check `/healthz`, `OPENROUTER_API_KEY` with `sync: false`, Python 3.11.9). README: local run commands, CLI, deploy steps. `tests/test_deploy.py`: blueprint shape, key has no value, requirements pinned, no `.env` / `CLAUDE.md` / `.claude/` / real-looking OpenRouter key tracked by git.
 Checked: `python -m pytest -q` → first 103 passed, 1 failed: the secret scan matched the bare key prefix written in this audit entry (false positive), and commit 6a2b27e went in before the result was read. Fixed by matching only the shape of a real key (`sk-or-v1-` + 32+ hex chars) → 104 passed. Manual: fresh `git clone` (no `.env`) started with the exact start command and the key unset → `/healthz` `{"ok":true,"api_key_configured":false}`, home shows "No API key configured", `POST /run` → 503 and no run, `/history` "No runs yet.", case view and CSS 200.
-Deployed URL: recorded below once Render is live.
+Deployed URL: **https://tribunal-qf0m.onrender.com** (Render Blueprint applied by the team, 2026-12-21). Live check with curl: `/healthz` 200 `{"ok":true,"api_key_configured":true}`, `/` 200 with the tagline, `/case/TRB-JS-001` 200, `/history` 200 "No runs yet.". First real run on the deployed app, `run-20261221-095828-TRB-JS-001`: FAILED, every call HTTP 401 "Missing Authentication header" from OpenRouter, so the key value set on Render was not accepted (the same code authenticates locally). The protocol page showed the red FAILED banner and 7 failure cards, no verdict. Evidence: `docs/runs/run-20261221-095828-TRB-JS-001/`. Follow-up in T-09.
 Result: accepted
 Commit: 6a2b27e
 
@@ -107,3 +107,21 @@ Did: `config/models.yaml`: `models` aliases + `arrangements` (`single-model`, `s
 Checked: `python -m pytest -q` → 109 passed (new: arrangement switch, unknown arrangement, override, real config split uses two models, deadline cuts off a keep-alive-only provider). Real runs: split with Intellect judges → PARTIAL then FAILED (429s, shown as such); split with Flint advocates → hung, cut off at 241 s by the new deadline, stopped by hand; split with Lightning/Super → `run-20261221-092813-TRB-JS-001` COMPLETE, checked by hand the same way as R-01 (valid formats, exact verdicts, no cross-judge text in judge requests, budget totals = calls.jsonl sums). Comparison table in D-009.
 Result: accepted
 Commit: aab6bae
+
+### T-09 · 2026-12-21 · Spec v0.2 (call timeout) and deployed-key diagnosis
+Spec: §5
+Agent: Claude Code (Claude Opus 5.5)
+Asked: (team) "D-008 approved: update docs/SPECIFICATION.md §5 to '90 s with no response, hard cap 240 s per call', and record that the spec changed because of real evidence." Also: verify the deployed site and run TRB-JS-001 on it.
+Did: Spec §5 now reads "90 s with no response from the provider, and a hard cap of 240 s per call", version 0.2. D-008 is marked resolved, with the evidence (valid 130 s ruling; a provider holding a call for 9 minutes) and a note that the code came first as a flagged deviation and the spec followed. For the deployed 401: `model_client.clean_key()` undoes common paste mistakes (quotes, `Bearer `, `OPENROUTER_API_KEY=` prefix, whitespace); `/healthz` adds `api_key_shape_ok` (boolean only, never any part of the key). Note: the spec and DECISIONS edits were committed inside `6ff3e32` ("pre-T-10 …") by `git add -A`, not in a commit of their own.
+Checked: `python -m pytest -q` → 115 passed (new: five paste-mistake cases, shape check). The deployed service had not picked up commit `cec4079` about 25 minutes after the push (`/healthz` still without `api_key_shape_ok`), so auto-deploy did not fire. A manual deploy on Render is needed; see T-FINAL.
+Result: accepted (spec change); deployed fix pending redeploy
+Commit: <pending>
+
+### T-10 · 2026-12-21 · Model arrangement step 3 (per-role)
+Spec: §5 step 3
+Agent: Claude Code (Claude Opus 5.5)
+Asked: (team) "Run arrangement step 3: as many different free models as currently answer, up to one per role. Run it once, save the evidence under docs/runs/, and extend the comparison table in DECISIONS.md to steps 1, 2 and 3 … If some models are rate-limited, use the ones that answer and say so honestly."
+Did: Arrangements may carry their own `roles` map; added `per-role` to `config/models.yaml`. Probed all 12 listed free models with a tiny prompt (7 answered), then the uncertain ones with a full judge prompt (Flint latest and v1.1 timed out at 240 s; LFM 1.7B and Nano Omni valid; Intellect 429). Ran `run-20261221-100551-TRB-JS-001` with 5 models → PARTIAL (Judge C on Intellect: 429). A second try with Judge C on LFM, `run-20261221-101243-TRB-JS-001`, → FAILED at Grey Worm: `429 free-models-per-day`, the account's daily free quota. No more runs were possible. Evidence for both in `docs/runs/`; comparison of steps 1–3 in D-010.
+Checked: `python -m pytest -q` → 116 passed (new: real per-role config gives 3 different judge models). By hand on `100551`: 4 arguments valid (closings 72/38/63/94 words); Judge A `NOT JUSTIFIED`, Judge B `JUSTIFIED`, Judge C FAILED card (provider_error); no judge request contains another ruling's doubt; all judge requests contain all four closings; budget totals = calls.jsonl sums (8 calls, 46 127 tokens, $0, 374.1 s model time).
+Result: accepted (step 3 PARTIAL, reported as such)
+Commit: <pending>

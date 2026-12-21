@@ -34,7 +34,7 @@ arrangements:
       grey_worm: nemotron
       judge_a: nemotron
       judge_b: nano
-      judge_c: intellect
+      judge_c: lfm         # 1st try intellect: 429 (run-20261221-100551 PARTIAL); 2nd try hit the daily free quota (D-010)
 
 roles:
   jon_snow: default

@@ -64,3 +64,28 @@ Each decision: date, what was decided, why, and what else was considered. Newest
 Notes: cost is zero for both, so the free-model trade-off is about reliability and time, not price. Step 2 was about 17 % faster in wall time and had no format retry. Lightning wrote shorter closings but used more completion tokens per call, probably reasoning tokens counted as completion. The judges gave the same verdicts in both runs; one run each is too few to say whether the advocates' model changes rulings. Reliability of the free pools (429s, a hanging provider) mattered far more than any difference between the models.
 
 **Resolution (approved by the team, 2026-12-21):** Spec §5 now reads "90 s with no response from the provider, and a hard cap of 240 s per call" (specification v0.2). The spec changed because of real evidence, not taste: a valid 130 s ruling in R-01 showed that a total 90 s limit would fail good calls, and the 9-minute Flint call showed that per-wait timeouts alone can let a run hang forever. The code (`timeout_seconds: 90`, `call_deadline_seconds: 240`) was written first as a flagged deviation, then the spec caught up: the spec and the code changed together, each change recorded here and in the audit trail (T-09).
+
+### D-010 · 2026-12-21 · Step 3 arrangement (`per-role`) and comparison of steps 1–3
+**Decision:** `arrangements.per-role.roles` gives each role its own model. The models are those that answered a full-size judge prompt in a probe that day: Nemotron 3.5 Super, Nemotron 3.5 Lightning, Nemotron 3 Nano Omni 30B and LFM-3 1.7B. Intellect 4 is added for Judge C because it answered small prompts. Select with `--arrangement per-role`.
+**What did not answer (honestly):** `z-ai/glm-5.3:free`, both Gemma 4 models: upstream 429. `~z-ai/glm-latest:free`: connection error. `nvidia/nemotron-3-ultra-550b-a55b:free`: HTTP 400 "DEGRADED function". `recursive/flint-v1.1:free` and `~recursive/flint-latest:free`: answered a tiny prompt but timed out at the 240 s cap on the full prompt. `prime-intellect/intellect-4:free`: 429 again during the step-3 run, so Judge C failed and the run is PARTIAL. A second try with Judge C on LFM (`run-20261221-101243`) failed at Grey Worm with `429 free-models-per-day`: the account's daily free-request quota was used up. No further run was possible that day without buying credits.
+**Comparison (TRB-JS-001, one run per step):**
+
+| | Step 1 single-model `084810` | Step 2 split `092813` | Step 3 per-role `100551` |
+|---|---|---|---|
+| Distinct models | 1 | 2 | 5 |
+| Status | COMPLETE | COMPLETE | PARTIAL (Judge C: provider 429) |
+| Calls | 8 | 7 | 8 (2 of them Judge C's failed attempts) |
+| Tokens (prompt + completion) | 27 055 + 28 161 = 55 216 | 23 265 + 32 535 = 55 800 | 18 663 + 27 464 = 46 127 |
+| Cost | $0.00 | $0.00 | $0.00 |
+| Model time (sum) | 572.0 s | 497.8 s | 374.1 s |
+| Wall time | 461 s | 383 s | 332 s |
+| Slowest call | 130.5 s (Judge C, Super) | 98.6 s (advocate, Lightning) | 159.7 s (Jon Snow, Lightning, 10 697 completion tokens) |
+| Format failures | 1 (Daenerys, 4 points; fixed by retry) | 0 | 0 |
+| Provider failures | 0 | 0 | 2 attempts (Judge C, 429), so Judge C is FAILED |
+| Advocate closings (words) | 96 / 105 / 84 / 99 | 70 / 60 / 80 / 97 | 72 / 38 / 63 / 94 |
+| Judge A | NOT JUSTIFIED (Super) | NOT JUSTIFIED (Super) | NOT JUSTIFIED (Super) |
+| Judge B | JUSTIFIED (Super) | JUSTIFIED (Super) | JUSTIFIED (Nano Omni 30B) |
+| Judge C | NOT JUSTIFIED (Super) | NOT JUSTIFIED (Super) | — no ruling (FAILED) |
+
+**Did verdicts change?** No, for every ruling that exists. Judge A said NOT JUSTIFIED in all three steps. Judge B said JUSTIFIED in all three, including step 3 on a different model (Nano Omni instead of Super) with arguments from four different models. Judge C has no step-3 ruling to compare: the protocol shows a failure card, not a guess. With one run per step this suggests the judge profiles (Kant / Mill / Arendt) drive the verdicts more than the model does; it does not prove it.
+**Other observations:** cost was $0 throughout, so the real costs were time and reliability. More models meant more exposure to free-pool rate limits: step 3 is the only arrangement without a COMPLETE run. Small models (LFM 1.7B) produced valid output; the 1.7B Daenerys argument passed every format check. Tyrion's closing on Nano Omni was the shortest (38 words). The deployed app uses `single-model`, the only arrangement with a clean run on every attempt after the D-007 switch.

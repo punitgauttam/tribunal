@@ -22,6 +22,29 @@ The first case is **TRB-JS-001**: was Jon Snow justified in killing Daenerys Tar
 
 A run that fails is shown as a failure, never as a verdict.
 
+## How to read this repository (for graders)
+
+Start here, in this order:
+
+1. **[`docs/SPECIFICATION.md`](docs/SPECIFICATION.md)**: what the system must do (§4 the run, §7 the interface) and how each part is checked (§9). It is the source of truth. It changed once, to v0.2, because of real-run evidence (D-008).
+2. **[`AGENTS.md`](AGENTS.md)**: the context file the coding agent read before every turn: fixed points (one model client, every call logged, isolation, no merging, loud failures, secrets) and the workflow.
+3. **[`docs/BUILD_PLAN.md`](docs/BUILD_PLAN.md)**: the eight planned agent turns.
+4. **[`docs/AUDIT_TRAIL.md`](docs/AUDIT_TRAIL.md)**: one entry per turn (T-01 to T-10, R-01, T-FINAL): spec section, what was asked, what was done, how it was checked (real `pytest` results), and the commit hash.
+5. **[`docs/DECISIONS.md`](docs/DECISIONS.md)**: every decision with its reason (D-001 to D-010), including model changes forced by rate limits and the comparison of model arrangements steps 1–3.
+6. **[`docs/runs/`](docs/runs/)**: real runs (protocol.md, protocol.json, budget.json), COMPLETE, PARTIAL and FAILED, indexed in [`docs/runs/README.md`](docs/runs/README.md).
+7. **Code**: [`src/tribunal/`](src/tribunal/). [`model_client.py`](src/tribunal/model_client.py) is the only module that reaches a model. [`prompts.py`](src/tribunal/prompts.py) is the only module that builds prompts. [`runner.py`](src/tribunal/runner.py) runs the fixed sequence; [`protocol.py`](src/tribunal/protocol.py) writes the outputs; [`web/`](src/tribunal/web/) holds the interface. Tests are in [`tests/`](tests/) and never touch the network.
+
+### Definition of done → evidence
+
+| # | Definition of done (spec §11) | Proof |
+|---|---|---|
+| 1 | The user submits a charge sheet in the agreed format | Case folder format and validation: [`case/TRB-JS-001/`](case/TRB-JS-001/), [`case_loader.py`](src/tribunal/case_loader.py), [`tests/test_case_loader.py`](tests/test_case_loader.py). The home page case picker and case view: [`tests/test_web.py`](tests/test_web.py) (`test_home`, `test_case_view_shows_everything_sent`) |
+| 2 | 4 advocates and 3 judges run separately; no judge sees another's ruling | [`prompts.py`](src/tribunal/prompts.py) (builders take no other output); [`tests/test_runner.py`](tests/test_runner.py) (`test_no_advocate_sees_another_argument`, `test_no_judge_sees_another_ruling`); hand check of the logged requests of real runs (R-01, T-08, T-10 in the audit trail) |
+| 3 | Each output follows the required format | [`formats.py`](src/tribunal/formats.py), [`tests/test_formats.py`](tests/test_formats.py), the format retry in [`tests/test_runner.py`](tests/test_runner.py) (`test_format_retry_recovers`); a real format retry in [`docs/runs/run-20261221-084810-TRB-JS-001/budget.json`](docs/runs/run-20261221-084810-TRB-JS-001/budget.json) (`invalid_format` → `ok`) |
+| 4 | The 3 verdicts side by side, never combined | [`protocol.html`](src/tribunal/web/templates/protocol.html) (three equal columns), [`tests/test_protocol.py`](tests/test_protocol.py) and [`tests/test_web.py`](tests/test_web.py) (no majority/tally/score text, exactly 3 ruling cards); every `protocol.md` in [`docs/runs/`](docs/runs/) |
+| 5 | A failed run is shown as a failure, never as a verdict | `test_failed_run_is_shown_as_failure` and `test_partial_run_shows_failure_card_in_place` in [`tests/test_web.py`](tests/test_web.py); real FAILED/PARTIAL runs in [`docs/runs/`](docs/runs/) (provider 429s, and the first deployed run's 401) |
+| 6 | Deployed; public repository with audit trail | Deployed app (below), real deployed run __DEPLOYED_RUN__; this public repository with [`docs/AUDIT_TRAIL.md`](docs/AUDIT_TRAIL.md) |
+
 ## Repository
 
 | Path | What it holds |
@@ -57,11 +80,11 @@ uvicorn tribunal.web.app:app --app-dir src --reload
 
 Each run writes four files to `runs/<run_id>/`: `protocol.json`, `protocol.md`, `budget.json` and `calls.jsonl` (every model call with tokens, cost, latency, outcome, raw request and response). Example runs are committed under [`docs/runs/`](docs/runs/).
 
-Models per role are set in [`config/models.yaml`](config/models.yaml); the `arrangement` key switches between one model for all roles and separate models for advocates and judges.
+Models per role are set in [`config/models.yaml`](config/models.yaml). The `arrangement` key switches between `single-model` (step 1), `split` (step 2: advocates and judges on different models) and `per-role` (step 3: up to one model per role). For one run, use `python -m tribunal run TRB-JS-001 --arrangement split`.
 
 ## Deployment
 
-Deployed app: _to be added_
+Deployed app: **https://tribunal-qf0m.onrender.com**
 
 The app runs as a free Render web service defined in [`render.yaml`](render.yaml):
 
@@ -69,7 +92,7 @@ The app runs as a free Render web service defined in [`render.yaml`](render.yaml
 2. Paste an OpenRouter key into the `OPENROUTER_API_KEY` field (it is never stored in the repository) and click **Apply**.
 3. Render runs `pip install -r requirements.txt`, then `uvicorn tribunal.web.app:app --host 0.0.0.0 --port $PORT --app-dir src`. Health check: `/healthz`.
 
-Without a key the app still starts, shows a red "No API key configured" banner, and refuses to start a run. Render's free disk is temporary: run history lasts until the service restarts.
+Without a key the app still starts, shows a red "No API key configured" banner, and refuses to start a run. `/healthz` reports whether a key is set and whether it has the shape of an OpenRouter key (booleans only). Render's free disk is temporary: run history lasts until the service restarts.
 
 ## Team
 
