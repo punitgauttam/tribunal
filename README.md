@@ -43,14 +43,33 @@ python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env               # then put your OpenRouter key in .env
-pytest -q
+pytest -q                          # no network: tests use a fake model client
+
+# one run from the command line (writes runs/<run_id>/)
+PYTHONPATH=src python -m tribunal run TRB-JS-001
+PYTHONPATH=src python -m tribunal list
+
+# the web app at http://127.0.0.1:8000
+uvicorn tribunal.web.app:app --app-dir src --reload
 ```
 
-Run commands are added as the app is built (see `docs/BUILD_PLAN.md`).
+(On Windows PowerShell: `$env:PYTHONPATH="src"` before the `python -m tribunal` commands, or `pip install -e .` once.)
+
+Each run writes four files to `runs/<run_id>/`: `protocol.json`, `protocol.md`, `budget.json` and `calls.jsonl` (every model call with tokens, cost, latency, outcome, raw request and response). Example runs are committed under [`docs/runs/`](docs/runs/).
+
+Models per role are set in [`config/models.yaml`](config/models.yaml); the `arrangement` key switches between one model for all roles and separate models for advocates and judges.
 
 ## Deployment
 
 Deployed app: _to be added_
+
+The app runs as a free Render web service defined in [`render.yaml`](render.yaml):
+
+1. Open `https://dashboard.render.com/blueprint/new?repo=https://github.com/punitgauttam/tribunal`.
+2. Paste an OpenRouter key into the `OPENROUTER_API_KEY` field (it is never stored in the repository) and click **Apply**.
+3. Render runs `pip install -r requirements.txt`, then `uvicorn tribunal.web.app:app --host 0.0.0.0 --port $PORT --app-dir src`. Health check: `/healthz`.
+
+Without a key the app still starts, shows a red "No API key configured" banner, and refuses to start a run. Render's free disk is temporary: run history lasts until the service restarts.
 
 ## Team
 
