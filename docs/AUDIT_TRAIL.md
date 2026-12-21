@@ -33,4 +33,4 @@ Asked: Turn 1 of `docs/BUILD_PLAN.md` — implement `src/tribunal/case_loader.py
 Did: Added `case_loader.py` (`Case`/`Profile` dataclasses, `load_case`, `list_cases`, case-ID pattern check against path traversal, fixed role order defence→prosecution and judges A→C), `pyproject.toml` (src layout, pytest pythonpath), project paths in `tribunal/__init__.py`. Before the first commit `.gitignore` was changed from `runs/` to `/runs/`, because the old pattern also hid `docs/runs/`, which spec §6 says must be committed.
 Checked: `python -m pytest -q` → 16 passed (real case, copy, missing folder, bad IDs, missing rules, 3 advocates, unbalanced sides, 4 judges, no front matter, bad side, duplicate IDs, CRLF files).
 Result: accepted
-Commit: <pending>
+Commit: 097cc59
