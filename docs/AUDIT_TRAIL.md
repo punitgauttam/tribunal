@@ -158,4 +158,4 @@ Asked: (team) "Check every definition-of-done point and every spec §9 check. Co
 **Repository hygiene:** `git ls-files | grep -iE "claude|\.env$"` → nothing. `git log -p --all` searched for `sk-or`: only the bare prefix `sk-or-v1-` (docs, regex), and the fake test keys `sk-or-v1-THIS-IS-A-TEST-SECRET` and `sk-or-v1-abc123`. A script compared the real key from `.env` against the full history without printing it → not present.
 Checked: `python -m pytest -q` → 116 passed (case_loader 16, formats 37, model_client 25, runner 12, protocol 9, web 14, deploy 3).
 Result: accepted, with the deployed end-to-end run open (needs a manual redeploy on Render, a correct key value, and free quota or credits)
-Commit: <pending>
+Commit: c09ecf3
