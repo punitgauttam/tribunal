@@ -69,4 +69,4 @@ Asked: Turn 5 of `docs/BUILD_PLAN.md` — implement `src/tribunal/protocol.py` w
 Did: `protocol.py` builds protocol.json (status, arrangement, models, charge sheet, 4 arguments, 3 rulings each with `ruling` or `failure`), protocol.md (charge sheet → arguments by side → the three rulings as three equal columns → budget table → closing line), budget.json built only from calls.jsonl, and the SQLite history index `runs/index.db`. The runner writes them at the end of every run, including failed ones. `__main__.py` adds `run <CASE_ID>` and `list`; it loads `.env` with python-dotenv and refuses to start without a key.
 Checked: `python -m pytest -q` → 87 passed. New tests: four files written; protocol keys fixed and no key/line matches majority/tally/consensus/score/"2 of 3"/"2-1"; verdicts appear once per column; budget totals equal the sums over calls.jsonl with a 429 retry and a format retry in the mix (9 calls); FAILED run shows failure cards and no verdict; history index; CLI without key exits 2. The real run is recorded under Step 3 (R-01) after T-07.
 Result: accepted
-Commit: <pending>
+Commit: ec0929d
