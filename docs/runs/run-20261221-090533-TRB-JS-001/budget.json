@@ -1,0 +1,148 @@
+{
+  "run_id": "run-20261221-090533-TRB-JS-001",
+  "calls": [
+    {
+      "call_id": "62afb08baea9",
+      "role": "jon_snow",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "purpose": "first",
+      "attempt": 1,
+      "prompt_tokens": 2378,
+      "completion_tokens": 5440,
+      "cost_usd": 0.0,
+      "latency_ms": 114297,
+      "outcome": "ok",
+      "error": null
+    },
+    {
+      "call_id": "3ce123ebb974",
+      "role": "tyrion_lannister",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "purpose": "first",
+      "attempt": 1,
+      "prompt_tokens": 2400,
+      "completion_tokens": 4554,
+      "cost_usd": 0.0,
+      "latency_ms": 79434,
+      "outcome": "ok",
+      "error": null
+    },
+    {
+      "call_id": "a927dcf68d56",
+      "role": "daenerys_targaryen",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "purpose": "first",
+      "attempt": 1,
+      "prompt_tokens": 2389,
+      "completion_tokens": 3329,
+      "cost_usd": 0.0,
+      "latency_ms": 77047,
+      "outcome": "ok",
+      "error": null
+    },
+    {
+      "call_id": "6c7e63d42069",
+      "role": "grey_worm",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "purpose": "first",
+      "attempt": 1,
+      "prompt_tokens": 2323,
+      "completion_tokens": 4505,
+      "cost_usd": 0.0,
+      "latency_ms": 66451,
+      "outcome": "ok",
+      "error": null
+    },
+    {
+      "call_id": "2d96f0954f14",
+      "role": "judge_a",
+      "model": "prime-intellect/intellect-4:free",
+      "purpose": "first",
+      "attempt": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 646,
+      "outcome": "retry",
+      "error": "provider error HTTP 429: prime-intellect/intellect-4:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"
+    },
+    {
+      "call_id": "939d56dcacc4",
+      "role": "judge_c",
+      "model": "prime-intellect/intellect-4:free",
+      "purpose": "first",
+      "attempt": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 786,
+      "outcome": "retry",
+      "error": "provider error HTTP 429: prime-intellect/intellect-4:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"
+    },
+    {
+      "call_id": "644c8e21e6ba",
+      "role": "judge_b",
+      "model": "prime-intellect/intellect-4:free",
+      "purpose": "first",
+      "attempt": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 796,
+      "outcome": "retry",
+      "error": "provider error HTTP 429: prime-intellect/intellect-4:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"
+    },
+    {
+      "call_id": "41539825059e",
+      "role": "judge_a",
+      "model": "prime-intellect/intellect-4:free",
+      "purpose": "first",
+      "attempt": 2,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 801,
+      "outcome": "error",
+      "error": "provider error HTTP 429: prime-intellect/intellect-4:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"
+    },
+    {
+      "call_id": "7a7ba69393ad",
+      "role": "judge_c",
+      "model": "prime-intellect/intellect-4:free",
+      "purpose": "first",
+      "attempt": 2,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 753,
+      "outcome": "error",
+      "error": "provider error HTTP 429: prime-intellect/intellect-4:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"
+    },
+    {
+      "call_id": "f0e750a097ee",
+      "role": "judge_b",
+      "model": "prime-intellect/intellect-4:free",
+      "purpose": "first",
+      "attempt": 2,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 15932,
+      "outcome": "error",
+      "error": "network error: ConnectError"
+    }
+  ],
+  "totals": {
+    "calls": 10,
+    "prompt_tokens": 9490,
+    "completion_tokens": 17828,
+    "total_tokens": 27318,
+    "cost_usd": 0.0,
+    "latency_ms": 356943,
+    "wall_time_ms": 364000
+  },
+  "models_used": [
+    "nvidia/nemotron-3.5-super-vl:free",
+    "prime-intellect/intellect-4:free"
+  ]
+}

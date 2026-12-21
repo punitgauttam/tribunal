@@ -98,3 +98,12 @@ Did: Two runs on `z-ai/glm-5.3:free` failed with upstream HTTP 429 (shown as FAI
 Checked (by hand, script over the run files): 4 arguments valid (3 points each; closings 96/105/84/99 words); verdicts exactly `NOT JUSTIFIED` (A), `JUSTIFIED` (B), `NOT JUSTIFIED` (C); in the logged requests, no judge prompt contains another judge's principle or doubt, every judge prompt contains all four closings, and no advocate prompt contains another closing; budget totals equal the sums over calls.jsonl (8 calls; 27 055 prompt + 28 161 completion tokens; cost $0.00; model time 572.0 s; wall time 461 s); Daenerys's first reply had 4 points → `invalid_format`, format retry → `ok`; protocol.md has no majority/tally/consensus/"n of 3" text. Judge C took 130 s (see D-008). `python -m pytest -q` → 106 passed.
 Result: accepted
 Commit: e9fcfb3
+
+### T-08 · 2026-12-21 · Model arrangements (step 2)
+Spec: §5
+Agent: Claude Code (Claude Opus 5.5)
+Asked: Turn 8 of `docs/BUILD_PLAN.md` (step 2 part) and Step 4 of the session brief — advocates on one free model, judges on another, switchable through the `arrangement` key in `config/models.yaml`; run it once, commit the evidence under `docs/runs/`, compare steps 1 and 2 in `docs/DECISIONS.md`.
+Did: `config/models.yaml`: `models` aliases + `arrangements` (`single-model`, `split`), per-role override kept for step 3. `load_models_config(arrangement=)` and CLI `--arrangement`. `ModelClient` now streams the response and enforces `call_deadline_seconds` (240 s) per attempt, after a free provider held a call open for 9 minutes (D-008). Final split: advocates `nvidia/nemotron-3.5-lightning:free`, judges `nvidia/nemotron-3.5-super-vl:free` (D-009). Evidence in `docs/runs/` with an index (`docs/runs/README.md`). Step 3 (up to 7 models) is supported by config but not run: no third free model stayed reliable today.
+Checked: `python -m pytest -q` → 109 passed (new: arrangement switch, unknown arrangement, override, real config split uses two models, deadline cuts off a keep-alive-only provider). Real runs: split with Intellect judges → PARTIAL then FAILED (429s, shown as such); split with Flint advocates → hung, cut off at 241 s by the new deadline, stopped by hand; split with Lightning/Super → `run-20261221-092813-TRB-JS-001` COMPLETE, checked by hand the same way as R-01 (valid formats, exact verdicts, no cross-judge text in judge requests, budget totals = calls.jsonl sums). Comparison table in D-009.
+Result: accepted
+Commit: <pending>

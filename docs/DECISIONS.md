@@ -41,3 +41,24 @@ Each decision: date, what was decided, why, and what else was considered. Newest
 **Finding:** The client passes `timeout_seconds: 90` to httpx, which limits each network wait (connect, and each wait between bytes), not the total time of a call. OpenRouter keeps the connection alive while a model works, so a call can take longer than 90 s in total. In R-01, Judge C took 130 s and returned a valid ruling.
 **Status:** Not changed. A hard 90 s total limit would have failed Judge C in R-01; with free models it would make FAILED runs frequent. Proposed spec change for the team: "90 s without any response from the provider", or a larger total limit. Until then this is a known difference from spec §5.
 **Update (same day):** A split-arrangement run on `recursive/flint-v1.1:free` showed the risk: the provider kept the connection open and the first advocate call produced nothing for 9 minutes, after which the process was stopped by hand (`run-20261221-091208-TRB-JS-001`, no call record because no call ended). Without a total limit, a deployed run could hang forever and block the one-run-at-a-time button. The client now reads the response as a stream and also enforces `call_deadline_seconds: 240` (config) per HTTP attempt: past it, the call ends as a `timeout` error, is retried once, and is then FAILED like any other error. `timeout_seconds: 90` still bounds every wait for bytes. 240 s is above the slowest valid call seen so far (130 s). Spec §5 still says "90 s per call"; the team should confirm or change it.
+
+### D-009 · 2026-12-21 · Step 2 arrangement and comparison with step 1
+**Decision:** `arrangement: split` = advocates on `nvidia/nemotron-3.5-lightning:free`, judges on `nvidia/nemotron-3.5-super-vl:free`. Select it with the `arrangement` key in `config/models.yaml` or `python -m tribunal run TRB-JS-001 --arrangement split`. The deployed default stays `single-model`.
+**Why these models:** First choice was judges on `prime-intellect/intellect-4:free`: two runs ended PARTIAL and FAILED on upstream 429s (kept in `docs/runs/`). Second choice, advocates on `recursive/flint-v1.1:free`: the provider held the connection without answering (9 min, then 240 s cut-off; see D-008). At that time Gemma 4, GLM 5.3 and Intellect 4 were all rate-limited upstream; Nemotron Lightning answered. The judges stay on the model that ruled validly in step 1. Limitation: both models are from one family (NVIDIA Nemotron 3.5), so this compares a fast tier against the large tier, not two vendors.
+**Comparison (one run each, TRB-JS-001, both COMPLETE):**
+
+| | Step 1 `run-20261221-084810` | Step 2 `run-20261221-092813` |
+|---|---|---|
+| Models | all Super | advocates Lightning, judges Super |
+| Calls | 8 (one format retry) | 7 |
+| Tokens (prompt + completion) | 27 055 + 28 161 = 55 216 | 23 265 + 32 535 = 55 800 |
+| Advocate completion tokens | 17 674 (5 calls) | 20 948 (4 calls) |
+| Cost | $0.00 (free models) | $0.00 (free models) |
+| Model time (sum of calls) | 572.0 s | 497.8 s |
+| Wall time | 461 s | 383 s |
+| Slowest call | 130.5 s (Judge C) | 98.6 s (an advocate) |
+| Format failures | Daenerys: 4 points instead of 3, fixed by the retry | none |
+| Advocate closings (words) | 96 / 105 / 84 / 99 | 70 / 60 / 80 / 97 |
+| Verdicts A / B / C | NOT JUSTIFIED / JUSTIFIED / NOT JUSTIFIED | NOT JUSTIFIED / JUSTIFIED / NOT JUSTIFIED |
+
+Notes: cost is zero for both, so the free-model trade-off is about reliability and time, not price. Step 2 was about 17 % faster in wall time and had no format retry. Lightning wrote shorter closings but used more completion tokens per call, probably reasoning tokens counted as completion. The judges gave the same verdicts in both runs; one run each is too few to say whether the advocates' model changes rulings. Reliability of the free pools (429s, a hanging provider) mattered far more than any difference between the models.

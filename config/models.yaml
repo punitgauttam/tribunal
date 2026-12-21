@@ -15,13 +15,14 @@ models:   # aliases usable in `arrangements` and `roles`
   nemotron: "nvidia/nemotron-3.5-super-vl:free"
   intellect: "prime-intellect/intellect-4:free"
   flint: "recursive/flint-v1.1:free"
+  lightning: "nvidia/nemotron-3.5-lightning:free"
 
 arrangements:
   single-model:
     advocates: default
     judges: default
   split:
-    advocates: flint
+    advocates: lightning
     judges: nemotron
 
 roles:
