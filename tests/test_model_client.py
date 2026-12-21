@@ -92,18 +92,33 @@ def test_missing_key_raises(tmp_path: Path, monkeypatch):
 class _StubResponse:
     status_code = 200
 
-    def json(self):
-        return {"model": "fake/model:free", "choices": [{"message": {"content": "{}"}}],
-                "usage": {"prompt_tokens": 3, "completion_tokens": 2, "cost": 0}}
+    def __init__(self, chunks=None, delay=0.0):
+        body = json.dumps({"model": "fake/model:free", "choices": [{"message": {"content": "{}"}}],
+                           "usage": {"prompt_tokens": 3, "completion_tokens": 2, "cost": 0}}).encode()
+        self.chunks = chunks if chunks is not None else [body[:10], body[10:]]
+        self.delay = delay
+
+    def iter_bytes(self):
+        import time
+        for c in self.chunks:
+            time.sleep(self.delay)
+            yield c
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
 
 
 class _StubHTTP:
-    def __init__(self):
+    def __init__(self, response=None):
         self.calls = []
+        self.response = response or _StubResponse()
 
-    def post(self, url, json, headers):
+    def stream(self, method, url, json, headers):
         self.calls.append((url, json, headers))
-        return _StubResponse()
+        return self.response
 
     def close(self):
         pass
@@ -213,3 +228,12 @@ def test_real_config_split_uses_two_models():
     advocates = {cfg.roles[r] for r in ("jon_snow", "tyrion_lannister", "daenerys_targaryen", "grey_worm")}
     judges = {cfg.roles[r] for r in ("judge_a", "judge_b", "judge_c")}
     assert len(advocates) == 1 and len(judges) == 1 and advocates != judges
+
+
+def test_call_deadline_stops_a_hanging_provider(tmp_path: Path):
+    """A provider that keeps sending keep-alive bytes but never answers is cut off (D-008)."""
+    client = ModelClient(tmp_path, config=fake_config(call_deadline_seconds=0.2, max_retries=0), api_key="k")
+    client._http = _StubHTTP(_StubResponse(chunks=[b" "] * 50, delay=0.02))
+    result = client.complete("judge_a", MSGS)
+    assert result.outcome == "error" and "timeout" in result.errors[0]
+    assert read_calls(tmp_path)[0]["outcome"] == "error"

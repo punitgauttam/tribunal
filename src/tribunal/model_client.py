@@ -54,6 +54,7 @@ class ModelsConfig:
     roles: dict[str, str]  # role -> model id (already resolved)
     temperature: float = 0.4
     timeout_seconds: float = 90.0
+    call_deadline_seconds: float = 240.0
     max_retries: int = 1
     retry_backoff_seconds: float = 5.0
     max_tokens: int | None = None
@@ -111,6 +112,7 @@ def load_models_config(path: Path | None = None, arrangement: str | None = None)
         roles=roles,
         temperature=float(s.get("temperature", 0.4)),
         timeout_seconds=float(s.get("timeout_seconds", 90)),
+        call_deadline_seconds=float(s.get("call_deadline_seconds", 240)),
         max_retries=int(s.get("max_retries", 1)),
         retry_backoff_seconds=float(s.get("retry_backoff_seconds", 5)),
         max_tokens=int(s["max_tokens"]) if s.get("max_tokens") else None,
@@ -232,27 +234,42 @@ class ModelClient:
         return payload
 
     def _send(self, payload: dict[str, Any], *, role: str) -> _Attempt:
-        """POST to OpenRouter. The fake client overrides this method only."""
+        """POST to OpenRouter. The fake client overrides this method only.
+
+        `timeout_seconds` bounds every network wait (no byte for that long -> timeout);
+        `call_deadline_seconds` bounds the whole call, because a provider can keep a
+        connection alive with keep-alive bytes and never answer (see DECISIONS D-008).
+        """
         if self._http is None:
             self._http = httpx.Client(timeout=self.config.timeout_seconds)
+        deadline = time.monotonic() + self.config.call_deadline_seconds
         try:
-            resp = self._http.post(
+            with self._http.stream(
+                "POST",
                 OPENROUTER_URL,
                 json=payload,
                 headers={
                     "Authorization": f"Bearer {self._api_key}",
                     "X-Title": "Tribunal",
                 },
-            )
+            ) as resp:
+                chunks: list[bytes] = []
+                for chunk in resp.iter_bytes():
+                    chunks.append(chunk)
+                    if time.monotonic() > deadline:
+                        return _Attempt(None, None, f"timeout: no complete answer within "
+                                                    f"{self.config.call_deadline_seconds:.0f} s")
+                status = resp.status_code
         except httpx.TimeoutException:
-            return _Attempt(None, None, f"timeout after {self.config.timeout_seconds:.0f} s")
+            return _Attempt(None, None, f"timeout: no response for {self.config.timeout_seconds:.0f} s")
         except httpx.HTTPError as exc:
             return _Attempt(None, None, f"network error: {type(exc).__name__}")
+        raw = b"".join(chunks).decode("utf-8", errors="replace")
         try:
-            body = resp.json()
+            body = json.loads(raw)
         except ValueError:
-            body = {"_non_json_body": resp.text[:2000]}
-        return _Attempt(resp.status_code, body, None)
+            body = {"_non_json_body": raw[:2000]}
+        return _Attempt(status, body, None)
 
     @staticmethod
     def _interpret(sent: _Attempt) -> tuple[str | None, str | None, bool]:

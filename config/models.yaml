@@ -14,14 +14,15 @@ default_model: "nvidia/nemotron-3.5-super-vl:free"
 models:   # aliases usable in `arrangements` and `roles`
   nemotron: "nvidia/nemotron-3.5-super-vl:free"
   intellect: "prime-intellect/intellect-4:free"
+  flint: "recursive/flint-v1.1:free"
 
 arrangements:
   single-model:
     advocates: default
     judges: default
   split:
-    advocates: nemotron
-    judges: intellect
+    advocates: flint
+    judges: nemotron
 
 roles:
   jon_snow: default
@@ -34,6 +35,7 @@ roles:
 
 settings:
   temperature: 0.4
-  timeout_seconds: 90
+  timeout_seconds: 90          # no byte from the provider for this long -> timeout
+  call_deadline_seconds: 240   # hard cap on one call (D-008)
   max_retries: 1
   retry_backoff_seconds: 10
