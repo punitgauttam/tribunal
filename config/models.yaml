@@ -18,6 +18,7 @@ models:   # aliases usable in `arrangements` and `roles`
   lightning: "nvidia/nemotron-3.5-lightning:free"
   nano: "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
   lfm: "liquid/lfm-3-1.7b:free"
+  ultra: "nvidia/nemotron-3-ultra-550b-a55b:free"
 
 arrangements:
   single-model:
@@ -26,15 +27,15 @@ arrangements:
   split:
     advocates: lightning
     judges: nemotron
-  per-role:   # D-010: the free models that answered full-size prompts on 2026-12-21
+  per-role:   # D-010: the free models that answered a probe on 2026-12-22 (5 of 11)
     roles:
       jon_snow: lightning
       tyrion_lannister: nano
       daenerys_targaryen: lfm
       grey_worm: nemotron
-      judge_a: nemotron
+      judge_a: ultra       # answered the 2026-12-22 probe (HTTP 400 on 2026-12-21)
       judge_b: nano
-      judge_c: lfm         # 1st try intellect: 429 (run-20261221-100551 PARTIAL); 2nd try hit the daily free quota (D-010)
+      judge_c: nemotron    # 2026-12-21: intellect 429 (PARTIAL), then lfm hit the daily quota; Super has ruled validly as Judge C every time (D-010)
 
 roles:
   jon_snow: default
