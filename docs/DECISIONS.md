@@ -70,22 +70,23 @@ Notes: cost is zero for both, so the free-model trade-off is about reliability a
 **What did not answer (honestly):** `z-ai/glm-5.3:free`, both Gemma 4 models: upstream 429. `~z-ai/glm-latest:free`: connection error. `nvidia/nemotron-3-ultra-550b-a55b:free`: HTTP 400 "DEGRADED function". `recursive/flint-v1.1:free` and `~recursive/flint-latest:free`: answered a tiny prompt but timed out at the 240 s cap on the full prompt. `prime-intellect/intellect-4:free`: 429 again during the step-3 run, so Judge C failed and the run is PARTIAL. A second try with Judge C on LFM (`run-20261221-101243`) failed at Grey Worm with `429 free-models-per-day`: the account's daily free-request quota was used up. No further run was possible that day without buying credits.
 **Comparison (TRB-JS-001, one run per step):**
 
-| | Step 1 single-model `084810` | Step 2 split `092813` | Step 3 per-role `100551` |
-|---|---|---|---|
-| Distinct models | 1 | 2 | 5 |
-| Status | COMPLETE | COMPLETE | PARTIAL (Judge C: provider 429) |
-| Calls | 8 | 7 | 8 (2 of them Judge C's failed attempts) |
-| Tokens (prompt + completion) | 27 055 + 28 161 = 55 216 | 23 265 + 32 535 = 55 800 | 18 663 + 27 464 = 46 127 |
-| Cost | $0.00 | $0.00 | $0.00 |
-| Model time (sum) | 572.0 s | 497.8 s | 374.1 s |
-| Wall time | 461 s | 383 s | 332 s |
-| Slowest call | 130.5 s (Judge C, Super) | 98.6 s (advocate, Lightning) | 159.7 s (Jon Snow, Lightning, 10 697 completion tokens) |
-| Format failures | 1 (Daenerys, 4 points; fixed by retry) | 0 | 0 |
-| Provider failures | 0 | 0 | 2 attempts (Judge C, 429), so Judge C is FAILED |
-| Advocate closings (words) | 96 / 105 / 84 / 99 | 70 / 60 / 80 / 97 | 72 / 38 / 63 / 94 |
-| Judge A | NOT JUSTIFIED (Super) | NOT JUSTIFIED (Super) | NOT JUSTIFIED (Super) |
-| Judge B | JUSTIFIED (Super) | JUSTIFIED (Super) | JUSTIFIED (Nano Omni 30B) |
-| Judge C | NOT JUSTIFIED (Super) | NOT JUSTIFIED (Super) | — no ruling (FAILED) |
+| | Step 1 single-model `084810` | Step 2 split `092813` | Step 3 per-role `100551` | Step 3 re-run `20261222-082008` |
+|---|---|---|---|---|
+| Distinct models | 1 | 2 | 5 | 5 |
+| Status | COMPLETE | COMPLETE | PARTIAL (Judge C: provider 429) | COMPLETE |
+| Calls | 8 | 7 | 8 (2 of them Judge C's failed attempts) | 8 (Judge C: one 90 s timeout, then ok) |
+| Tokens (prompt + completion) | 27 055 + 28 161 = 55 216 | 23 265 + 32 535 = 55 800 | 18 663 + 27 464 = 46 127 | 22 997 + 26 195 = 49 192 |
+| Cost | $0.00 | $0.00 | $0.00 | $0.00 |
+| Model time (sum) | 572.0 s | 497.8 s | 374.1 s | 411.0 s |
+| Wall time | 461 s | 383 s | 332 s | 358 s |
+| Slowest call | 130.5 s (Judge C, Super) | 98.6 s (advocate, Lightning) | 159.7 s (Jon Snow, Lightning, 10 697 completion tokens) | 90.2 s (Judge C, Super, timed out); slowest valid 77.3 s (Jon Snow, Lightning) |
+| Format failures | 1 (Daenerys, 4 points; fixed by retry) | 0 | 0 | 0 |
+| Provider failures | 0 | 0 | 2 attempts (Judge C, 429), so Judge C is FAILED | 1 attempt (Judge C, no response for 90 s), recovered by the retry |
+| Advocate closings (words) | 96 / 105 / 84 / 99 | 70 / 60 / 80 / 97 | 72 / 38 / 63 / 94 | 85 / 87 / 51 / 84 |
+| Judge A | NOT JUSTIFIED (Super) | NOT JUSTIFIED (Super) | NOT JUSTIFIED (Super) | NOT JUSTIFIED (Ultra 550B) |
+| Judge B | JUSTIFIED (Super) | JUSTIFIED (Super) | JUSTIFIED (Nano Omni 30B) | JUSTIFIED (Nano Omni 30B) |
+| Judge C | NOT JUSTIFIED (Super) | NOT JUSTIFIED (Super) | — no ruling (FAILED) | NOT JUSTIFIED (Super) |
 
 **Did verdicts change?** No, for every ruling that exists. Judge A said NOT JUSTIFIED in all three steps. Judge B said JUSTIFIED in all three, including step 3 on a different model (Nano Omni instead of Super) with arguments from four different models. Judge C has no step-3 ruling to compare: the protocol shows a failure card, not a guess. With one run per step this suggests the judge profiles (Kant / Mill / Arendt) drive the verdicts more than the model does; it does not prove it.
 **Other observations:** cost was $0 throughout, so the real costs were time and reliability. More models meant more exposure to free-pool rate limits: step 3 is the only arrangement without a COMPLETE run. Small models (LFM 1.7B) produced valid output; the 1.7B Daenerys argument passed every format check. Tyrion's closing on Nano Omni was the shortest (38 words). The deployed app uses `single-model`, the only arrangement with a clean run on every attempt after the D-007 switch.
+**Update (2026-12-22): step 3 re-run, COMPLETE.** The daily free quota had reset. A probe of 11 free models (one small call each, through the model client, no retry) found 5 that answered: Nemotron 3.5 Super, Nemotron 3.5 Lightning, Nemotron 3 Nano Omni 30B, LFM-3 1.7B, and `nvidia/nemotron-3-ultra-550b-a55b:free` (HTTP 400 the day before). Still HTTP 429 upstream: Intellect 4, GLM 5.3, GLM latest, Gemma 4 31B, Gemma 4 26B. `scaledown/toolcall:free` returned HTTP 400 (it does not support `response_format`); Flint was not probed (240 s timeouts on full prompts on 2026-12-21). New `per-role` map: Jon Lightning, Tyrion Nano Omni, Daenerys LFM, Grey Worm Super, **Judge A Ultra**, Judge B Nano Omni, **Judge C Super**. Judge C went on Super because it is the one model that has ruled validly as Judge C every time (steps 1 and 2, and the deployed run `run-20261222-081120`), and only one run was left in the day's budget. Ultra went on Judge A, where a failure would cost one ruling, not the whole run. Run `run-20261222-082008-TRB-JS-001` → COMPLETE, 5 distinct models (the probe found no sixth that answered), the first step-3 run with all seven roles valid. **The verdicts did not change:** A NOT JUSTIFIED (now on a different, 550B model), B JUSTIFIED, C NOT JUSTIFIED, the same as in every earlier run. In every evidence run in `docs/runs/` that produced a ruling, each judge gave the same verdict: Judge A NOT JUSTIFIED in 6 rulings on 3 models (Super, Intellect 4, Ultra), Judge B JUSTIFIED in 5 rulings on 2 models (Super, Nano Omni), Judge C NOT JUSTIFIED in 4 rulings, all on Super. This is still a handful of runs, but it supports the earlier reading that the judge profiles drive the verdicts more than the model does.
