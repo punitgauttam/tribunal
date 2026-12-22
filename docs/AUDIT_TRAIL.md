@@ -1,5 +1,7 @@
 # Audit trail
 
+> Most of the build was done on 21 December 2026 on a compressed schedule, with the Dean's approval (placement preparation). Later commits add deployment evidence, arrangement comparisons and refinements.
+
 One entry per agent turn. Each links the specification section it serves, what the agent was asked, what it did, and how the result was checked. The matching commit hash goes in the entry.
 
 Format:
