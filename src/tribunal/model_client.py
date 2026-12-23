@@ -426,6 +426,31 @@ class ModelClient:
         return record["call_id"]
 
 
+MODELS_URL = "https://openrouter.ai/api/v1/models"
+
+
+def list_free_models(timeout: float = 30.0) -> list[dict[str, Any]]:
+    """OpenRouter's current `:free` models (public list, no key, no quota): id, family, context, params.
+
+    Lives here because this module is the only one that reaches the provider (spec §5).
+    """
+    resp = httpx.get(MODELS_URL, timeout=timeout)
+    resp.raise_for_status()
+    out = []
+    for m in resp.json().get("data", []):
+        mid = str(m.get("id", ""))
+        if not mid.endswith(":free"):
+            continue
+        out.append({
+            "id": mid,
+            "family": mid.split("/")[0],
+            "name": m.get("name"),
+            "context_length": m.get("context_length"),
+            "supported_parameters": m.get("supported_parameters") or [],
+        })
+    return sorted(out, key=lambda m: m["id"])
+
+
 def read_calls(run_dir: Path) -> list[dict]:
     """All records of `<run_dir>/calls.jsonl` (empty list if none)."""
     path = Path(run_dir) / CALLS_FILE
@@ -487,6 +512,6 @@ def public_calls_jsonl(run_dir: Path) -> str:
 
 __all__ = [
     "CallResult", "ModelClient", "ModelsConfig", "MissingKeyError", "ConfigError", "load_models_config",
-    "list_versions", "check_version", "VersionInfo", "VERSION_IDS", "V1_SINGLE", "V2_SEVEN", "ROLE_IDS",
+    "list_versions", "check_version", "list_free_models", "VersionInfo", "VERSION_IDS", "V1_SINGLE", "V2_SEVEN", "ROLE_IDS",
     "api_key_present", "read_calls", "redact_secrets", "public_calls_jsonl", "OK", "INVALID_FORMAT", "RETRY", "ERROR",
 ]

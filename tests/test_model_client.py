@@ -331,3 +331,11 @@ def test_real_config_defines_both_versions():
     assert len(set(v1.roles.values())) == 1 and len(set(v2.roles.values())) == 7
     assert set(v1.roles) == set(v2.roles) == set(ROLE_IDS)
     assert all(m.endswith(":free") for m in list(v1.roles.values()) + list(v2.roles.values()))
+
+
+def test_probe_short_check():
+    from tribunal.__main__ import _short_check
+    assert _short_check('{"ok": true}') == []
+    assert _short_check('{"ok": "yes"}') == ['expected {"ok": true}']
+    assert _short_check('{"ok": false}') == ['expected {"ok": true}']
+    assert _short_check("no json") != []
