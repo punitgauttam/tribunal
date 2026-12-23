@@ -5,12 +5,16 @@ from pathlib import Path
 import pytest
 
 from tests.fakes import FakeModelClient, HTTPFailure, NetworkFailure, fake_config
+from tests.samples import V2_TEST_MODELS, models_yaml
 from tribunal import PROJECT_ROOT
 from tribunal.formats import parse_json_output, validate_judge
 from tribunal.model_client import (
     ConfigError,
     MissingKeyError,
     ModelClient,
+    ROLE_IDS,
+    check_version,
+    list_versions,
     load_models_config,
     public_calls_jsonl,
     read_calls,
@@ -174,64 +178,6 @@ def test_single_model_client():
     assert offenders == []
 
 
-ARRANGED = """
-arrangement: {which}
-default_model: "vendor/one:free"
-models:
-  judge_model: "vendor/two:free"
-arrangements:
-  single-model:
-    advocates: default
-    judges: default
-  split:
-    advocates: default
-    judges: judge_model
-roles:
-  jon_snow: default
-  tyrion_lannister: default
-  daenerys_targaryen: default
-  grey_worm: {grey}
-  judge_a: default
-  judge_b: default
-  judge_c: default
-"""
-
-
-def test_arrangement_switch(tmp_path: Path):
-    path = tmp_path / "models.yaml"
-    path.write_text(ARRANGED.format(which="single-model", grey="default"), encoding="utf-8")
-    assert set(load_models_config(path).roles.values()) == {"vendor/one:free"}
-    path.write_text(ARRANGED.format(which="split", grey="default"), encoding="utf-8")
-    cfg = load_models_config(path)
-    assert cfg.arrangement == "split"
-    assert {cfg.roles[r] for r in ("jon_snow", "tyrion_lannister", "daenerys_targaryen", "grey_worm")} == {"vendor/one:free"}
-    assert {cfg.roles[r] for r in ("judge_a", "judge_b", "judge_c")} == {"vendor/two:free"}
-    # step 3: a per-role entry overrides the arrangement
-    path.write_text(ARRANGED.format(which="split", grey='"vendor/three:free"'), encoding="utf-8")
-    assert load_models_config(path).roles["grey_worm"] == "vendor/three:free"
-
-
-def test_unknown_arrangement(tmp_path: Path):
-    path = tmp_path / "models.yaml"
-    path.write_text(ARRANGED.format(which="nope", grey="default"), encoding="utf-8")
-    with pytest.raises(ConfigError, match="arrangement"):
-        load_models_config(path)
-
-
-def test_arrangement_override(tmp_path: Path):
-    path = tmp_path / "models.yaml"
-    path.write_text(ARRANGED.format(which="single-model", grey="default"), encoding="utf-8")
-    cfg = load_models_config(path, arrangement="split")
-    assert cfg.arrangement == "split" and cfg.roles["judge_b"] == "vendor/two:free"
-
-
-def test_real_config_split_uses_two_models():
-    cfg = load_models_config(arrangement="split")
-    advocates = {cfg.roles[r] for r in ("jon_snow", "tyrion_lannister", "daenerys_targaryen", "grey_worm")}
-    judges = {cfg.roles[r] for r in ("judge_a", "judge_b", "judge_c")}
-    assert len(advocates) == 1 and len(judges) == 1 and advocates != judges
-
-
 def test_call_deadline_stops_a_hanging_provider(tmp_path: Path):
     """A provider that keeps sending keep-alive bytes but never answers is cut off (D-008)."""
     client = ModelClient(tmp_path, config=fake_config(call_deadline_seconds=0.2, max_retries=0), api_key="k")
@@ -254,15 +200,6 @@ def test_key_shape_check(monkeypatch):
     assert api_key_shape_ok()
     monkeypatch.setenv("OPENROUTER_API_KEY", "my-key")
     assert not api_key_shape_ok()
-
-
-def test_real_config_per_role_arrangement():
-    cfg = load_models_config(arrangement="per-role")
-    assert cfg.arrangement == "per-role"
-    assert len(set(cfg.roles.values())) >= 4
-    judges = [cfg.roles[j] for j in ("judge_a", "judge_b", "judge_c")]
-    assert len(set(judges)) == 3
-    assert all(m.endswith(":free") for m in cfg.roles.values())
 
 
 SECRET = "sk-or-v1-THIS-IS-A-TEST-SECRET"
@@ -306,3 +243,91 @@ def test_public_calls_jsonl_redacts_old_logs_too(tmp_path: Path, monkeypatch):
     lines = served.splitlines()
     assert len(lines) == 3 and json.loads(lines[0])["role"] == "judge_a"
     assert public_calls_jsonl(tmp_path / "nowhere") == ""
+
+
+# --- the two versions (spec v0.4 §5, D-014) --------------------------------------------------------
+
+
+def _cfg(tmp_path: Path, text: str) -> Path:
+    path = tmp_path / "models.yaml"
+    path.write_text(text, encoding="utf-8")
+    return path
+
+
+def test_version_1_puts_one_model_on_all_seven_roles(tmp_path: Path):
+    cfg = load_models_config(_cfg(tmp_path, models_yaml()), version="v1-single")
+    assert cfg.version == "v1-single" and cfg.label == "Version 1"
+    assert set(cfg.roles) == set(ROLE_IDS) and set(cfg.roles.values()) == {"fake/single:free"}
+
+
+def test_version_2_puts_seven_distinct_models_on_seven_roles(tmp_path: Path):
+    cfg = load_models_config(_cfg(tmp_path, models_yaml()), version="v2-seven")
+    assert cfg.version == "v2-seven" and cfg.roles == V2_TEST_MODELS
+    assert len(set(cfg.roles.values())) == 7
+
+
+def test_default_version_is_used_when_none_is_given(tmp_path: Path):
+    assert load_models_config(_cfg(tmp_path, models_yaml())).version == "v1-single"
+
+
+@pytest.mark.parametrize("version", ["v3", "single-model", "split", "per-role", "V1-SINGLE"])
+def test_unknown_or_old_version_is_refused(tmp_path: Path, version):
+    with pytest.raises(ConfigError, match="unknown version"):
+        load_models_config(_cfg(tmp_path, models_yaml()), version=version)
+
+
+def test_v2_with_a_shared_model_is_refused(tmp_path: Path):
+    shared = dict(V2_TEST_MODELS, judge_c="fake/echo:free")  # judge_a and judge_c share fake/echo
+    with pytest.raises(ConfigError) as exc:
+        load_models_config(_cfg(tmp_path, models_yaml(v2=shared)), version="v2-seven")
+    msg = str(exc.value)
+    assert "7 distinct models" in msg and "judge_a and judge_c share fake/echo:free" in msg
+    assert "No run was started" in msg
+    # v1 on the same file still loads: the check is per version
+    assert load_models_config(_cfg(tmp_path, models_yaml(v2=shared)), version="v1-single").version == "v1-single"
+
+
+def test_v2_missing_a_role_is_refused(tmp_path: Path):
+    six = {k: v for k, v in V2_TEST_MODELS.items() if k != "grey_worm"}
+    with pytest.raises(ConfigError, match="no model for role.*grey_worm"):
+        load_models_config(_cfg(tmp_path, models_yaml(v2=six)), version="v2-seven")
+
+
+def test_v2_unknown_role_is_refused(tmp_path: Path):
+    with pytest.raises(ConfigError, match="unknown role"):
+        load_models_config(_cfg(tmp_path, models_yaml(v2=dict(V2_TEST_MODELS, judge_d="fake/hotel:free"))),
+                           version="v2-seven")
+
+
+@pytest.mark.parametrize("text, match", [
+    ("versions:\n  v1-single:\n    model: a/b\n", "exactly v1-single, v2-seven"),
+    ("default_model: vendor/x:free\narrangement: single-model\n", "exactly v1-single, v2-seven"),
+    (models_yaml().replace("model: \"fake/single:free\"", "model: \"\""), "no model for role"),
+])
+def test_malformed_versions_block_is_refused(tmp_path: Path, text, match):
+    with pytest.raises(ConfigError, match=match):
+        load_models_config(_cfg(tmp_path, text), version="v1-single")
+
+
+def test_check_version_rules():
+    check_version("v1-single", {r: "a/one:free" for r in ROLE_IDS})
+    with pytest.raises(ConfigError, match="one model for all roles"):
+        check_version("v1-single", dict({r: "a/one:free" for r in ROLE_IDS}, judge_c="a/two:free"))
+    check_version("v2-seven", V2_TEST_MODELS)
+    with pytest.raises(ConfigError, match="share"):
+        check_version("v2-seven", {r: "a/one:free" for r in ROLE_IDS})
+
+
+def test_list_versions_reports_a_broken_v2_without_hiding_v1(tmp_path: Path):
+    shared = dict(V2_TEST_MODELS, tyrion_lannister="fake/alpha:free")
+    v1, v2 = list_versions(_cfg(tmp_path, models_yaml(v2=shared)))
+    assert (v1.id, v1.error) == ("v1-single", None) and v2.id == "v2-seven"
+    assert "jon_snow and tyrion_lannister share fake/alpha:free" in v2.error
+
+
+def test_real_config_defines_both_versions():
+    v1 = load_models_config(version="v1-single")
+    v2 = load_models_config(version="v2-seven")
+    assert len(set(v1.roles.values())) == 1 and len(set(v2.roles.values())) == 7
+    assert set(v1.roles) == set(v2.roles) == set(ROLE_IDS)
+    assert all(m.endswith(":free") for m in list(v1.roles.values()) + list(v2.roles.values()))

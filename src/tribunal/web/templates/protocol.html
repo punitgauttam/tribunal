@@ -41,7 +41,16 @@
   {% endif %}
 </div>
 <h1>Protocol · {{ p.case_id }}</h1>
-<p class="note">Run <code>{{ p.run_id }}</code> · {{ p.started_at }} · arrangement {{ p.arrangement or "—" }}</p>
+<p class="note">Run <code>{{ p.run_id }}</code> · {{ p.started_at }}</p>
+<section class="card run-version">
+  <p class="version-line"><strong>Version:</strong> <span data-version="{{ p.version or '' }}">{{ version }}</span></p>
+  {% if model_rows %}
+  <div class="table-wrap"><table class="models">
+    <thead><tr><th>Role</th><th>Model</th></tr></thead>
+    <tbody>{% for m in model_rows %}<tr data-role="{{ m.role }}"><td>{{ m.name }} <span class="kind">{{ m.kind }} · {{ m.detail }}</span></td><td>{{ m.model }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+  {% endif %}
+</section>
 
 {% if p.rulings %}
 <h2>The three rulings</h2>

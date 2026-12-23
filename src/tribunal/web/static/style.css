@@ -132,3 +132,14 @@ tr.outcome-error td, tr.outcome-invalid_format td { color: var(--fail); }
   .hero h1 { font-size: 1.9rem; }
   .run-form.inline { flex-direction: column; align-items: stretch; }
 }
+/* versions (spec v0.4) */
+fieldset.versions { border: 1px solid var(--line); border-radius: 6px; padding: .5rem 1rem; margin: 0 0 .75rem; }
+fieldset.versions legend { font-weight: 600; padding: 0 .25rem; }
+.version-option { display: flex; gap: .6rem; align-items: flex-start; padding: .4rem 0; cursor: pointer; }
+.version-option input { margin-top: .3rem; }
+.version-disabled { opacity: .7; cursor: not-allowed; }
+.version-models { margin: .25rem 0 0; padding-left: 1.1rem; font-size: .85rem; }
+.version-models .model { display: inline; }
+.run-version .version-line { margin: 0 0 .5rem; }
+table.models td, table.compare td, table.compare th { vertical-align: top; }
+table.compare .verdict { display: block; font-weight: 700; }

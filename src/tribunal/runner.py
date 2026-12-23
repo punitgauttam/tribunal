@@ -27,7 +27,8 @@ from tribunal.formats import (
     validate_advocate,
     validate_judge,
 )
-from tribunal.model_client import INVALID_FORMAT, OK, CallResult, MissingKeyError, ModelClient
+from tribunal.model_client import (INVALID_FORMAT, OK, CallResult, ConfigError, MissingKeyError, ModelClient,
+                                   check_version)
 from tribunal.protocol import write_run
 from tribunal.prompts import advocate_messages, format_retry_messages, judge_messages
 
@@ -68,7 +69,7 @@ class RunResult:
     case_id: str
     status: str
     run_dir: Path
-    arrangement: str | None = None
+    version: str | None = None  # "v1-single" or "v2-seven" (spec v0.4 §5)
     models: dict[str, str] = field(default_factory=dict)
     started_at: str = ""
     finished_at: str | None = None
@@ -205,7 +206,15 @@ class Runner:
             client.close()
 
     def _run_case(self, case: Case, client: ModelClient) -> None:
-        self.result.arrangement = client.config.arrangement
+        self.result.version = client.config.version
+        # Last guard (the app and CLI check first): a bad version config never reaches a model.
+        try:
+            check_version(client.config.version, client.config.roles,
+                          [p.id for p in case.advocates + case.judges])
+        except ConfigError as exc:
+            self.result.status = FAILED
+            self.result.error = f"version configuration invalid: {exc}"
+            return
         self.result.charge_sheet = case.charge_sheet
         self.result.advocates = [_record(a) for a in case.advocates]
         self.result.judges = [_record(j) for j in case.judges]

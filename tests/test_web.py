@@ -7,8 +7,8 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from tests.fakes import FakeModelClient, default_responder
-from tests.samples import NEW_SHEET, judge_output
+from tests.fakes import FakeModelClient, app_client_factory, default_responder
+from tests.samples import NEW_SHEET, V2_TEST_MODELS, judge_output, models_yaml
 from tribunal.web.app import create_app
 
 CASE = "TRB-JS-001"
@@ -16,9 +16,16 @@ COMBINING = re.compile(r"majority|tally|unanim|consensus|combined verdict|overal
                        r"\b[0-3] of 3\b|[0-3]\s*[-–]\s*[0-3] (split|ruling|decision)", re.IGNORECASE)
 
 
-def make(tmp_path: Path, responder=default_responder, key=True):
-    app = create_app(client_factory=lambda d: FakeModelClient(d, responder=responder), runs_base=tmp_path,
-                     key_check=lambda: key)
+def write_config(tmp_path: Path, text: str | None = None) -> Path:
+    path = tmp_path / "config" / "models.yaml"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text if text is not None else models_yaml(), encoding="utf-8")
+    return path
+
+
+def make(tmp_path: Path, responder=default_responder, key=True, config_text: str | None = None):
+    app = create_app(client_factory=app_client_factory(responder), runs_base=tmp_path,
+                     key_check=lambda: key, config_path=write_config(tmp_path, config_text))
     return app, TestClient(app)
 
 
@@ -30,8 +37,8 @@ def wait_done(app, run_id: str, timeout: float = 10.0):
     assert live.done
 
 
-def start_run(app, client) -> str:
-    resp = client.post("/run", data={"case_id": CASE}, follow_redirects=False)
+def start_run(app, client, version: str = "v1-single") -> str:
+    resp = client.post("/run", data={"case_id": CASE, "version": version}, follow_redirects=False)
     assert resp.status_code == 303, resp.text
     match = re.match(r"^/runs/(run-[^/]+)/live$", resp.headers["location"])
     assert match
@@ -69,7 +76,7 @@ def test_no_key_error_page_and_no_run(tmp_path):
     _, client = make(tmp_path, key=False)
     home = client.get("/").text
     assert "No API key configured" in home
-    resp = client.post("/run", data={"case_id": CASE}, follow_redirects=False)
+    resp = client.post("/run", data={"case_id": CASE, "version": "v1-single"}, follow_redirects=False)
     assert resp.status_code == 503 and "No API key configured" in resp.text
     assert not any(p.name.startswith("run-") for p in tmp_path.iterdir())
 
@@ -137,7 +144,7 @@ def test_second_run_is_refused_while_running(tmp_path):
     app, client = make(tmp_path, responder=slow)
     run_id = start_run(app, client)
     assert "disabled" in client.get("/").text.split("Run tribunal")[0].split("<button")[-1]
-    second = client.post("/run", data={"case_id": CASE}, follow_redirects=False)
+    second = client.post("/run", data={"case_id": CASE, "version": "v1-single"}, follow_redirects=False)
     assert second.status_code == 409 and "already in progress" in second.text
     assert client.get(f"/runs/{run_id}", follow_redirects=False).status_code == 303
     gate.set()
@@ -182,7 +189,7 @@ def make_no_model(tmp_path: Path):
         built.append(d)
         return FakeModelClient(d)
 
-    app = create_app(client_factory=factory, runs_base=tmp_path, key_check=lambda: True)
+    app = create_app(client_factory=lambda d, cfg: factory(d), runs_base=tmp_path, key_check=lambda: True)
     return app, TestClient(app), built
 
 
@@ -252,7 +259,7 @@ def test_pasted_text_is_escaped(tmp_path):
 
 
 def test_paste_works_without_key_and_still_starts_no_run(tmp_path):
-    app = create_app(client_factory=lambda d: pytest.fail("no model client may be built"), runs_base=tmp_path,
+    app = create_app(client_factory=lambda d, cfg: pytest.fail("no model client may be built"), runs_base=tmp_path,
                      key_check=lambda: False)
     resp = TestClient(app).post("/charge-sheet", data={"charge_sheet": NEW_SHEET})
     assert resp.status_code == 422 and "Profiles needed for this case" in resp.text

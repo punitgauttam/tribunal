@@ -25,7 +25,8 @@ BUDGET_CALL_FIELDS = ("call_id", "role", "model", "purpose", "attempt", "prompt_
 
 
 def build_budget(run_dir: Path, run_id: str, started_at: str | None = None,
-                 finished_at: str | None = None) -> dict[str, Any]:
+                 finished_at: str | None = None, version: str | None = None,
+                 models: dict[str, str] | None = None) -> dict[str, Any]:
     calls = [{k: c.get(k) for k in BUDGET_CALL_FIELDS} for c in read_calls(run_dir)]
     prompt = sum(c["prompt_tokens"] or 0 for c in calls)
     completion = sum(c["completion_tokens"] or 0 for c in calls)
@@ -35,6 +36,8 @@ def build_budget(run_dir: Path, run_id: str, started_at: str | None = None,
                       .total_seconds() * 1000)
     return {
         "run_id": run_id,
+        "version": version,
+        "models": dict(models or {}),  # role -> model
         "calls": calls,
         "totals": {
             "calls": len(calls),
@@ -64,8 +67,8 @@ def build_protocol(result: Any) -> dict[str, Any]:
         "case_id": data["case_id"],
         "status": data["status"],
         "error": data["error"],
-        "arrangement": data["arrangement"],
-        "models": data["models"],
+        "version": data["version"],
+        "models": data["models"],  # role -> model, for every role
         "started_at": data["started_at"],
         "finished_at": data["finished_at"],
         "charge_sheet": data.get("charge_sheet"),
@@ -141,6 +144,19 @@ def _rulings_table(rulings: list[dict]) -> list[str]:
     ]
 
 
+VERSION_LABELS = {"v1-single": "Version 1 (v1-single: one model for all 7 roles)",
+                  "v2-seven": "Version 2 (v2-seven: 7 distinct models, one per role)"}
+
+
+def version_label(record: dict) -> str:
+    """Version of a protocol or history row; older runs (before spec v0.4) have an arrangement instead."""
+    if record.get("version"):
+        return VERSION_LABELS.get(record["version"], record["version"])
+    if record.get("arrangement"):
+        return f"none (before v0.4; arrangement {record['arrangement']})"
+    return "—"
+
+
 def render_markdown(protocol: dict, budget: dict) -> str:
     lines = [
         f"# Tribunal protocol — {protocol['case_id']}",
@@ -148,9 +164,15 @@ def render_markdown(protocol: dict, budget: dict) -> str:
         f"**Run status: {protocol['status']}**" + (f" — {protocol['error']}" if protocol["error"] else ""),
         "",
         f"Run ID: `{protocol['run_id']}` · Started: {protocol['started_at']} · Finished: {protocol['finished_at']}"
-        f" · Arrangement: {protocol['arrangement']}",
+        f" · Version: {version_label(protocol)}",
         "",
     ]
+    if protocol.get("models"):
+        names = {a["advocate"]: a["name"] for a in protocol["arguments"]}
+        names.update({r["judge"]: r["name"] for r in protocol["rulings"]})
+        lines += ["## Models", "", "| Role | Model |", "|---|---|"]
+        lines += [f"| {_cell(names.get(role, role))} | {_cell(model)} |" for role, model in protocol["models"].items()]
+        lines += [""]
     if protocol.get("charge_sheet"):
         lines += ["## Charge sheet", "", protocol["charge_sheet"], ""]
     if protocol["arguments"]:
@@ -190,16 +212,23 @@ def _connect(runs_base: Path) -> sqlite3.Connection:
     con.execute("""CREATE TABLE IF NOT EXISTS runs (
         run_id TEXT PRIMARY KEY, case_id TEXT NOT NULL, status TEXT NOT NULL,
         started_at TEXT, finished_at TEXT, total_cost_usd REAL, calls INTEGER, arrangement TEXT)""")
+    columns = {row[1] for row in con.execute("PRAGMA table_info(runs)")}
+    for name, kind in (("version", "TEXT"), ("total_tokens", "INTEGER"), ("wall_time_ms", "INTEGER")):
+        if name not in columns:  # index written before spec v0.4
+            con.execute(f"ALTER TABLE runs ADD COLUMN {name} {kind}")
     return con
 
 
 def index_run(runs_base: Path, protocol: dict, budget: dict) -> None:
     con = _connect(runs_base)
     with con:
-        con.execute("INSERT OR REPLACE INTO runs VALUES (?,?,?,?,?,?,?,?)", (
+        con.execute("""INSERT OR REPLACE INTO runs (run_id, case_id, status, started_at, finished_at,
+            total_cost_usd, calls, arrangement, version, total_tokens, wall_time_ms)
+            VALUES (?,?,?,?,?,?,?,?,?,?,?)""", (
             protocol["run_id"], protocol["case_id"], protocol["status"], protocol["started_at"],
             protocol["finished_at"], budget["totals"]["cost_usd"], budget["totals"]["calls"],
-            protocol["arrangement"]))
+            protocol.get("arrangement"), protocol.get("version"), budget["totals"]["total_tokens"],
+            budget["totals"]["wall_time_ms"]))
     con.close()
 
 
@@ -210,7 +239,17 @@ def list_runs(runs_base: Path) -> list[dict]:
     con.row_factory = sqlite3.Row
     rows = [dict(r) for r in con.execute("SELECT * FROM runs ORDER BY started_at DESC, run_id DESC")]
     con.close()
+    for row in rows:
+        row["version_label"] = version_label(row)
     return rows
+
+
+def latest_run(runs_base: Path, case_id: str, version: str) -> dict | None:
+    """The most recent indexed run of `case_id` in `version` (any status), or None."""
+    for row in list_runs(runs_base):
+        if row["case_id"] == case_id and row.get("version") == version:
+            return row
+    return None
 
 
 # --------------------------------------------------------------------------- write
@@ -221,7 +260,8 @@ def write_run(result: Any) -> dict[str, Path]:
     run_dir = Path(result.run_dir)
     run_dir.mkdir(parents=True, exist_ok=True)
     protocol = build_protocol(result)
-    budget = build_budget(run_dir, result.run_id, result.started_at, result.finished_at)
+    budget = build_budget(run_dir, result.run_id, result.started_at, result.finished_at,
+                          version=result.version, models=result.models)
     paths = {name: run_dir / name for name in (PROTOCOL_JSON, PROTOCOL_MD, BUDGET_JSON)}
     paths[PROTOCOL_JSON].write_text(json.dumps(protocol, indent=2, ensure_ascii=False), encoding="utf-8")
     paths[BUDGET_JSON].write_text(json.dumps(budget, indent=2, ensure_ascii=False), encoding="utf-8")

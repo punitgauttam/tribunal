@@ -43,7 +43,7 @@ def test_protocol_keeps_three_rulings_apart(tmp_path: Path):
     assert all(r["ruling"]["verdict"] in ("JUSTIFIED", "NOT JUSTIFIED") for r in protocol["rulings"])
     assert len(protocol["arguments"]) == 4
     top_level = set(protocol)
-    assert top_level == {"run_id", "case_id", "status", "error", "arrangement", "models", "started_at",
+    assert top_level == {"run_id", "case_id", "status", "error", "version", "models", "started_at",
                          "finished_at", "charge_sheet", "arguments", "rulings"}
     assert not any(COMBINING.search(k) for k in _keys(protocol))
 

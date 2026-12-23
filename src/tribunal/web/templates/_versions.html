@@ -1,0 +1,22 @@
+{# Version picker (spec v0.4 §5, §7.1 step 2). No version is preselected: the user chooses. #}
+{% macro version_picker(versions, versions_error, names={}) -%}
+<fieldset class="versions">
+  <legend>Choose a version</legend>
+  {% if versions_error %}<p class="error-text" role="alert">Models configuration cannot be read: {{ versions_error }}</p>{% endif %}
+  {% for v in versions %}
+  <label class="version-option{% if v.error %} version-disabled{% endif %}">
+    <input type="radio" name="version" value="{{ v.id }}" required {% if v.error %}disabled{% endif %}>
+    <span class="version-text">
+      <strong>{{ v.label }}</strong> <code>{{ v.id }}</code> — {{ v.description }}
+      {% if v.error %}<span class="error-text" role="alert">Cannot run: {{ v.error }}</span>
+      {% elif v.id == "v1-single" %}<span class="model">{{ v.roles.values() | first }}</span>
+      {% else %}
+      <details><summary>The seven models</summary>
+        <ul class="version-models">{% for role, model in v.roles.items() %}<li>{{ names.get(role, role) }}: <span class="model">{{ model }}</span></li>{% endfor %}</ul>
+      </details>
+      {% endif %}
+    </span>
+  </label>
+  {% endfor %}
+</fieldset>
+{%- endmacro %}

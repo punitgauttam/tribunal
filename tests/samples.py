@@ -48,3 +48,22 @@ NEW_SHEET = """# Charge sheet — TRB-XY-002: A new case
 
 - **Necessity:** Was there another way?
 """
+
+
+# A models config for tests (spec v0.4 §5): v1 on one fake model, v2 on seven distinct fake models.
+V2_TEST_MODELS = {
+    "jon_snow": "fake/alpha:free", "tyrion_lannister": "fake/bravo:free", "daenerys_targaryen": "fake/charlie:free",
+    "grey_worm": "fake/delta:free", "judge_a": "fake/echo:free", "judge_b": "fake/foxtrot:free",
+    "judge_c": "fake/golf:free",
+}
+
+
+def models_yaml(v1_model: str = "fake/single:free", v2: dict | None = None) -> str:
+    v2 = V2_TEST_MODELS if v2 is None else v2
+    lines = ["default_version: v1-single", "versions:", "  v1-single:", '    label: "Version 1"',
+             '    description: "One model plays all seven roles."', f'    model: "{v1_model}"',
+             "  v2-seven:", '    label: "Version 2"', '    description: "Seven different models, one per role."',
+             "    roles:"]
+    lines += [f'      {role}: "{model}"' for role, model in v2.items()]
+    lines += ["settings:", "  max_retries: 1", "  retry_backoff_seconds: 0"]
+    return "\n".join(lines) + "\n"

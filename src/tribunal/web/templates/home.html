@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_versions.html" import version_picker %}
 {% block content %}
 <section class="hero">
   <h1>The Tribunal</h1>
@@ -11,6 +12,7 @@
   <select id="case_id" name="case_id">
     {% for c in cases %}<option value="{{ c }}" {% if c == default_case %}selected{% endif %}>{{ c }}</option>{% endfor %}
   </select>
+  {{ version_picker(versions, versions_error) }}
   <div class="actions">
     <a class="button secondary" id="view-case" href="/case/{{ default_case }}">Read the case first</a>
     <button type="submit" {% if busy or not key_ok %}disabled{% endif %}>Run tribunal</button>

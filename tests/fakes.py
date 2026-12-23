@@ -17,11 +17,15 @@ from tribunal.model_client import ModelClient, ModelsConfig, _Attempt
 ROLES = ("jon_snow", "tyrion_lannister", "daenerys_targaryen", "grey_worm", "judge_a", "judge_b", "judge_c")
 
 
-def fake_config(**overrides: Any) -> ModelsConfig:
+FAKE_V2_MODELS = {r: f"fake/{r.replace('_', '-')}:free" for r in ROLES}  # 7 distinct fake models
+
+
+def fake_config(version: str = "v1-single", **overrides: Any) -> ModelsConfig:
+    roles = dict(FAKE_V2_MODELS) if version == "v2-seven" else {r: "fake/model:free" for r in ROLES}
     values: dict[str, Any] = dict(
-        arrangement="single-model",
-        default_model="fake/model:free",
-        roles={r: "fake/model:free" for r in ROLES},
+        version=version,
+        roles=roles,
+        label="Version 2" if version == "v2-seven" else "Version 1",
         temperature=0.0,
         timeout_seconds=1,
         max_retries=1,
@@ -82,3 +86,10 @@ class FakeModelClient(ModelClient):
             "usage": {"prompt_tokens": 100 + n, "completion_tokens": 50, "cost": 0.0001},
         }
         return _Attempt(200, body, None)
+
+
+def app_client_factory(responder: Responder = default_responder):
+    """`client_factory(run_dir, config)` for create_app: the fake client, with the chosen version's models."""
+    def factory(run_dir: Path, config: ModelsConfig) -> FakeModelClient:
+        return FakeModelClient(run_dir, responder=responder, config=fake_config(config.version, roles=dict(config.roles)))
+    return factory

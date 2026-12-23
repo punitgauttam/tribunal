@@ -48,11 +48,27 @@ class ConfigError(RuntimeError):
 # --------------------------------------------------------------------------- config
 
 
+V1_SINGLE, V2_SEVEN = "v1-single", "v2-seven"
+VERSION_IDS = (V1_SINGLE, V2_SEVEN)  # spec v0.4 §5: exactly two versions (D-014)
+ROLE_IDS = ("jon_snow", "tyrion_lannister", "daenerys_targaryen", "grey_worm", "judge_a", "judge_b", "judge_c")
+
+
+@dataclass(frozen=True)
+class VersionInfo:
+    """One version as the interface shows it: ID, label, one-line explanation, role -> model."""
+    id: str
+    label: str
+    description: str
+    roles: dict[str, str]
+    error: str | None = None  # set when this version's configuration is not runnable
+
+
 @dataclass(frozen=True)
 class ModelsConfig:
-    arrangement: str
-    default_model: str
+    version: str  # "v1-single" or "v2-seven"
     roles: dict[str, str]  # role -> model id (already resolved)
+    label: str = ""
+    description: str = ""
     temperature: float = 0.4
     timeout_seconds: float = 90.0
     call_deadline_seconds: float = 240.0
@@ -69,52 +85,103 @@ class ModelsConfig:
         return sorted(set(self.roles.values()))
 
 
-def _resolve(value: Any, default_model: str, aliases: dict[str, str]) -> str:
-    if value in (None, "", "default"):
-        return default_model
-    value = str(value)
-    return aliases.get(value, value)
+def check_version(version: str, roles: dict[str, str], role_ids: tuple[str, ...] | list[str] = ROLE_IDS) -> None:
+    """Raise ConfigError unless `roles` is a valid model map for `version` over `role_ids`.
 
-
-def load_models_config(path: Path | None = None, arrangement: str | None = None) -> ModelsConfig:
-    """Read config/models.yaml and resolve the model for every role.
-
-    `arrangement` names an entry under `arrangements:`; each arrangement gives a
-    model for `advocates` and `judges` (spec §5 steps 1–2) and may add its own
-    `roles:` map, one model per role (step 3). Top-level `roles:` entries that are
-    not "default" override everything.
-    `arrangement`, if given, overrides the file's `arrangement` key (CLI `--arrangement`).
+    v1-single: every role on the same one model. v2-seven: one model per role, all distinct.
     """
+    if version not in VERSION_IDS:
+        raise ConfigError(f"unknown version {version!r}; choose one of {', '.join(VERSION_IDS)}")
+    missing = [r for r in role_ids if not roles.get(r)]
+    if missing:
+        raise ConfigError(f"{version}: no model for role(s) {', '.join(missing)}")
+    for role in role_ids:
+        if "/" not in roles[role]:
+            raise ConfigError(f"{version}: model for {role} must be an OpenRouter ID such as 'vendor/model:free', "
+                              f"got {roles[role]!r}")
+    used = [roles[r] for r in role_ids]
+    if version == V1_SINGLE and len(set(used)) != 1:
+        raise ConfigError(f"{V1_SINGLE} must use one model for all roles, got {len(set(used))}: "
+                          f"{', '.join(sorted(set(used)))}")
+    if version == V2_SEVEN:
+        shared: dict[str, list[str]] = {}
+        for r in role_ids:
+            shared.setdefault(roles[r], []).append(r)
+        dupes = {m: rs for m, rs in shared.items() if len(rs) > 1}
+        if dupes:
+            detail = "; ".join(f"{' and '.join(rs)} share {m}" for m, rs in dupes.items())
+            raise ConfigError(f"{V2_SEVEN} needs {len(role_ids)} distinct models, one per role: {detail}. "
+                              "No run was started.")
+
+
+def _read_config(path: Path | None) -> dict:
     path = path or CONFIG_PATH
     try:
         raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
     except (OSError, yaml.YAMLError) as exc:
         raise ConfigError(f"cannot read {path.name}: {exc}") from exc
+    if not isinstance(raw, dict):
+        raise ConfigError(f"{path.name} must be a mapping")
+    versions = raw.get("versions")
+    if not isinstance(versions, dict) or sorted(versions) != sorted(VERSION_IDS):
+        raise ConfigError(f"{path.name}: 'versions' must define exactly {', '.join(VERSION_IDS)}")
+    return raw
 
-    default_model = str(raw.get("default_model") or "")
-    if "/" not in default_model:
-        raise ConfigError("default_model must be an OpenRouter model ID such as 'vendor/model:free'")
-    aliases = {str(k): str(v) for k, v in (raw.get("models") or {}).items()}
-    arrangement = str(arrangement or raw.get("arrangement") or "single-model")
-    arrangements = raw.get("arrangements") or {}
-    if arrangements and arrangement not in arrangements:
-        raise ConfigError(f"arrangement '{arrangement}' is not defined under 'arrangements'")
-    groups = arrangements.get(arrangement) or {}
 
-    roles: dict[str, str] = {}
-    for role, value in (raw.get("roles") or {}).items():
-        group = "judges" if str(role).startswith("judge") else "advocates"
-        base = _resolve(groups.get(group), default_model, aliases)
-        per_role = (groups.get("roles") or {}).get(role)
-        if per_role not in (None, "", "default"):
-            base = _resolve(per_role, default_model, aliases)
-        roles[str(role)] = base if value in (None, "", "default") else _resolve(value, default_model, aliases)
+def _version_roles(version: str, entry: dict) -> dict[str, str]:
+    if version == V1_SINGLE:
+        if entry.get("roles"):
+            raise ConfigError(f"{V1_SINGLE} takes one 'model', not a 'roles' map")
+        model = str(entry.get("model") or "")
+        return {r: model for r in ROLE_IDS}
+    if entry.get("model"):
+        raise ConfigError(f"{V2_SEVEN} takes a 'roles' map of 7 role -> model pairs, not one 'model'")
+    roles = entry.get("roles") or {}
+    if not isinstance(roles, dict):
+        raise ConfigError(f"{V2_SEVEN}: 'roles' must map role -> model")
+    extra = sorted(set(map(str, roles)) - set(ROLE_IDS))
+    if extra:
+        raise ConfigError(f"{V2_SEVEN}: unknown role(s) {', '.join(extra)}")
+    return {str(k): str(v or "") for k, v in roles.items()}
 
+
+def list_versions(path: Path | None = None) -> list[VersionInfo]:
+    """Both versions, each with its role -> model map and, if it cannot run, the reason."""
+    raw = _read_config(path)
+    out = []
+    for vid in VERSION_IDS:
+        entry = raw["versions"][vid] or {}
+        try:
+            roles = _version_roles(vid, entry)
+            error = None
+            check_version(vid, roles)
+        except ConfigError as exc:
+            roles, error = {}, str(exc)
+        out.append(VersionInfo(id=vid, label=str(entry.get("label") or vid),
+                               description=str(entry.get("description") or ""), roles=roles, error=error))
+    return out
+
+
+def load_models_config(path: Path | None = None, version: str | None = None) -> ModelsConfig:
+    """Read config/models.yaml and resolve the model of every role for one version (spec v0.4 §5).
+
+    `version` is "v1-single" or "v2-seven"; omitted, the file's `default_version` is used.
+    Raises ConfigError if the version is unknown or its models break the version's rule
+    (v1: one model; v2: seven distinct models), so no run can start on a bad configuration.
+    """
+    raw = _read_config(path)
+    version = str(version or raw.get("default_version") or V1_SINGLE)
+    if version not in VERSION_IDS:
+        raise ConfigError(f"unknown version {version!r}; choose one of {', '.join(VERSION_IDS)}")
+    entry = raw["versions"][version] or {}
+    roles = _version_roles(version, entry)
+    check_version(version, roles)
     s = raw.get("settings") or {}
     return ModelsConfig(
-        arrangement=arrangement,
-        default_model=default_model,
+        version=version,
         roles=roles,
+        label=str(entry.get("label") or version),
+        description=str(entry.get("description") or ""),
         temperature=float(s.get("temperature", 0.4)),
         timeout_seconds=float(s.get("timeout_seconds", 90)),
         call_deadline_seconds=float(s.get("call_deadline_seconds", 240)),
@@ -420,5 +487,6 @@ def public_calls_jsonl(run_dir: Path) -> str:
 
 __all__ = [
     "CallResult", "ModelClient", "ModelsConfig", "MissingKeyError", "ConfigError", "load_models_config",
+    "list_versions", "check_version", "VersionInfo", "VERSION_IDS", "V1_SINGLE", "V2_SEVEN", "ROLE_IDS",
     "api_key_present", "read_calls", "redact_secrets", "public_calls_jsonl", "OK", "INVALID_FORMAT", "RETRY", "ERROR",
 ]

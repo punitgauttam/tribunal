@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Compare versions · {{ case_id }} · Tribunal{% endblock %}
+{% block content %}
+<h1>Compare versions · {{ case_id }}</h1>
+<p class="note">The latest Version 1 run and the latest Version 2 run of this case, next to each other. Each judge's verdict
+  is shown on its own. This page does not count, combine or score verdicts, within a run or across versions.</p>
+
+<div class="card table-wrap">
+<table class="compare">
+  <thead>
+    <tr><th></th>{% for c in columns %}<th data-version="{{ c.version }}">{{ c.label }}</th>{% endfor %}</tr>
+  </thead>
+  <tbody>
+    <tr><th>Run</th>{% for c in columns %}<td>{% if c.run %}<a href="/runs/{{ c.run.protocol.run_id }}">{{ c.run.protocol.run_id }}</a>{% else %}<span class="empty">No {{ c.label }} run of this case yet.</span>{% endif %}</td>{% endfor %}</tr>
+    <tr><th>Status</th>{% for c in columns %}<td>{% if c.run %}<span class="pill pill-{{ c.run.protocol.status | lower }}">{{ c.run.protocol.status }}</span>{% else %}—{% endif %}</td>{% endfor %}</tr>
+    {% for j in judges %}
+    <tr class="judge-row" data-judge="{{ j.judge }}"><th>{{ j.name }} <span class="kind">{{ j.title }}</span></th>
+      {% for c in columns %}<td>
+        {% set ns = namespace(r=none) %}
+        {% if c.run %}{% for r in c.run.protocol.rulings %}{% if r.judge == j.judge %}{% set ns.r = r %}{% endif %}{% endfor %}{% endif %}
+        {% if ns.r and ns.r.ruling %}<span class="verdict">{{ ns.r.ruling.verdict }}</span><span class="model">{{ ns.r.model }}</span>
+        {% elif ns.r %}<span class="failure-title">FAILED</span> <span class="note">{{ (ns.r.failure.kind if ns.r.failure else "no output") | replace("_", " ") }}</span>
+        {% else %}—{% endif %}
+      </td>{% endfor %}
+    </tr>
+    {% endfor %}
+    <tr><th>Models by role</th>{% for c in columns %}<td>{% if c.run and c.run.protocol.models %}
+      <ul class="version-models">{% for role, model in c.run.protocol.models.items() %}<li>{{ role }}: <span class="model">{{ model }}</span></li>{% endfor %}</ul>
+      <span class="note">{{ c.run.budget.models_used | length }} distinct model(s) called</span>{% else %}—{% endif %}</td>{% endfor %}</tr>
+    <tr><th>Calls</th>{% for c in columns %}<td>{{ c.run.budget.totals.calls if c.run else "—" }}</td>{% endfor %}</tr>
+    <tr><th>Tokens</th>{% for c in columns %}<td>{% if c.run %}{% set t = c.run.budget.totals %}{{ t.prompt_tokens }} + {{ t.completion_tokens }} = {{ t.total_tokens }}{% else %}—{% endif %}</td>{% endfor %}</tr>
+    <tr><th>Cost</th>{% for c in columns %}<td>{% if c.run %}${{ "%.6f" | format(c.run.budget.totals.cost_usd) }}{% else %}—{% endif %}</td>{% endfor %}</tr>
+    <tr><th>Time</th>{% for c in columns %}<td>{% if c.run %}{% set t = c.run.budget.totals %}{{ "%.1f" | format(t.latency_ms / 1000) }} s model{% if t.wall_time_ms is not none %} · {{ "%.1f" | format(t.wall_time_ms / 1000) }} s wall{% endif %}{% else %}—{% endif %}</td>{% endfor %}</tr>
+  </tbody>
+</table>
+</div>
+<p class="note">Read each run's protocol for the reasons behind every ruling. The judgment is yours.</p>
+{% endblock %}

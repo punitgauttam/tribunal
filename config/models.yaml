@@ -1,50 +1,33 @@
-# Model arrangement for each role. All calls go through src/tribunal/model_client.py.
-# Free OpenRouter models end in ":free". Check the current list at
-# https://openrouter.ai/models (filter: free) and record every change in docs/DECISIONS.md.
+# Models per role for the two versions of the Tribunal (spec v0.4 §5, DECISIONS D-014).
+# All calls go through src/tribunal/model_client.py. Free OpenRouter models end in ":free";
+# the current list is at https://openrouter.ai/models (filter: free). Record every change in
+# docs/DECISIONS.md.
 #
-# `arrangement` picks one entry under `arrangements` (spec §5):
-#   single-model -> step 1: all 7 roles on default_model
-#   split        -> step 2: advocates on one model, judges on another
-#   per-role     -> step 3: up to one model per role (the arrangement's own `roles` map)
-# Top-level `roles` entries other than `default` override any arrangement.
+# Exactly two versions. Everything except the models is identical in both.
+#   v1-single: one `model` plays all 7 roles.
+#   v2-seven:  `roles` maps each of the 7 roles to its own model; no model may appear twice.
+#              The code refuses to start a v2 run otherwise (model_client.check_version).
+# The old three-step arrangement (single-model / split / per-role) is history: D-007, D-009, D-010.
 
-arrangement: single-model
-default_model: "nvidia/nemotron-3.5-super-vl:free"
+default_version: v1-single   # used by the CLI when --version is not given; the app always asks
 
-models:   # aliases usable in `arrangements` and `roles`
-  nemotron: "nvidia/nemotron-3.5-super-vl:free"
-  intellect: "prime-intellect/intellect-4:free"
-  flint: "recursive/flint-v1.1:free"
-  lightning: "nvidia/nemotron-3.5-lightning:free"
-  nano: "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
-  lfm: "liquid/lfm-3-1.7b:free"
-  ultra: "nvidia/nemotron-3-ultra-550b-a55b:free"
+versions:
+  v1-single:
+    label: "Version 1"
+    description: "One model plays all seven roles: four advocates and three judges."
+    model: "nvidia/nemotron-3.5-super-vl:free"
 
-arrangements:
-  single-model:
-    advocates: default
-    judges: default
-  split:
-    advocates: lightning
-    judges: nemotron
-  per-role:   # D-010: the free models that answered a probe on 2026-12-22 (5 of 11)
-    roles:
-      jon_snow: lightning
-      tyrion_lannister: nano
-      daenerys_targaryen: lfm
-      grey_worm: nemotron
-      judge_a: ultra       # answered the 2026-12-22 probe (HTTP 400 on 2026-12-21)
-      judge_b: nano
-      judge_c: nemotron    # 2026-12-21: intellect 429 (PARTIAL), then lfm hit the daily quota; Super has ruled validly as Judge C every time (D-010)
-
-roles:
-  jon_snow: default
-  tyrion_lannister: default
-  daenerys_targaryen: default
-  grey_worm: default
-  judge_a: default
-  judge_b: default
-  judge_c: default
+  v2-seven:
+    label: "Version 2"
+    description: "Seven different models, one per role. No model plays two roles."
+    roles:   # PENDING the D-015 probe: seven distinct IDs already on record (D-006, D-007, D-010)
+      jon_snow: "nvidia/nemotron-3.5-lightning:free"
+      tyrion_lannister: "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+      daenerys_targaryen: "liquid/lfm-3-1.7b:free"
+      grey_worm: "prime-intellect/intellect-4:free"
+      judge_a: "nvidia/nemotron-3-ultra-550b-a55b:free"
+      judge_b: "z-ai/glm-5.3:free"
+      judge_c: "nvidia/nemotron-3.5-super-vl:free"
 
 settings:
   temperature: 0.4

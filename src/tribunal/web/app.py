@@ -25,9 +25,11 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from tribunal import PROJECT_ROOT, runs_dir
 from tribunal.case_loader import CaseError, ChargeSheetError, list_cases, load_case, parse_charge_sheet
-from tribunal.model_client import (CALLS_FILE, ConfigError, ModelClient, api_key_present, api_key_shape_ok,
-                                   load_models_config, public_calls_jsonl)
-from tribunal.protocol import BUDGET_JSON, PROTOCOL_JSON, PROTOCOL_MD, list_runs, load_protocol
+from tribunal.model_client import (CALLS_FILE, VERSION_IDS, ConfigError, ModelClient, ModelsConfig, api_key_present,
+                                   api_key_shape_ok, check_version, list_versions, load_models_config,
+                                   public_calls_jsonl)
+from tribunal.protocol import (BUDGET_JSON, PROTOCOL_JSON, PROTOCOL_MD, latest_run, list_runs, load_protocol,
+                               version_label)
 from tribunal.runner import Runner
 
 HERE = Path(__file__).resolve().parent
@@ -48,6 +50,7 @@ FAILURE_HELP = {
 class LiveRun:
     run_id: str
     case_id: str
+    version: str | None = None
     started: float = field(default_factory=time.time)
     events: list[dict[str, Any]] = field(default_factory=list)
     done: bool = False
@@ -66,7 +69,8 @@ class RunManager:
         with self._lock:
             return self.active if self.active and not self.active.done else None
 
-    def start(self, case_id: str, runner_factory: Callable[[Callable[[dict], None]], Runner]) -> LiveRun:
+    def start(self, case_id: str, runner_factory: Callable[[Callable[[dict], None]], Runner],
+              version: str | None = None) -> LiveRun:
         with self._lock:
             if self.active and not self.active.done:
                 raise RuntimeError("a run is already in progress")
@@ -78,7 +82,7 @@ class RunManager:
                     live.events.append(event)
 
             runner = runner_factory(sink)
-            live = LiveRun(run_id=runner.run_id, case_id=case_id)
+            live = LiveRun(run_id=runner.run_id, case_id=case_id, version=version)
             holder["live"] = live
             self.active = live
             self.recent[live.run_id] = live
@@ -101,9 +105,10 @@ class RunManager:
         return self.recent.get(run_id)
 
 
-def create_app(*, client_factory: Callable[[Path], ModelClient] | None = None,
+def create_app(*, client_factory: Callable[[Path, ModelsConfig], ModelClient] | None = None,
                runs_base: Path | None = None, key_check: Callable[[], bool] = api_key_present,
-               cases_dir: Path | None = None) -> FastAPI:
+               cases_dir: Path | None = None, config_path: Path | None = None) -> FastAPI:
+    """`client_factory(run_dir, config)` builds the model client of a run (tests pass the fake client)."""
     load_dotenv(PROJECT_ROOT / ".env")  # no-op when .env is absent (e.g. on Render)
     app = FastAPI(title="Tribunal", docs_url=None, redoc_url=None, openapi_url=None)
     templates = Jinja2Templates(directory=str(HERE / "templates"))
@@ -127,12 +132,16 @@ def create_app(*, client_factory: Callable[[Path], ModelClient] | None = None,
             raise HTTPException(status_code=404, detail="no such run")
         return base_dir() / run_id
 
-    def models_info() -> dict[str, Any] | None:
+    def versions_info() -> tuple[list[Any], str | None]:
+        """Both versions for the version picker, or ([], reason) if the config cannot be read."""
         try:
-            cfg = load_models_config()
-            return {"arrangement": cfg.arrangement, "roles": cfg.roles}
-        except ConfigError:
-            return None
+            return list_versions(config_path), None
+        except ConfigError as exc:
+            return [], str(exc)
+
+    def page_versions() -> dict[str, Any]:
+        versions, error = versions_info()
+        return {"versions": versions, "versions_error": error}
 
     @app.get("/healthz")
     def healthz() -> dict[str, Any]:
@@ -145,7 +154,7 @@ def create_app(*, client_factory: Callable[[Path], ModelClient] | None = None,
     def home(request: Request) -> HTMLResponse:
         cases = list_cases(cases_dir)
         return page(request, "home.html", cases=cases, default_case=DEFAULT_CASE if DEFAULT_CASE in cases
-                    else (cases[0] if cases else None))
+                    else (cases[0] if cases else None), **page_versions())
 
     @app.get("/case/{case_id}", response_class=HTMLResponse)
     def case_view(request: Request, case_id: str) -> HTMLResponse:
@@ -153,10 +162,10 @@ def create_app(*, client_factory: Callable[[Path], ModelClient] | None = None,
             case = load_case(case_id, cases_dir=cases_dir)
         except CaseError as exc:
             return error_page(request, "Case cannot be loaded", str(exc), 404, ("/", "Back to cases"))
-        return page(request, "case.html", case=case, models=models_info())
+        return page(request, "case.html", case=case, **page_versions())
 
     @app.post("/run")
-    def start_run(request: Request, case_id: str = Form(...)) -> Response:
+    def start_run(request: Request, case_id: str = Form(...), version: str = Form("")) -> Response:
         if not key_check():
             return error_page(
                 request, "No API key configured",
@@ -168,17 +177,32 @@ def create_app(*, client_factory: Callable[[Path], ModelClient] | None = None,
             return error_page(request, "A run is already in progress",
                               "Only one run at a time. No second run was started.", 409,
                               (f"/runs/{live.run_id}/live", "Watch the current run"))
+        if version not in VERSION_IDS:
+            return error_page(request, "Choose a version",
+                              f"Choose Version 1 (v1-single) or Version 2 (v2-seven) before running"
+                              f"{'' if not version else f'; {version!r} is not a version'}. No run was started.",
+                              400, (f"/case/{case_id}" if re.fullmatch(r"[A-Z0-9-]+", case_id) else "/",
+                                    "Back to the case"))
         try:
-            load_case(case_id, cases_dir=cases_dir)
+            case = load_case(case_id, cases_dir=cases_dir)
         except CaseError as exc:
             return error_page(request, "Case cannot be run", str(exc), 400, ("/", "Back to cases"))
+        try:
+            config = load_models_config(config_path, version=version)
+            check_version(version, config.roles, [p.id for p in case.advocates + case.judges])
+        except ConfigError as exc:
+            return error_page(request, "This version cannot run", str(exc), 400,
+                              (f"/case/{case_id}", "Back to the case"))
+
+        def make_client(run_dir: Path) -> ModelClient:
+            return (client_factory or (lambda d, c: ModelClient(d, config=c)))(run_dir, config)
 
         def factory(sink: Callable[[dict], None]) -> Runner:
-            return Runner(case_id, client_factory=client_factory, runs_base=base_dir(), on_event=sink,
+            return Runner(case_id, client_factory=make_client, runs_base=base_dir(), on_event=sink,
                           cases_dir=cases_dir)
 
         try:
-            live = manager.start(case_id, factory)
+            live = manager.start(case_id, factory, version=version)
         except RuntimeError:
             return error_page(request, "A run is already in progress",
                               "Only one run at a time. No second run was started.", 409)
@@ -210,7 +234,7 @@ def create_app(*, client_factory: Callable[[Path], ModelClient] | None = None,
         except CaseError:
             roles = []
         return page(request, "live.html", run_id=run_id, case_id=live.case_id, roles=roles,
-                    started=int(live.started * 1000))
+                    started=int(live.started * 1000), version=version_label({"version": live.version}))
 
     @app.get("/runs/{run_id}/events")
     async def events(run_id: str) -> StreamingResponse:
@@ -250,7 +274,13 @@ def create_app(*, client_factory: Callable[[Path], ModelClient] | None = None,
         protocol, budget = load_protocol(run_dir)
         defence = [a for a in protocol["arguments"] if a["side"] == "defence"]
         prosecution = [a for a in protocol["arguments"] if a["side"] == "prosecution"]
+        names = {a["advocate"]: (a["name"], "advocate", a["side"]) for a in protocol["arguments"]}
+        names.update({r["judge"]: (r["name"], "judge", r["title"]) for r in protocol["rulings"]})
+        model_rows = [{"role": role, "name": names.get(role, (role, "", ""))[0],
+                       "kind": names.get(role, ("", "", ""))[1], "detail": names.get(role, ("", "", ""))[2],
+                       "model": model} for role, model in (protocol.get("models") or {}).items()]
         return page(request, "protocol.html", p=protocol, budget=budget, defence=defence,
+                    version=version_label(protocol), model_rows=model_rows,
                     prosecution=prosecution, failure_help=FAILURE_HELP, closing=CLOSING_LINE,
                     has_calls=(run_dir / CALLS_FILE).is_file())
 
@@ -266,6 +296,27 @@ def create_app(*, client_factory: Callable[[Path], ModelClient] | None = None,
                             headers={"Content-Disposition": f'attachment; filename="{run_id}-{CALLS_FILE}"'})
         media = "text/markdown; charset=utf-8" if filename.endswith(".md") else "application/json"
         return FileResponse(path, media_type=media, filename=f"{run_id}-{filename}")
+
+    @app.get("/compare/{case_id}", response_class=HTMLResponse)
+    def compare(request: Request, case_id: str) -> HTMLResponse:
+        """Latest v1 and latest v2 run of one case, next to each other. Nothing is combined (spec §7.1 step 6)."""
+        if case_id not in list_cases(cases_dir):
+            return error_page(request, "Case not found", f"No case folder {case_id!r}.", 404, ("/", "Back to home"))
+        columns = []
+        for version in VERSION_IDS:
+            row = latest_run(base_dir(), case_id, version)
+            run = None
+            if row and (base_dir() / row["run_id"] / PROTOCOL_JSON).exists():
+                protocol, budget = load_protocol(base_dir() / row["run_id"])
+                run = {"protocol": protocol, "budget": budget}
+            columns.append({"version": version, "label": version_label({"version": version}), "run": run})
+        judges = []
+        for col in columns:
+            for r in (col["run"]["protocol"]["rulings"] if col["run"] else []):
+                if r["judge"] not in [j["judge"] for j in judges]:
+                    judges.append({"judge": r["judge"], "name": r["name"], "title": r["title"]})
+        judges.sort(key=lambda j: j["judge"])
+        return page(request, "compare.html", case_id=case_id, columns=columns, judges=judges)
 
     @app.get("/history", response_class=HTMLResponse)
     def history(request: Request) -> HTMLResponse:
