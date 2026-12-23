@@ -1,6 +1,6 @@
 # Tribunal — Specification
 
-Version 0.2 · 21 December 2026 · Owner: Punit Gautam (with Abhay Dixit)
+Version 0.3 · 23 December 2026 · Owner: Punit Gautam (with Abhay Dixit)
 
 This is the specification for the Tribunal, the running project of the Agentic Software Engineering course. Every agent turn is checked against this file. When a decision changes, this file changes first, and the reason goes into `docs/DECISIONS.md`.
 
@@ -40,7 +40,7 @@ A case is a folder under `case/<CASE_ID>/` containing:
 
 The official case is `TRB-JS-001` (Jon Snow, killing of Daenerys Targaryen). Profile files carry YAML front matter (`id`, `role`, `side` or `based_on`, `title`); the body is used as the role's instructions.
 
-A user may also paste a new charge sheet in the same format. In that case the advocate and judge profiles of TRB-JS-001 are **not** reused automatically; v1 only runs cases that have a full folder (see Non-goals).
+A user may also paste a new charge sheet in the same format. It is checked against the agreed format: a case-record table with `Case ID` (capital letters, digits, hyphens), `Question` and `Allowed verdicts` (exactly `JUSTIFIED` or `NOT JUSTIFIED`) rows, an agreed-facts section and an open-questions section, each with at least one item. The advocate and judge profiles of TRB-JS-001 are **not** reused automatically; v1 only runs cases that have a full folder (see Non-goals), so a pasted sheet is checked but never run (changed in v0.3, see `docs/DECISIONS.md` D-011).
 
 ## 4. The run (fixed sequence)
 
@@ -76,7 +76,7 @@ Each run gets an ID `run-YYYYMMDD-HHMMSS-<case>` and a folder `runs/<run_id>/`:
 | `protocol.json` | Case ID, run status, model arrangement, 4 arguments, 3 rulings (or failure records), timestamps. |
 | `protocol.md` | The same, readable: charge, arguments by side, then the three rulings side by side. No summary, no majority, no count. |
 | `budget.json` | Per call and totals: model, role, prompt tokens, completion tokens, cost (USD), latency (ms), outcome (`ok`, `invalid_format`, `retry`, `error`). |
-| `calls.jsonl` | The call log: one line per model call, with the budget fields plus the raw request messages and raw response text. |
+| `calls.jsonl` | The call log: one line per model call, with the budget fields plus the raw request messages and raw response text. It never holds the API key or an `Authorization` value: the client redacts them before writing, and again when the file is served for download (v0.3, D-012). |
 
 `runs/` is git-ignored except for example runs that are deliberately committed under `docs/runs/` as evidence.
 
@@ -86,7 +86,7 @@ The interface is specified here; the agent builds it, and we judge it against th
 
 ### 7.1 User flow
 
-1. **Home:** title, one-line explanation ("Four advocates argue. Three judges rule alone. You decide."), a case picker (TRB-JS-001 preselected), and a **Run tribunal** button.
+1. **Home:** title, one-line explanation ("Four advocates argue. Three judges rule alone. You decide."), a case picker (TRB-JS-001 preselected), and a **Run tribunal** button. Below it, a separate box to paste a new charge sheet and **Check charge sheet** (v0.3, D-011). Checking never starts a run.
 2. **Case view** (before running): the charge sheet, the four advocates (name, side, title) and the three judges (name, focus). The user can read everything that will be sent to the models.
 3. **Running:** a progress list of the 7 roles, each `waiting / running / done / failed`, updated live (Server-Sent Events). Elapsed time is shown.
 4. **Protocol:** opens when the run ends (complete, partial or failed).
@@ -97,6 +97,8 @@ Wrong paths:
 - Run pressed with no API key configured → clear error page, no run started.
 - A role fails → its row turns `failed` with the reason; the protocol shows a failure card in that place.
 - Run already in progress → the button is disabled; no second run starts.
+- Pasted charge sheet does not follow the format → an error page listing every missing or wrong part; no run started.
+- Pasted charge sheet is valid but has no case folder with its own profiles → a "Profiles needed for this case" page that names the folder and files needed; no run started, nothing that looks like a run or a verdict.
 
 ### 7.2 Information hierarchy on the protocol page
 
@@ -104,12 +106,12 @@ Wrong paths:
 2. **The three rulings, side by side** (three equal columns on desktop, stacked on mobile), each with judge name, focus, verdict, main principle, reasons, strongest objection, doubt. Same size, same order (A, B, C) every time. No tally, no "2 of 3", no combined verdict.
 3. The four arguments, grouped: Defence (Jon Snow, Tyrion) | Prosecution (Daenerys, Grey Worm).
 4. The charge sheet (collapsed).
-5. Budget: models used, calls, tokens, total cost, total time; link to download `protocol.md`, `budget.json`.
+5. Budget: models used, calls, tokens, total cost, total time; links to download `protocol.md`, `budget.json` and the run's `calls.jsonl` (secrets redacted), so isolation can be checked from a deployed run (v0.3, D-012).
 6. Closing line: "The judges have ruled. The judgment is yours."
 
 ### 7.3 Interaction model
 
-One action per page: pick a case, run it, read it. No editing of profiles in the UI in v1.
+One action per page: pick a case, run it, read it. The home page holds two separate forms (run a case; check a pasted charge sheet), each with one button (v0.3, D-011). No editing of profiles in the UI in v1.
 
 ### 7.4 Feedback
 
@@ -153,19 +155,21 @@ Each build turn is checked against this file before it is committed.
 |---|---|
 | Case loads and validates | `pytest tests/test_case_loader.py` |
 | Formats reject bad output | `pytest tests/test_formats.py` (missing field, closing > 120 words, verdict not in the two allowed) |
-| Isolation | Test with the fake client that no judge prompt contains another judge's ruling, and no advocate prompt contains another argument |
+| Isolation | Test with the fake client that no judge prompt contains another judge's ruling, and no advocate prompt contains another argument; the same check on the downloaded `calls.jsonl` of a real run |
 | No merging | Test that the protocol has no field combining verdicts and the page renders three separate cards |
 | Failure is visible | Fake client returns garbage → run status FAILED/PARTIAL, failure card rendered |
 | Single model client | `grep` check in tests: no `openrouter.ai` or `httpx` call outside `model_client.py` |
 | Budget complete | Every call in `calls.jsonl` appears in `budget.json`; totals add up |
-| End-to-end | One real run of TRB-JS-001 on the deployed app; protocol + budget committed under `docs/runs/` |
+| Pasted charge sheet | `pytest tests/test_case_loader.py tests/test_web.py`: invalid sheet lists every gap; valid sheet without profiles → "Profiles needed for this case"; no model client built, no run folder written |
+| No secrets in logs | Tests: key and `Authorization` values never appear in `calls.jsonl` or its download; on real runs, search the saved files for `sk-or-` and `Bearer` |
+| End-to-end | One real run of TRB-JS-001 on the deployed app; `protocol.md`, `protocol.json`, `budget.json` and `calls.jsonl` downloaded from the app and committed under `docs/runs/` |
 
 ## 10. Non-goals (v1)
 
 - No merged verdict, majority, score or recommendation, ever.
 - No user accounts, no payments.
 - No editing of profiles in the browser.
-- No automatic generation of advocates/judges for new cases.
+- No automatic generation of advocates/judges for new cases, and no running of a pasted charge sheet (it is checked only).
 - No evidence outside the charge sheet and the series (no web search by the agents).
 
 ## 11. Definition of done
