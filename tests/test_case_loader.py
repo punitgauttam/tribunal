@@ -108,3 +108,93 @@ def test_crlf_files_load(case_copy: Path):
         path.write_bytes(path.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
     case = load_case(REAL, cases_dir=case_copy)
     assert len(case.advocates) == 4
+
+
+# --- pasted charge sheets (spec §3) ---------------------------------------------------------------
+
+from tribunal.case_loader import ChargeSheetError, parse_charge_sheet  # noqa: E402
+
+NEW_SHEET = """# Charge sheet — TRB-XY-002: A new case
+
+| Field | Case record |
+|---|---|
+| Case ID | TRB-XY-002 |
+| Question | Was the decision justified? |
+| Allowed verdicts | `JUSTIFIED` or `NOT JUSTIFIED` |
+
+## Agreed factual record
+
+1. Something happened.
+2. Something else happened.
+
+## Open questions
+
+- **Necessity:** Was there another way?
+"""
+
+
+def test_official_charge_sheet_is_valid():
+    sheet = parse_charge_sheet((CASES_DIR / REAL / "charge_sheet.md").read_text(encoding="utf-8"))
+    assert sheet.case_id == REAL
+    assert sheet.allowed_verdicts == ("JUSTIFIED", "NOT JUSTIFIED")
+    assert len(sheet.agreed_facts) == 8 and len(sheet.open_questions) == 6
+    assert sheet.question.startswith("Was Jon Snow justified")
+
+
+def test_new_charge_sheet_is_valid():
+    sheet = parse_charge_sheet(NEW_SHEET.replace("\n", "\r\n"))
+    assert sheet.case_id == "TRB-XY-002"
+    assert sheet.question == "Was the decision justified?"
+    assert sheet.agreed_facts == ("Something happened.", "Something else happened.")
+    assert sheet.open_questions == ("**Necessity:** Was there another way?",)
+
+
+def _problems(text: str) -> list[str]:
+    with pytest.raises(ChargeSheetError) as exc:
+        parse_charge_sheet(text)
+    assert isinstance(exc.value, CaseError)
+    return exc.value.problems
+
+
+@pytest.mark.parametrize("text", ["", "   \n  "])
+def test_empty_charge_sheet(text):
+    assert _problems(text) == ["the charge sheet is empty"]
+
+
+def test_free_text_lists_every_missing_part():
+    problems = _problems("Jon did a bad thing. Was he right?")
+    labels = [p.split(":")[0] for p in problems]
+    assert labels == ["Case ID", "Question", "Allowed verdicts", "Agreed facts", "Open questions"]
+    assert all("missing" in p for p in problems)
+
+
+@pytest.mark.parametrize("remove, label", [
+    ("| Case ID | TRB-XY-002 |\n", "Case ID"),
+    ("| Question | Was the decision justified? |\n", "Question"),
+    ("| Allowed verdicts | `JUSTIFIED` or `NOT JUSTIFIED` |\n", "Allowed verdicts"),
+])
+def test_missing_table_row(remove, label):
+    problems = _problems(NEW_SHEET.replace(remove, ""))
+    assert len(problems) == 1 and problems[0].startswith(f"{label}: missing")
+
+
+def test_invalid_case_id():
+    problems = _problems(NEW_SHEET.replace("| Case ID | TRB-XY-002 |", "| Case ID | ../etc |"))
+    assert problems == ["Case ID: '../etc' is not valid (capital letters, digits and hyphens only)"]
+
+
+@pytest.mark.parametrize("verdicts", ["GUILTY or NOT GUILTY", "JUSTIFIED", "JUSTIFIED or NOT JUSTIFIED or UNSURE"])
+def test_wrong_allowed_verdicts(verdicts):
+    problems = _problems(NEW_SHEET.replace("`JUSTIFIED` or `NOT JUSTIFIED`", verdicts))
+    assert len(problems) == 1 and problems[0].startswith("Allowed verdicts: must be exactly JUSTIFIED or NOT JUSTIFIED")
+
+
+def test_missing_and_empty_sections():
+    no_facts = NEW_SHEET.replace("## Agreed factual record\n\n1. Something happened.\n2. Something else happened.\n", "")
+    assert _problems(no_facts) == ["Agreed facts: missing section (add a heading '## Agreed factual record')"]
+    empty_questions = NEW_SHEET.replace("- **Necessity:** Was there another way?\n", "Nothing yet.\n")
+    assert _problems(empty_questions) == ["Open questions: the section has no bulleted questions"]
+
+
+def test_too_long_charge_sheet():
+    assert "longer than" in _problems(NEW_SHEET + "x" * 60_000)[0]

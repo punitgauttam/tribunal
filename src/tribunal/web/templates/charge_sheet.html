@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{% if sheet %}Profiles needed{% else %}Charge sheet is invalid{% endif %} · Tribunal{% endblock %}
+{% block content %}
+{% if not sheet %}
+<div class="banner banner-failed" role="alert"><strong>Charge sheet is invalid. No run was started.</strong></div>
+<section class="card">
+  <p>The pasted charge sheet does not follow the agreed format. Fix these and paste it again:</p>
+  <ul class="problems">
+    {% for p in problems %}<li>{{ p }}</li>{% endfor %}
+  </ul>
+  <p class="note">Required: a case-record table with <em>Case ID</em>, <em>Question</em> and <em>Allowed verdicts</em>
+    (JUSTIFIED or NOT JUSTIFIED) rows, a <em>## Agreed factual record</em> section with numbered facts, and an
+    <em>## Open questions</em> section with bulleted questions. See the charge sheet of TRB-JS-001 for an example.</p>
+</section>
+{% else %}
+<div class="banner banner-partial" role="alert"><strong>Profiles needed. No run was started.</strong></div>
+<section class="card">
+  <p>The charge sheet for <strong>{{ sheet.case_id }}</strong> follows the agreed format
+    ({{ sheet.agreed_facts|length }} agreed facts, {{ sheet.open_questions|length }} open questions).</p>
+  <p><strong>Question:</strong> {{ sheet.question }}</p>
+  <p>The Tribunal cannot run it from pasted text. In v1 a case runs only from a full case folder, and the
+    advocates and judges of TRB-JS-001 are not reused for other cases. To run this case, add a folder
+    <code>case/{{ sheet.case_id }}/</code> with:</p>
+  <ul>
+    <li><code>charge_sheet.md</code>: this charge sheet</li>
+    <li><code>rules.md</code> and <code>output_formats.md</code></li>
+    <li><code>advocates/</code>: four advocate profiles (two defence, two prosecution)</li>
+    <li><code>judges/</code>: three judge profiles</li>
+  </ul>
+  {% if folder_exists %}
+  <p class="note">A case folder named {{ sheet.case_id }} already exists. To run it, pick it on the home page.
+    That run uses the folder's own charge sheet, not the text pasted here.</p>
+  {% endif %}
+</section>
+{% endif %}
+<details class="card">
+  <summary>The text you pasted</summary>
+  <pre class="pasted">{{ pasted }}</pre>
+</details>
+<p><a class="button secondary" href="/">Back to home</a></p>
+{% endblock %}

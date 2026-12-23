@@ -15,6 +15,7 @@ from pathlib import Path
 import yaml
 
 from tribunal import CASES_DIR
+from tribunal.formats import VERDICTS  # the only verdicts the judge format accepts
 
 CASE_ID_PATTERN = re.compile(r"^[A-Z0-9][A-Z0-9-]{0,63}$")
 SIDES = ("defence", "prosecution")
@@ -171,6 +172,119 @@ def load_case(case_id: str, cases_dir: Path | None = None) -> Case:
         advocates=tuple(advocates),
         judges=tuple(judges),
     )
+
+
+class ChargeSheetError(CaseError):
+    """A pasted charge sheet does not follow the agreed format. `problems` lists every gap."""
+
+    def __init__(self, problems: list[str]) -> None:
+        super().__init__("charge sheet is invalid: " + "; ".join(problems))
+        self.problems = problems
+
+
+@dataclass(frozen=True)
+class ChargeSheet:
+    case_id: str
+    question: str
+    allowed_verdicts: tuple[str, ...]
+    agreed_facts: tuple[str, ...]
+    open_questions: tuple[str, ...]
+
+
+CHARGE_SHEET_MAX_CHARS = 50_000
+_TABLE_ROW = re.compile(r"^\s*\|(.+)\|\s*$")
+_TABLE_SEPARATOR = re.compile(r"^[\s|:-]+$")
+_HEADING = re.compile(r"^\s*#{1,6}\s+(.*?)\s*$")
+_LIST_ITEM = re.compile(r"^\s*(?:\d+[.)]|[-*+])\s+(\S.*)$")
+_VERDICT_SPLIT = re.compile(r"\s*(?:\bor\b|,|/|;)\s*", re.IGNORECASE)
+
+
+def _table_fields(text: str) -> dict[str, str]:
+    """Two-column `| Field | Value |` rows, keyed by lower-case field name."""
+    fields: dict[str, str] = {}
+    for line in text.splitlines():
+        row = _TABLE_ROW.match(line)
+        if not row or _TABLE_SEPARATOR.match(line):
+            continue
+        cells = [c.strip() for c in row.group(1).split("|")]
+        if len(cells) >= 2 and cells[0]:
+            fields.setdefault(cells[0].strip("*_ ").lower(), "|".join(cells[1:]).strip())
+    return fields
+
+
+def _section_items(text: str, heading_pattern: str) -> list[str] | None:
+    """List items under the first heading matching the pattern; None if no such heading."""
+    lines = text.splitlines()
+    for i, line in enumerate(lines):
+        heading = _HEADING.match(line)
+        if heading and re.search(heading_pattern, heading.group(1), re.IGNORECASE):
+            items = []
+            for body_line in lines[i + 1:]:
+                if _HEADING.match(body_line):
+                    break
+                item = _LIST_ITEM.match(body_line)
+                if item:
+                    items.append(item.group(1).strip())
+            return items
+    return None
+
+
+def _verdicts(value: str) -> tuple[str, ...]:
+    parts = (p.strip(" `*_\"'.").upper() for p in _VERDICT_SPLIT.split(value))
+    return tuple(p for p in parts if p)
+
+
+def parse_charge_sheet(text: str) -> ChargeSheet:
+    """Validate a pasted charge sheet against the agreed format (the one used by TRB-JS-001).
+
+    Required: a `Case ID` row, a `Question` row and an `Allowed verdicts` row in the case-record table,
+    an agreed-facts section and an open-questions section, each with at least one list item.
+    Raises ChargeSheetError listing every problem found; never fills a gap with a default.
+    """
+    text = (text or "").replace("\r\n", "\n").strip()
+    if not text:
+        raise ChargeSheetError(["the charge sheet is empty"])
+    if len(text) > CHARGE_SHEET_MAX_CHARS:
+        raise ChargeSheetError([f"the charge sheet is longer than {CHARGE_SHEET_MAX_CHARS} characters"])
+
+    problems: list[str] = []
+    fields = _table_fields(text)
+
+    case_id = fields.get("case id", "").strip("`*_ ")
+    if not case_id:
+        problems.append("Case ID: missing (add a table row '| Case ID | TRB-XX-001 |')")
+    elif not CASE_ID_PATTERN.match(case_id):
+        problems.append(f"Case ID: {case_id!r} is not valid (capital letters, digits and hyphens only)")
+
+    question = fields.get("question", "")
+    if not question:
+        problems.append("Question: missing (add a table row '| Question | ... |')")
+
+    verdicts: tuple[str, ...] = ()
+    raw_verdicts = fields.get("allowed verdicts", "")
+    if not raw_verdicts:
+        problems.append("Allowed verdicts: missing (add a table row '| Allowed verdicts | JUSTIFIED or NOT JUSTIFIED |')")
+    else:
+        verdicts = _verdicts(raw_verdicts)
+        if sorted(verdicts) != sorted(VERDICTS):
+            problems.append(f"Allowed verdicts: must be exactly {' or '.join(VERDICTS)}, got {raw_verdicts!r}")
+
+    facts = _section_items(text, r"agreed fact")
+    if facts is None:
+        problems.append("Agreed facts: missing section (add a heading '## Agreed factual record')")
+    elif not facts:
+        problems.append("Agreed facts: the section has no numbered or bulleted facts")
+
+    questions = _section_items(text, r"open question")
+    if questions is None:
+        problems.append("Open questions: missing section (add a heading '## Open questions')")
+    elif not questions:
+        problems.append("Open questions: the section has no bulleted questions")
+
+    if problems:
+        raise ChargeSheetError(problems)
+    return ChargeSheet(case_id=case_id, question=question, allowed_verdicts=verdicts,
+                       agreed_facts=tuple(facts or ()), open_questions=tuple(questions or ()))
 
 
 def list_cases(cases_dir: Path | None = None) -> list[str]:

@@ -169,3 +169,85 @@ def test_module_app_starts_without_key(monkeypatch):
     client = TestClient(app)
     assert client.get("/healthz").json()["api_key_configured"] is False
     assert "No API key configured" in client.get("/").text
+
+
+# --- pasted charge sheets (spec §3): checked, never run -------------------------------------------
+
+from tests.test_case_loader import NEW_SHEET  # noqa: E402
+
+
+def make_no_model(tmp_path: Path):
+    """App whose fake client factory fails the test if any model client is ever built."""
+    built = []
+
+    def factory(d):
+        built.append(d)
+        return FakeModelClient(d)
+
+    app = create_app(client_factory=factory, runs_base=tmp_path, key_check=lambda: True)
+    return app, TestClient(app), built
+
+
+def assert_no_run(app, tmp_path: Path, built: list):
+    assert app.state.manager.active is None and not app.state.manager.recent
+    assert built == []
+    assert not any(p.name.startswith("run-") for p in tmp_path.iterdir())
+
+
+def test_home_has_paste_form(tmp_path):
+    _, client = make(tmp_path)
+    html = client.get("/").text
+    assert 'action="/charge-sheet"' in html and 'name="charge_sheet"' in html
+
+
+def test_invalid_charge_sheet_lists_problems_and_starts_no_run(tmp_path):
+    app, client, built = make_no_model(tmp_path)
+    resp = client.post("/charge-sheet", data={"charge_sheet": "Jon did a bad thing. Was he right?"})
+    assert resp.status_code == 400
+    text = visible_text(resp.text)
+    assert "Charge sheet is invalid" in text and "No run was started" in text
+    for label in ("Case ID: missing", "Question: missing", "Allowed verdicts: missing",
+                  "Agreed facts: missing", "Open questions: missing"):
+        assert label in text
+    assert "Profiles needed" not in text
+    assert_no_run(app, tmp_path, built)
+
+
+def test_empty_charge_sheet_is_refused(tmp_path):
+    app, client, built = make_no_model(tmp_path)
+    resp = client.post("/charge-sheet", data={"charge_sheet": ""})
+    assert resp.status_code == 400 and "the charge sheet is empty" in resp.text
+    assert_no_run(app, tmp_path, built)
+
+
+def test_valid_charge_sheet_without_profiles_says_profiles_needed(tmp_path):
+    app, client, built = make_no_model(tmp_path)
+    resp = client.post("/charge-sheet", data={"charge_sheet": NEW_SHEET})
+    assert resp.status_code == 422
+    text = visible_text(resp.text)
+    assert "Profiles needed" in text and "No run was started" in text
+    assert "TRB-XY-002" in text and "case/TRB-XY-002/" in text
+    assert "four advocate profiles" in text and "three judge profiles" in text
+    assert "already exists" not in text
+    # never anything that looks like a run or a verdict
+    for word in ("COMPLETE", "PARTIAL", "/runs/", "Verdict", "The judges have ruled"):
+        assert word not in resp.text
+    assert not COMBINING.search(text)
+    assert_no_run(app, tmp_path, built)
+
+
+def test_pasted_official_sheet_is_not_run_from_paste(tmp_path):
+    app, client, built = make_no_model(tmp_path)
+    sheet = (Path(__file__).resolve().parents[1] / "case" / CASE / "charge_sheet.md").read_text(encoding="utf-8")
+    resp = client.post("/charge-sheet", data={"charge_sheet": sheet})
+    assert resp.status_code == 422
+    text = visible_text(resp.text)
+    assert "Profiles needed" in text and "already exists" in text and "pick it on the home page" in text
+    assert_no_run(app, tmp_path, built)
+
+
+def test_pasted_text_is_escaped(tmp_path):
+    _, client, _ = make_no_model(tmp_path)
+    resp = client.post("/charge-sheet", data={"charge_sheet": "<script>alert(1)</script>"})
+    assert resp.status_code == 400
+    assert "<script>alert(1)</script>" not in resp.text and "&lt;script&gt;" in resp.text

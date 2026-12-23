@@ -23,7 +23,7 @@ from fastapi.templating import Jinja2Templates
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from tribunal import PROJECT_ROOT, runs_dir
-from tribunal.case_loader import CaseError, list_cases, load_case
+from tribunal.case_loader import CaseError, ChargeSheetError, list_cases, load_case, parse_charge_sheet
 from tribunal.model_client import ConfigError, ModelClient, api_key_present, api_key_shape_ok, load_models_config
 from tribunal.protocol import BUDGET_JSON, PROTOCOL_JSON, PROTOCOL_MD, list_runs, load_protocol
 from tribunal.runner import Runner
@@ -179,6 +179,17 @@ def create_app(*, client_factory: Callable[[Path], ModelClient] | None = None,
             return error_page(request, "A run is already in progress",
                               "Only one run at a time. No second run was started.", 409)
         return RedirectResponse(f"/runs/{live.run_id}/live", status_code=303)
+
+    @app.post("/charge-sheet", response_class=HTMLResponse)
+    def submit_charge_sheet(request: Request, charge_sheet: str = Form("")) -> HTMLResponse:
+        """Validate a pasted charge sheet. Never starts a run (spec §3, §10: v1 runs full case folders only)."""
+        try:
+            sheet = parse_charge_sheet(charge_sheet)
+        except ChargeSheetError as exc:
+            return page(request, "charge_sheet.html", status_code=400, sheet=None, problems=exc.problems,
+                        pasted=charge_sheet)
+        return page(request, "charge_sheet.html", status_code=422, sheet=sheet, problems=[],
+                    pasted=charge_sheet, folder_exists=sheet.case_id in list_cases(cases_dir))
 
     @app.get("/runs/{run_id}/live", response_class=HTMLResponse)
     def live_page(request: Request, run_id: str) -> Response:

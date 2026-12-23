@@ -23,6 +23,15 @@
 <p class="card">No cases found.</p>
 {% endif %}
 
+<form class="card paste-form" method="post" action="/charge-sheet">
+  <label for="charge_sheet">Or paste a new charge sheet</label>
+  <p class="note">Same format as the TRB-JS-001 charge sheet: Case ID, Question and Allowed verdicts rows, agreed facts,
+    open questions. It is checked against that format. In v1 a case also needs its own advocate and judge profiles
+    before it can run, so a pasted sheet is checked but never run.</p>
+  <textarea id="charge_sheet" name="charge_sheet" rows="10" required></textarea>
+  <div class="actions"><button type="submit" class="button secondary">Check charge sheet</button></div>
+</form>
+
 <section class="card explain">
   <h2>How a run works</h2>
   <ol>

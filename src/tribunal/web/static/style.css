@@ -53,6 +53,8 @@ button:disabled { background: #9aa3ad; cursor: not-allowed; }
 .run-form { display: grid; gap: .5rem; max-width: 520px; margin: 1rem auto; }
 .run-form.inline { display: flex; align-items: center; gap: 1rem; max-width: none; margin: 1rem 0; }
 .run-form select { padding: .5rem; font-size: 1rem; }
+.paste-form textarea { width: 100%; box-sizing: border-box; font: .9rem/1.4 monospace; padding: .5rem; }
+.pasted { white-space: pre-wrap; font-size: .85rem; }
 .actions { display: flex; gap: .75rem; justify-content: flex-end; flex-wrap: wrap; }
 
 .banner { padding: .8rem 1.25rem; border-radius: 6px; margin: 1rem 0; border: 2px solid transparent; }
