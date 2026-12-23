@@ -12,7 +12,9 @@ from tribunal.model_client import (
     MissingKeyError,
     ModelClient,
     load_models_config,
+    public_calls_jsonl,
     read_calls,
+    redact_secrets,
 )
 
 MSGS = [{"role": "system", "content": "sys"}, {"role": "user", "content": "hello"}]
@@ -261,3 +263,46 @@ def test_real_config_per_role_arrangement():
     judges = [cfg.roles[j] for j in ("judge_a", "judge_b", "judge_c")]
     assert len(set(judges)) == 3
     assert all(m.endswith(":free") for m in cfg.roles.values())
+
+
+SECRET = "sk-or-v1-THIS-IS-A-TEST-SECRET"
+
+
+def test_redact_secrets_removes_keys_and_authorization():
+    record = {
+        "headers": {"Authorization": f"Bearer {SECRET}", "X-Title": "Tribunal"},
+        "raw_response": {"error": {"message": f"bad key {SECRET}", "metadata": {"raw": "Bearer abc123def456ghi"}}},
+        "list": [{"api_key": "anything"}, "plain sk-or-v1-abc123 text"],
+        "messages": [{"role": "user", "content": "Jon was the bearer of bad news and of responsibility."}],
+        "custom": "my-own-secret-value",
+    }
+    out = json.dumps(redact_secrets(record, ("my-own-secret-value",)))
+    for leaked in (SECRET, "sk-or-v1-abc123", "abc123def456ghi", "my-own-secret-value", "anything"):
+        assert leaked not in out
+    assert '"Authorization": "[REDACTED]"' in out and '"X-Title": "Tribunal"' in out
+    assert "the bearer of bad news and of responsibility" in out  # case text is not touched
+
+
+def test_key_echoed_by_provider_is_not_logged(tmp_path: Path):
+    """Even if a provider echoes the key or an Authorization header, calls.jsonl never holds it."""
+    class EchoClient(FakeModelClient):
+        def _get_key(self, api_key):
+            return SECRET
+
+    client = EchoClient(tmp_path, responder=lambda r, m, n: f"echo Authorization: Bearer {SECRET}")
+    client.complete("judge_a", MSGS)
+    text = (tmp_path / "calls.jsonl").read_text(encoding="utf-8")
+    assert SECRET not in text and "Bearer sk-" not in text and "[REDACTED]" in text
+
+
+def test_public_calls_jsonl_redacts_old_logs_too(tmp_path: Path, monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", SECRET)
+    FakeModelClient(tmp_path).complete("judge_a", MSGS)
+    with (tmp_path / "calls.jsonl").open("a", encoding="utf-8") as fh:  # a log written by older code
+        fh.write(json.dumps({"request": {"headers": {"authorization": f"Bearer {SECRET}"}}, "raw": SECRET}) + "\n")
+        fh.write(f"not json {SECRET}\n")
+    served = public_calls_jsonl(tmp_path)
+    assert SECRET not in served and "Bearer" not in served
+    lines = served.splitlines()
+    assert len(lines) == 3 and json.loads(lines[0])["role"] == "judge_a"
+    assert public_calls_jsonl(tmp_path / "nowhere") == ""

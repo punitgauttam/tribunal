@@ -24,7 +24,8 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from tribunal import PROJECT_ROOT, runs_dir
 from tribunal.case_loader import CaseError, ChargeSheetError, list_cases, load_case, parse_charge_sheet
-from tribunal.model_client import ConfigError, ModelClient, api_key_present, api_key_shape_ok, load_models_config
+from tribunal.model_client import (CALLS_FILE, ConfigError, ModelClient, api_key_present, api_key_shape_ok,
+                                   load_models_config, public_calls_jsonl)
 from tribunal.protocol import BUDGET_JSON, PROTOCOL_JSON, PROTOCOL_MD, list_runs, load_protocol
 from tribunal.runner import Runner
 
@@ -247,15 +248,19 @@ def create_app(*, client_factory: Callable[[Path], ModelClient] | None = None,
         defence = [a for a in protocol["arguments"] if a["side"] == "defence"]
         prosecution = [a for a in protocol["arguments"] if a["side"] == "prosecution"]
         return page(request, "protocol.html", p=protocol, budget=budget, defence=defence,
-                    prosecution=prosecution, failure_help=FAILURE_HELP, closing=CLOSING_LINE)
+                    prosecution=prosecution, failure_help=FAILURE_HELP, closing=CLOSING_LINE,
+                    has_calls=(run_dir / CALLS_FILE).is_file())
 
     @app.get("/runs/{run_id}/{filename}")
-    def download(run_id: str, filename: str) -> FileResponse:
-        if filename not in (PROTOCOL_MD, BUDGET_JSON, PROTOCOL_JSON):
+    def download(run_id: str, filename: str) -> Response:
+        if filename not in (PROTOCOL_MD, BUDGET_JSON, PROTOCOL_JSON, CALLS_FILE):
             raise HTTPException(status_code=404, detail="no such file")
         path = run_dir_for(run_id) / filename
         if not path.is_file():
             raise HTTPException(status_code=404, detail="no such file")
+        if filename == CALLS_FILE:  # the call log, so isolation can be checked; secrets redacted again
+            return Response(public_calls_jsonl(path.parent), media_type="application/x-ndjson; charset=utf-8",
+                            headers={"Content-Disposition": f'attachment; filename="{run_id}-{CALLS_FILE}"'})
         media = "text/markdown; charset=utf-8" if filename.endswith(".md") else "application/json"
         return FileResponse(path, media_type=media, filename=f"{run_id}-{filename}")
 

@@ -351,6 +351,7 @@ class ModelClient:
             "response_text": text,
             "raw_response": sent.body,
         }
+        record = redact_secrets(record, (self._api_key,))  # defence in depth: headers are never logged
         line = json.dumps(record, ensure_ascii=False)
         with self._lock:
             with self.calls_path.open("a", encoding="utf-8") as fh:
@@ -366,7 +367,58 @@ def read_calls(run_dir: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
+REDACTED = "[REDACTED]"
+_SECRET_KEYS = {"authorization", "api_key", "apikey", "x-api-key", "openrouter_api_key"}
+_SECRET_PATTERNS = (
+    re.compile(r"sk-or-[A-Za-z0-9_\-]{6,}"),  # OpenRouter keys
+    re.compile(r"(?i)\bbearer\s+(?=[A-Za-z0-9._~+/=\-]*[0-9_\-])[A-Za-z0-9._~+/=\-]{12,}"),  # bearer tokens
+)
+
+
+def _redact_text(text: str, secrets: tuple[str, ...]) -> str:
+    for secret in secrets:
+        if secret and len(secret) >= 8:
+            text = text.replace(secret, REDACTED)
+    for pattern in _SECRET_PATTERNS:
+        text = pattern.sub(REDACTED, text)
+    return text
+
+
+def redact_secrets(obj: Any, secrets: tuple[str, ...] = ()) -> Any:
+    """Copy of `obj` with API keys and Authorization values replaced by "[REDACTED]".
+
+    Drops the value of any key named like a credential, and replaces the given secrets,
+    OpenRouter key patterns and bearer tokens in every string, at any depth.
+    """
+    if isinstance(obj, dict):
+        return {k: REDACTED if str(k).lower() in _SECRET_KEYS else redact_secrets(v, secrets)
+                for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [redact_secrets(v, secrets) for v in obj]
+    if isinstance(obj, str):
+        return _redact_text(obj, secrets)
+    return obj
+
+
+def public_calls_jsonl(run_dir: Path) -> str:
+    """`calls.jsonl` as served for download: every line passed through `redact_secrets`,
+    including the key currently in the environment (never returned or printed)."""
+    path = Path(run_dir) / CALLS_FILE
+    if not path.exists():
+        return ""
+    secrets = (clean_key(os.environ.get(API_KEY_ENV)),)
+    lines = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        try:
+            lines.append(json.dumps(redact_secrets(json.loads(line), secrets), ensure_ascii=False))
+        except ValueError:
+            lines.append(_redact_text(line, secrets))
+    return "".join(l + "\n" for l in lines)
+
+
 __all__ = [
     "CallResult", "ModelClient", "ModelsConfig", "MissingKeyError", "ConfigError", "load_models_config",
-    "api_key_present", "read_calls", "OK", "INVALID_FORMAT", "RETRY", "ERROR",
+    "api_key_present", "read_calls", "redact_secrets", "public_calls_jsonl", "OK", "INVALID_FORMAT", "RETRY", "ERROR",
 ]

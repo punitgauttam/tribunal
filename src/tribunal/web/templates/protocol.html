@@ -98,6 +98,7 @@
   <p class="downloads">
     <a class="button secondary" href="/runs/{{ p.run_id }}/protocol.md" download>Download protocol.md</a>
     <a class="button secondary" href="/runs/{{ p.run_id }}/budget.json" download>Download budget.json</a>
+    {% if has_calls %}<a class="button secondary" href="/runs/{{ p.run_id }}/calls.jsonl" download>Download calls.jsonl</a>{% endif %}
   </p>
 </section>
 

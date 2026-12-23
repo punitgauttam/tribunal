@@ -257,3 +257,53 @@ def test_paste_works_without_key_and_still_starts_no_run(tmp_path):
     resp = TestClient(app).post("/charge-sheet", data={"charge_sheet": NEW_SHEET})
     assert resp.status_code == 422 and "Profiles needed for this case" in resp.text
     assert app.state.manager.active is None and list(tmp_path.iterdir()) == []
+
+
+
+# --- call-log download (spec §6, §9) ---------------------------------------------------------------
+
+SECRET = "sk-or-v1-THIS-IS-A-TEST-SECRET"
+
+
+def test_calls_jsonl_download_lets_isolation_be_checked(tmp_path, monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", SECRET)
+    app, client = make(tmp_path)
+    run_id = start_run(app, client)
+    wait_done(app, run_id)
+    html = client.get(f"/runs/{run_id}").text
+    assert f'href="/runs/{run_id}/calls.jsonl"' in html and "Download calls.jsonl" in html
+
+    resp = client.get(f"/runs/{run_id}/calls.jsonl")
+    assert resp.status_code == 200 and resp.headers["content-type"].startswith("application/x-ndjson")
+    assert f'filename="{run_id}-calls.jsonl"' in resp.headers["content-disposition"]
+    calls = [json.loads(line) for line in resp.text.splitlines()]
+    budget = client.get(f"/runs/{run_id}/budget.json").json()
+    assert len(calls) == len(budget["calls"]) == 7
+    assert SECRET not in resp.text and "authorization" not in resp.text.lower()
+    # isolation can be checked from the download: no judge request holds another judge's output
+    for c in calls:
+        sent = json.dumps(c["request"]["messages"])
+        if c["role"].startswith("judge"):
+            others = {"judge_a", "judge_b", "judge_c"} - {c["role"]}
+            assert not any(f"[[OUTPUT-OF-{o}]]" in sent for o in others)
+
+
+def test_calls_jsonl_download_never_contains_key_or_authorization(tmp_path, monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", SECRET)
+    app, client = make(tmp_path)
+    run_id = start_run(app, client)
+    wait_done(app, run_id)
+    with (tmp_path / run_id / "calls.jsonl").open("a", encoding="utf-8") as fh:  # simulate a leaky log line
+        fh.write(json.dumps({"role": "judge_a", "request": {"headers": {"Authorization": f"Bearer {SECRET}"}},
+                             "raw_response": {"error": {"message": f"invalid key {SECRET}"}}}) + "\n")
+    text = client.get(f"/runs/{run_id}/calls.jsonl").text
+    assert SECRET not in text and "Bearer" not in text and "[REDACTED]" in text
+
+
+def test_no_calls_link_when_run_has_no_call_log(tmp_path):
+    app, client = make(tmp_path)
+    run_id = start_run(app, client)
+    wait_done(app, run_id)
+    (tmp_path / run_id / "calls.jsonl").unlink()
+    assert "calls.jsonl" not in client.get(f"/runs/{run_id}").text
+    assert client.get(f"/runs/{run_id}/calls.jsonl").status_code == 404
