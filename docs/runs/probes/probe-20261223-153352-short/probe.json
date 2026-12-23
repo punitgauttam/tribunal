@@ -1,0 +1,111 @@
+[
+  {
+    "model": "google/gemma-4-26b-a4b-it:free",
+    "outcome": "error",
+    "latency_ms": 1197,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "http_status": 429,
+    "errors": [
+      "provider error HTTP 429: google/gemma-4-26b-a4b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"
+    ]
+  },
+  {
+    "model": "google/gemma-4-31b-it:free",
+    "outcome": "error",
+    "latency_ms": 953,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "http_status": 429,
+    "errors": [
+      "provider error HTTP 429: google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"
+    ]
+  },
+  {
+    "model": "liquid/lfm-3-1.7b:free",
+    "outcome": "ok",
+    "latency_ms": 1644,
+    "prompt_tokens": 24,
+    "completion_tokens": 169,
+    "http_status": 200,
+    "errors": []
+  },
+  {
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "outcome": "ok",
+    "latency_ms": 1602,
+    "prompt_tokens": 30,
+    "completion_tokens": 43,
+    "http_status": 200,
+    "errors": []
+  },
+  {
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "outcome": "ok",
+    "latency_ms": 21931,
+    "prompt_tokens": 30,
+    "completion_tokens": 77,
+    "http_status": 200,
+    "errors": []
+  },
+  {
+    "model": "nvidia/nemotron-3.5-lightning:free",
+    "outcome": "ok",
+    "latency_ms": 4478,
+    "prompt_tokens": 30,
+    "completion_tokens": 271,
+    "http_status": 200,
+    "errors": []
+  },
+  {
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "outcome": "ok",
+    "latency_ms": 1652,
+    "prompt_tokens": 30,
+    "completion_tokens": 62,
+    "http_status": 200,
+    "errors": []
+  },
+  {
+    "model": "particle-ai/particle-1:free",
+    "outcome": "error",
+    "latency_ms": 955,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "http_status": 429,
+    "errors": [
+      "provider error HTTP 429: particle-ai/particle-1:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"
+    ]
+  },
+  {
+    "model": "prime-intellect/intellect-4:free",
+    "outcome": "error",
+    "latency_ms": 1124,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "http_status": 429,
+    "errors": [
+      "provider error HTTP 429: prime-intellect/intellect-4:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"
+    ]
+  },
+  {
+    "model": "recursive/flint-v1.1:free",
+    "outcome": "ok",
+    "latency_ms": 18464,
+    "prompt_tokens": 16,
+    "completion_tokens": 50,
+    "http_status": 200,
+    "errors": []
+  },
+  {
+    "model": "z-ai/glm-5.3:free",
+    "outcome": "error",
+    "latency_ms": 1475,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "http_status": 429,
+    "errors": [
+      "provider error HTTP 429: z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"
+    ]
+  }
+]

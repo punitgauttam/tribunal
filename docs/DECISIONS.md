@@ -111,3 +111,25 @@ Notes: cost is zero for both, so the free-model trade-off is about reliability a
 **What happens to the old arrangement:** the three-step arrangement (spec v0.1–v0.3 §5: single model → split → per-role up to 7 models) is history. `single-model`, `split` and `per-role` are removed from the config and the code. Their runs stay in `docs/runs/`, and D-007, D-009 and D-010 keep their results and comparison. Old `protocol.json` files keep their `arrangement` field, and the app still opens them, showing "arrangement …" where a new run shows its version. The step-3 runs are not v2 evidence: they used 5 distinct models, not 7.
 **Wording:** the spec used "v1" for the product release ("no editing of profiles in v1"). That now reads "this release", so "Version 1" means only the single-model version.
 **Considered:** keeping `split` and `per-role` as extra options (rejected: the requirement names exactly two versions, and extra options would blur what the deployed app demonstrates); v2 as "up to 7" models (rejected: the requirement says 7 distinct models).
+
+### D-015 · 2026-12-23 · Probe for seven v2 models: only 4 work (v2 not ready)
+**Method:** `python -m tribunal models` read OpenRouter's public list (no key, no quota) at 21:03 IST: 14 `:free` models from 8 families (google, liquid, nvidia, particle-ai, prime-intellect, recursive, scaledown, z-ai). Three were left out before any call: `~z-ai/glm-latest:free` and `~recursive/flint-latest:free` are moving aliases that may point at the same model as `z-ai/glm-5.3:free` and `recursive/flint-v1.1:free`, so using one next to its target could secretly put one model in two roles; `scaledown/toolcall:free` does not support `response_format` (HTTP 400 on 2026-12-22, D-010). That left 11 distinct candidates from 7 families. Each got **one short call** (`{"ok": true}` JSON, no retry) through `ModelClient`. The best 9 then got **one full-size advocate prompt** (Grey Worm's real prompt for TRB-JS-001, about 2 300 prompt tokens, no retry), validated with the advocate format. Logs: `docs/runs/probes/probe-20261223-153352-short/` and `docs/runs/probes/probe-20261223-153500-advocate/` (`calls.jsonl` + `probe.json`).
+
+| Model | Family | Short call | Full advocate prompt |
+|---|---|---|---|
+| `liquid/lfm-3-1.7b:free` | liquid | ok, 1.6 s | **valid**, 35.5 s, 6 352 completion tokens |
+| `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free` | nvidia | ok, 1.6 s | **valid**, 38.2 s, 2 720 |
+| `nvidia/nemotron-3.5-lightning:free` | nvidia | ok, 4.5 s | **valid**, 157.9 s, 8 463 |
+| `nvidia/nemotron-3.5-super-vl:free` | nvidia | ok, 1.7 s | **valid**, 57.7 s, 3 370 |
+| `nvidia/nemotron-3-ultra-550b-a55b:free` | nvidia | ok, 21.9 s | timeout: no complete answer within 240 s |
+| `recursive/flint-v1.1:free` | recursive | ok, 18.5 s | timeout at 240 s (as on 2026-12-21) |
+| `z-ai/glm-5.3:free` | z-ai | HTTP 429 upstream | HTTP 429 upstream |
+| `google/gemma-4-31b-it:free` | google | HTTP 429 upstream | HTTP 429 upstream |
+| `prime-intellect/intellect-4:free` | prime-intellect | HTTP 429 upstream | HTTP 429 upstream |
+| `google/gemma-4-26b-a4b-it:free` | google | HTTP 429 upstream | not probed (not in the best 9) |
+| `particle-ai/particle-1:free` | particle-ai | HTTP 429 upstream | not probed (not in the best 9) |
+
+The best 9 were the 6 models that answered the short call, plus the three strongest of the rate-limited ones (GLM 5.3, Gemma 4 31B, Intellect 4), each still allowed its one full call.
+**Result:** 4 models returned valid JSON on the full prompt, all from two families (liquid, nvidia). Version 2 needs 7, so **v2 is not ready**, and no 7th model was faked by reusing one. "HTTP 429 temporarily rate-limited upstream" means the shared free pool of that model was busy, not that the account's daily quota was used up. Calls used today (UTC day): 7 (deployed run) + 11 + 9 = 27.
+**What would close the gap (3 models):** (a) re-probe the five rate-limited models (GLM 5.3, Gemma 4 31B, Gemma 4 26B, Intellect 4, Particle 1) at a quieter hour, one short call each, then the full prompt for those that answer; Intellect 4 and Gemma answered on 2026-12-21/22 at times. (b) Re-probe Ultra 550B, which ruled validly as Judge A in 28.9 s on 2026-12-22 (D-010) and timed out today, so its failure looks intermittent. (c) Buying OpenRouter credits (at least $10) raises the free-model limit from 50 to 1 000 requests a day, which makes repeated probing affordable but does not cure upstream 429s. (d) A paid model, or the team's own provider key ("add your own provider key" in the 429 message), would almost surely work, but spec §5 says the models are free, so that needs a spec change and a decision by the team.
+**Status:** `config/models.yaml` keeps 7 distinct IDs in `v2-seven` so the distinct-model check and the tests have a real map, and each line carries its probe result. The config's own comment says v2 must not be run until 7 pass. Not decided: which models fill the gap (team).

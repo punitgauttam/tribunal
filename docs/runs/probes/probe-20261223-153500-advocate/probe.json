@@ -1,0 +1,93 @@
+[
+  {
+    "model": "z-ai/glm-5.3:free",
+    "outcome": "error",
+    "latency_ms": 862,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "http_status": 429,
+    "errors": [
+      "provider error HTTP 429: z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"
+    ]
+  },
+  {
+    "model": "google/gemma-4-31b-it:free",
+    "outcome": "error",
+    "latency_ms": 448,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "http_status": 429,
+    "errors": [
+      "provider error HTTP 429: google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"
+    ]
+  },
+  {
+    "model": "prime-intellect/intellect-4:free",
+    "outcome": "error",
+    "latency_ms": 627,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "http_status": 429,
+    "errors": [
+      "provider error HTTP 429: prime-intellect/intellect-4:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"
+    ]
+  },
+  {
+    "model": "liquid/lfm-3-1.7b:free",
+    "outcome": "ok",
+    "latency_ms": 35474,
+    "prompt_tokens": 2322,
+    "completion_tokens": 6352,
+    "http_status": 200,
+    "errors": []
+  },
+  {
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "outcome": "ok",
+    "latency_ms": 38187,
+    "prompt_tokens": 2323,
+    "completion_tokens": 2720,
+    "http_status": 200,
+    "errors": []
+  },
+  {
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "outcome": "error",
+    "latency_ms": 240994,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "http_status": null,
+    "errors": [
+      "timeout: no complete answer within 240 s"
+    ]
+  },
+  {
+    "model": "nvidia/nemotron-3.5-lightning:free",
+    "outcome": "ok",
+    "latency_ms": 157932,
+    "prompt_tokens": 2323,
+    "completion_tokens": 8463,
+    "http_status": 200,
+    "errors": []
+  },
+  {
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "outcome": "ok",
+    "latency_ms": 57661,
+    "prompt_tokens": 2323,
+    "completion_tokens": 3370,
+    "http_status": 200,
+    "errors": []
+  },
+  {
+    "model": "recursive/flint-v1.1:free",
+    "outcome": "error",
+    "latency_ms": 240925,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "http_status": null,
+    "errors": [
+      "timeout: no complete answer within 240 s"
+    ]
+  }
+]

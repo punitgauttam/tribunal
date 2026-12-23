@@ -20,14 +20,16 @@ versions:
   v2-seven:
     label: "Version 2"
     description: "Seven different models, one per role. No model plays two roles."
-    roles:   # PENDING the D-015 probe: seven distinct IDs already on record (D-006, D-007, D-010)
-      jon_snow: "nvidia/nemotron-3.5-lightning:free"
-      tyrion_lannister: "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
-      daenerys_targaryen: "liquid/lfm-3-1.7b:free"
-      grey_worm: "prime-intellect/intellect-4:free"
-      judge_a: "nvidia/nemotron-3-ultra-550b-a55b:free"
-      judge_b: "z-ai/glm-5.3:free"
-      judge_c: "nvidia/nemotron-3.5-super-vl:free"
+    # NOT READY (D-015, 2026-12-23): only 4 of these 7 returned a valid full advocate prompt in the probe.
+    # The other 3 are distinct IDs on record that failed today; v2 must not be run until 7 pass.
+    roles:
+      jon_snow: "nvidia/nemotron-3.5-lightning:free"                     # probe: valid (157.9 s)
+      tyrion_lannister: "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"  # probe: valid (38.2 s)
+      daenerys_targaryen: "liquid/lfm-3-1.7b:free"                       # probe: valid (35.5 s)
+      grey_worm: "prime-intellect/intellect-4:free"                      # probe: HTTP 429 upstream (twice)
+      judge_a: "nvidia/nemotron-3-ultra-550b-a55b:free"                  # probe: timeout at 240 s
+      judge_b: "z-ai/glm-5.3:free"                                       # probe: HTTP 429 upstream (twice)
+      judge_c: "nvidia/nemotron-3.5-super-vl:free"                       # probe: valid (57.7 s)
 
 settings:
   temperature: 0.4
