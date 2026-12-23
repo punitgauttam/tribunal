@@ -3,8 +3,9 @@ from pathlib import Path
 
 import pytest
 
+from tests.samples import NEW_SHEET
 from tribunal import CASES_DIR
-from tribunal.case_loader import CaseError, list_cases, load_case
+from tribunal.case_loader import CaseError, ChargeSheetError, list_cases, load_case, parse_charge_sheet
 
 REAL = "TRB-JS-001"
 
@@ -112,25 +113,6 @@ def test_crlf_files_load(case_copy: Path):
 
 # --- pasted charge sheets (spec §3) ---------------------------------------------------------------
 
-from tribunal.case_loader import ChargeSheetError, parse_charge_sheet  # noqa: E402
-
-NEW_SHEET = """# Charge sheet — TRB-XY-002: A new case
-
-| Field | Case record |
-|---|---|
-| Case ID | TRB-XY-002 |
-| Question | Was the decision justified? |
-| Allowed verdicts | `JUSTIFIED` or `NOT JUSTIFIED` |
-
-## Agreed factual record
-
-1. Something happened.
-2. Something else happened.
-
-## Open questions
-
-- **Necessity:** Was there another way?
-"""
 
 
 def test_official_charge_sheet_is_valid():

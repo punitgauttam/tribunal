@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}{% if sheet %}Profiles needed{% else %}Charge sheet is invalid{% endif %} · Tribunal{% endblock %}
+{% block title %}{% if sheet %}Profiles needed for this case{% else %}Charge sheet is invalid{% endif %} · Tribunal{% endblock %}
 {% block content %}
 {% if not sheet %}
 <div class="banner banner-failed" role="alert"><strong>Charge sheet is invalid. No run was started.</strong></div>
@@ -13,7 +13,7 @@
     <em>## Open questions</em> section with bulleted questions. See the charge sheet of TRB-JS-001 for an example.</p>
 </section>
 {% else %}
-<div class="banner banner-partial" role="alert"><strong>Profiles needed. No run was started.</strong></div>
+<div class="banner banner-partial" role="alert"><strong>Profiles needed for this case. No run was started.</strong></div>
 <section class="card">
   <p>The charge sheet for <strong>{{ sheet.case_id }}</strong> follows the agreed format
     ({{ sheet.agreed_facts|length }} agreed facts, {{ sheet.open_questions|length }} open questions).</p>

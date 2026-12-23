@@ -28,3 +28,23 @@ def judge_output(verdict: str = "JUSTIFIED", tag: str = "") -> dict:
         "strongest_objection": {"objection": "He acted privately.", "answer": "Institutions had collapsed."},
         "doubt": "That she would not have stopped on her own.",
     })
+
+
+# A valid pasted charge sheet for a case that has no folder (spec §3).
+NEW_SHEET = """# Charge sheet — TRB-XY-002: A new case
+
+| Field | Case record |
+|---|---|
+| Case ID | TRB-XY-002 |
+| Question | Was the decision justified? |
+| Allowed verdicts | `JUSTIFIED` or `NOT JUSTIFIED` |
+
+## Agreed factual record
+
+1. Something happened.
+2. Something else happened.
+
+## Open questions
+
+- **Necessity:** Was there another way?
+"""

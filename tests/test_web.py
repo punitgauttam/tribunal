@@ -8,7 +8,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from tests.fakes import FakeModelClient, default_responder
-from tests.samples import judge_output
+from tests.samples import NEW_SHEET, judge_output
 from tribunal.web.app import create_app
 
 CASE = "TRB-JS-001"
@@ -173,8 +173,6 @@ def test_module_app_starts_without_key(monkeypatch):
 
 # --- pasted charge sheets (spec §3): checked, never run -------------------------------------------
 
-from tests.test_case_loader import NEW_SHEET  # noqa: E402
-
 
 def make_no_model(tmp_path: Path):
     """App whose fake client factory fails the test if any model client is ever built."""
@@ -225,7 +223,7 @@ def test_valid_charge_sheet_without_profiles_says_profiles_needed(tmp_path):
     resp = client.post("/charge-sheet", data={"charge_sheet": NEW_SHEET})
     assert resp.status_code == 422
     text = visible_text(resp.text)
-    assert "Profiles needed" in text and "No run was started" in text
+    assert "Profiles needed for this case" in text and "No run was started" in text
     assert "TRB-XY-002" in text and "case/TRB-XY-002/" in text
     assert "four advocate profiles" in text and "three judge profiles" in text
     assert "already exists" not in text
@@ -251,3 +249,11 @@ def test_pasted_text_is_escaped(tmp_path):
     resp = client.post("/charge-sheet", data={"charge_sheet": "<script>alert(1)</script>"})
     assert resp.status_code == 400
     assert "<script>alert(1)</script>" not in resp.text and "&lt;script&gt;" in resp.text
+
+
+def test_paste_works_without_key_and_still_starts_no_run(tmp_path):
+    app = create_app(client_factory=lambda d: pytest.fail("no model client may be built"), runs_base=tmp_path,
+                     key_check=lambda: False)
+    resp = TestClient(app).post("/charge-sheet", data={"charge_sheet": NEW_SHEET})
+    assert resp.status_code == 422 and "Profiles needed for this case" in resp.text
+    assert app.state.manager.active is None and list(tmp_path.iterdir()) == []
