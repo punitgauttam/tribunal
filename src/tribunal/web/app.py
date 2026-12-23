@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 import re
 import threading
 import time
@@ -135,8 +136,10 @@ def create_app(*, client_factory: Callable[[Path], ModelClient] | None = None,
 
     @app.get("/healthz")
     def healthz() -> dict[str, Any]:
-        # booleans only: never any part of the key
-        return {"ok": True, "api_key_configured": key_check(), "api_key_shape_ok": api_key_shape_ok()}
+        # booleans only: never any part of the key. `commit` is the git commit Render deployed (None locally).
+        commit = os.environ.get("RENDER_GIT_COMMIT") or None
+        return {"ok": True, "api_key_configured": key_check(), "api_key_shape_ok": api_key_shape_ok(),
+                "commit": commit[:7] if commit else None}
 
     @app.get("/", response_class=HTMLResponse)
     def home(request: Request) -> HTMLResponse:

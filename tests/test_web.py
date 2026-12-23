@@ -307,3 +307,13 @@ def test_no_calls_link_when_run_has_no_call_log(tmp_path):
     (tmp_path / run_id / "calls.jsonl").unlink()
     assert "calls.jsonl" not in client.get(f"/runs/{run_id}").text
     assert client.get(f"/runs/{run_id}/calls.jsonl").status_code == 404
+
+
+def test_healthz_reports_deployed_commit_and_never_the_key(tmp_path, monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-v1-THIS-IS-A-TEST-SECRET")
+    monkeypatch.setenv("RENDER_GIT_COMMIT", "dad2eab0123456789abcdef0123456789abcdef0")
+    _, client = make(tmp_path)
+    resp = client.get("/healthz")
+    assert resp.json()["commit"] == "dad2eab" and "sk-or" not in resp.text
+    monkeypatch.delenv("RENDER_GIT_COMMIT")
+    assert client.get("/healthz").json()["commit"] is None
