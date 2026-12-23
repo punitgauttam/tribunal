@@ -324,3 +324,155 @@ def test_healthz_reports_deployed_commit_and_never_the_key(tmp_path, monkeypatch
     assert resp.json()["commit"] == "dad2eab" and "sk-or" not in resp.text
     monkeypatch.delenv("RENDER_GIT_COMMIT")
     assert client.get("/healthz").json()["commit"] is None
+
+
+# --- two versions (spec v0.4 §5, §7; D-014) --------------------------------------------------------
+
+def test_case_page_asks_for_a_version_and_preselects_none(tmp_path):
+    _, client = make(tmp_path)
+    html = client.get(f"/case/{CASE}").text
+    radios = re.findall(r'<input type="radio" name="version" value="([^"]+)"([^>]*)>', html)
+    assert [v for v, _ in radios] == ["v1-single", "v2-seven"]
+    assert all("checked" not in attrs and "required" in attrs and "disabled" not in attrs for _, attrs in radios)
+    text = visible_text(html)
+    assert "Version 1" in text and "One model plays all seven roles." in text
+    assert "Version 2" in text and "Seven different models, one per role." in text
+    for model in V2_TEST_MODELS.values():
+        assert model in html
+    assert html.index('name="version"') < html.index("Run tribunal")
+
+
+def test_home_run_form_also_asks_for_a_version(tmp_path):
+    _, client = make(tmp_path)
+    html = client.get("/").text
+    form = html.split('action="/run"')[1].split("</form>")[0]
+    assert 'value="v1-single"' in form and 'value="v2-seven"' in form
+
+
+@pytest.mark.parametrize("data", [{"case_id": CASE}, {"case_id": CASE, "version": "split"},
+                                  {"case_id": CASE, "version": "v3"}])
+def test_run_without_a_valid_version_is_refused(tmp_path, data):
+    app, client, built = make_no_model(tmp_path)
+    resp = client.post("/run", data=data, follow_redirects=False)
+    assert resp.status_code == 400 and "Choose a version" in resp.text and "No run was started" in resp.text
+    assert_no_run(app, tmp_path, built)
+
+
+def test_v2_with_a_shared_model_starts_no_run(tmp_path):
+    built = []
+    shared = dict(V2_TEST_MODELS, judge_b="fake/alpha:free")  # Jon Snow and Judge B share a model
+    app = create_app(client_factory=lambda d, cfg: built.append(d), runs_base=tmp_path, key_check=lambda: True,
+                     config_path=write_config(tmp_path, models_yaml(v2=shared)))
+    client = TestClient(app)
+    resp = client.post("/run", data={"case_id": CASE, "version": "v2-seven"}, follow_redirects=False)
+    assert resp.status_code == 400
+    text = visible_text(resp.text)
+    assert "This version cannot run" in text and "jon_snow and judge_b share fake/alpha:free" in text
+    assert "No run was started" in text
+    assert_no_run(app, tmp_path, built)
+    # the case page shows Version 2 as not runnable, and Version 1 still works
+    html = client.get(f"/case/{CASE}").text
+    assert re.search(r'value="v2-seven"[^>]*disabled', html) and "Cannot run:" in html
+    assert not re.search(r'value="v1-single"[^>]*disabled', html)
+
+
+def _run_and_open(app, client, version):
+    run_id = start_run(app, client, version)
+    wait_done(app, run_id)
+    return run_id, client.get(f"/runs/{run_id}").text
+
+
+def test_v1_run_uses_one_model_everywhere_and_says_so(tmp_path):
+    app, client = make(tmp_path)
+    run_id, html = _run_and_open(app, client, "v1-single")
+    protocol = client.get(f"/runs/{run_id}/protocol.json").json()
+    budget = client.get(f"/runs/{run_id}/budget.json").json()
+    md = client.get(f"/runs/{run_id}/protocol.md").text
+    calls = [json.loads(line) for line in client.get(f"/runs/{run_id}/calls.jsonl").text.splitlines()]
+    assert protocol["status"] == "COMPLETE" and protocol["version"] == budget["version"] == "v1-single"
+    assert set(protocol["models"].values()) == {"fake/single:free"} and budget["models"] == protocol["models"]
+    assert {c["model"] for c in calls} == {"fake/single:free"}
+    assert "Version: Version 1 (v1-single" in md and "| Jon Snow | fake/single:free |" in md
+    assert 'data-version="v1-single"' in html and "Version 1 (v1-single" in visible_text(html)
+    assert html.count('<tr data-role="') == 7
+
+
+def test_v2_run_uses_seven_distinct_models_role_by_role(tmp_path):
+    app, client = make(tmp_path)
+    run_id, html = _run_and_open(app, client, "v2-seven")
+    protocol = client.get(f"/runs/{run_id}/protocol.json").json()
+    budget = client.get(f"/runs/{run_id}/budget.json").json()
+    md = client.get(f"/runs/{run_id}/protocol.md").text
+    calls = [json.loads(line) for line in client.get(f"/runs/{run_id}/calls.jsonl").text.splitlines()]
+    assert protocol["status"] == "COMPLETE" and protocol["version"] == budget["version"] == "v2-seven"
+    assert protocol["models"] == budget["models"] == V2_TEST_MODELS
+    assert len(set(protocol["models"].values())) == 7 and len(budget["models_used"]) == 7
+    for c in calls:  # every call went to its own role's model
+        assert c["model"] == V2_TEST_MODELS[c["role"]]
+    for rec in protocol["arguments"]:
+        assert rec["model"] == V2_TEST_MODELS[rec["advocate"]]
+    for rec in protocol["rulings"]:
+        assert rec["model"] == V2_TEST_MODELS[rec["judge"]]
+    assert "Version: Version 2 (v2-seven" in md
+    for model in V2_TEST_MODELS.values():
+        assert f"| {model} |" in md
+    for role, model in V2_TEST_MODELS.items():
+        assert re.search(rf'<tr data-role="{role}">.*?{re.escape(model)}', html, re.DOTALL)
+    # the three rulings stay side by side and uncombined in both versions
+    assert html.count('class="card ruling"') == 3 and not COMBINING.search(visible_text(html))
+
+
+def test_history_labels_each_run_with_its_version(tmp_path):
+    app, client = make(tmp_path)
+    v1_id, _ = _run_and_open(app, client, "v1-single")
+    time.sleep(1.1)  # run IDs are per second
+    v2_id, _ = _run_and_open(app, client, "v2-seven")
+    html = client.get("/history").text
+    assert "<th>Version</th>" in html
+    rows = {m.group(1): m.group(2) for m in re.finditer(
+        r'<a href="/runs/(run-[^"]+)">.*?class="version-cell" data-version="([^"]*)"', html, re.DOTALL)}
+    assert rows == {v1_id: "v1-single", v2_id: "v2-seven"}
+    text = visible_text(html)
+    assert "Version 1 (v1-single" in text and "Version 2 (v2-seven" in text
+
+
+def test_compare_page_shows_latest_v1_and_v2_side_by_side_without_combining(tmp_path):
+    app, client = make(tmp_path)
+    html = client.get(f"/compare/{CASE}").text
+    assert "No Version 1 run of this case yet." in html and "No Version 2 run of this case yet." in html
+    v1_id, _ = _run_and_open(app, client, "v1-single")
+    time.sleep(1.1)
+    v2_id, _ = _run_and_open(app, client, "v2-seven")
+    html = client.get(f"/compare/{CASE}").text
+    text = visible_text(html)
+    assert f"/runs/{v1_id}" in html and f"/runs/{v2_id}" in html
+    assert html.index('data-version="v1-single"') < html.index('data-version="v2-seven"')
+    assert html.count('class="judge-row"') == 3
+    for judge in ("judge_a", "judge_b", "judge_c"):
+        row = html.split(f'data-judge="{judge}"')[1].split("</tr>")[0]
+        assert row.count('class="verdict"') == 2  # one verdict per version, each in its own cell
+    for model in ["fake/single:free"] + list(V2_TEST_MODELS.values()):
+        assert model in html
+    assert "Tokens" in text and "Cost" in text and "Time" in text
+    assert not COMBINING.search(text.replace("does not count, combine or score", ""))
+    assert not re.search(r"agree|same verdict|differ", text, re.IGNORECASE)
+
+
+def test_compare_page_unknown_case_is_404(tmp_path):
+    _, client = make(tmp_path)
+    assert client.get("/compare/NOPE-1").status_code == 404
+
+
+def test_live_page_shows_the_version(tmp_path):
+    started = threading.Event()
+
+    def slow(role, messages, n):  # hold the first call so the live page is read while the run is active
+        started.wait(5)
+        return default_responder(role, messages, n)
+
+    app, client = make(tmp_path, responder=slow)
+    run_id = start_run(app, client, "v2-seven")
+    html = client.get(f"/runs/{run_id}/live").text
+    started.set()
+    assert "Version 2 (v2-seven" in html and html.count('class="role-row"') == 7
+    wait_done(app, run_id)

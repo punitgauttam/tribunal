@@ -309,7 +309,8 @@ def create_app(*, client_factory: Callable[[Path, ModelsConfig], ModelClient] | 
             if row and (base_dir() / row["run_id"] / PROTOCOL_JSON).exists():
                 protocol, budget = load_protocol(base_dir() / row["run_id"])
                 run = {"protocol": protocol, "budget": budget}
-            columns.append({"version": version, "label": version_label({"version": version}), "run": run})
+            columns.append({"version": version, "label": "Version 1" if version == VERSION_IDS[0] else "Version 2",
+                            "full_label": version_label({"version": version}), "run": run})
         judges = []
         for col in columns:
             for r in (col["run"]["protocol"]["rulings"] if col["run"] else []):

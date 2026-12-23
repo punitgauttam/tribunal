@@ -118,3 +118,48 @@ def test_cli_list(tmp_path, monkeypatch, capsys):
 def test_protocol_json_is_valid_json(tmp_path: Path):
     result = run(tmp_path)
     json.loads((result.run_dir / "budget.json").read_text(encoding="utf-8"))
+
+
+# --- versions (spec v0.4) ----------------------------------------------------------------------------
+
+from tests.fakes import FAKE_V2_MODELS, fake_config  # noqa: E402
+
+
+def test_v2_files_carry_version_and_every_role_model(tmp_path: Path):
+    result = Runner(CASE, runs_base=tmp_path,
+                    client_factory=lambda d: FakeModelClient(d, config=fake_config("v2-seven"))).run()
+    protocol, budget = load_protocol(result.run_dir)
+    assert protocol["version"] == budget["version"] == "v2-seven"
+    assert protocol["models"] == budget["models"] == FAKE_V2_MODELS
+    md = (result.run_dir / "protocol.md").read_text(encoding="utf-8")
+    assert "Version: Version 2 (v2-seven" in md and "## Models" in md
+    assert [r["version"] for r in list_runs(tmp_path)] == ["v2-seven"]
+
+
+def test_runner_refuses_a_v2_config_with_a_shared_model_before_any_call(tmp_path: Path):
+    roles = dict(FAKE_V2_MODELS, judge_c=FAKE_V2_MODELS["judge_a"])
+    clients = []
+
+    def factory(d):
+        clients.append(FakeModelClient(d, config=fake_config("v2-seven", roles=roles)))
+        return clients[0]
+
+    result = Runner(CASE, runs_base=tmp_path, client_factory=factory).run()
+    assert result.status == "FAILED" and "share" in result.error
+    assert clients[0].sent == [] and read_calls(result.run_dir) == []
+    protocol, _ = load_protocol(result.run_dir)
+    assert protocol["rulings"] == [] or all(r["ruling"] is None for r in protocol["rulings"])
+
+
+def test_old_protocol_without_version_still_opens(tmp_path: Path):
+    from fastapi.testclient import TestClient
+    from tribunal.web.app import create_app
+
+    result = run(tmp_path)
+    path = result.run_dir / "protocol.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data.pop("version")
+    data["arrangement"] = "split"  # as written before spec v0.4
+    path.write_text(json.dumps(data), encoding="utf-8")
+    html = TestClient(create_app(runs_base=tmp_path, key_check=lambda: True)).get(f"/runs/{result.run_id}").text
+    assert "none (before v0.4; arrangement split)" in html

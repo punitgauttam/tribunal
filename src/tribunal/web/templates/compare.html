@@ -8,7 +8,7 @@
 <div class="card table-wrap">
 <table class="compare">
   <thead>
-    <tr><th></th>{% for c in columns %}<th data-version="{{ c.version }}">{{ c.label }}</th>{% endfor %}</tr>
+    <tr><th></th>{% for c in columns %}<th data-version="{{ c.version }}">{{ c.label }}<span class="kind">{{ c.full_label }}</span></th>{% endfor %}</tr>
   </thead>
   <tbody>
     <tr><th>Run</th>{% for c in columns %}<td>{% if c.run %}<a href="/runs/{{ c.run.protocol.run_id }}">{{ c.run.protocol.run_id }}</a>{% else %}<span class="empty">No {{ c.label }} run of this case yet.</span>{% endif %}</td>{% endfor %}</tr>
