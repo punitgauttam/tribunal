@@ -1,6 +1,6 @@
 # Evidence runs
 
-Real runs of TRB-JS-001, copied from `runs/<run_id>/` (protocol.json, protocol.md, budget.json). See `docs/AUDIT_TRAIL.md` (R-01, T-08) and `docs/DECISIONS.md` (D-007 – D-009).
+Real runs of TRB-JS-001, copied from `runs/<run_id>/` (protocol.json, protocol.md, budget.json; from 23 Dec also calls.jsonl, downloaded from the app). Check any run that has a calls.jsonl with `.venv/Scripts/python docs/runs/verify_run.py docs/runs/<run_id>`. See `docs/AUDIT_TRAIL.md` (R-01, T-08) and `docs/DECISIONS.md` (D-007 – D-009).
 
 | Run | Arrangement | Models | Status | Why it is here |
 |---|---|---|---|---|
@@ -14,3 +14,4 @@ Real runs of TRB-JS-001, copied from `runs/<run_id>/` (protocol.json, protocol.m
 | `run-20261221-095828-TRB-JS-001` | single-model, **deployed app** | `nvidia/nemotron-3.5-super-vl:free` | FAILED | First run on Render: every call got HTTP 401 "Missing Authentication header" (the key value set on Render was not accepted); shown as FAILED, no verdict |
 | `run-20261222-081120-TRB-JS-001` | single-model, **deployed app** | `nvidia/nemotron-3.5-super-vl:free` | COMPLETE | Spec §9 end-to-end: started with `POST /run` on the deployed app; protocol.md, protocol.json and budget.json downloaded from its routes (calls.jsonl stays on the server by design) |
 | `run-20261222-082008-TRB-JS-001` | per-role (step 3 re-run) | Jon `nemotron-3.5-lightning`, Tyrion + Judge B `nemotron-3-nano-omni-30b`, Daenerys `liquid/lfm-3-1.7b`, Grey Worm + Judge C `nemotron-3.5-super-vl`, Judge A `nemotron-3-ultra-550b-a55b` (all `:free`) | COMPLETE | Step 3 evidence: 5 models, all 7 roles valid; Judge C's first attempt timed out at 90 s and the one retry succeeded (D-010 update) |
+| `run-20261223-121410-TRB-JS-001` | single-model, **deployed app** | `nvidia/nemotron-3.5-super-vl:free` | COMPLETE | Final end-to-end run (spec v0.3 §9): started with `POST /run` on the deployed app; all four files, **including calls.jsonl**, downloaded from its routes. `verify_run.py`: isolation OK over 7 requests, budget totals equal the call sums, no key or Authorization value |
