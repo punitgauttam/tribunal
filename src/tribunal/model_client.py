@@ -463,9 +463,12 @@ class ModelClient:
 MODELS_URL = "https://openrouter.ai/api/v1/models"
 
 
-def list_free_models(timeout: float = 30.0) -> list[dict[str, Any]]:
-    """OpenRouter's current `:free` models (public list, no key, no quota): id, family, context, params.
+def list_models(free_only: bool = True, max_output_per_m: float | None = None,
+                timeout: float = 30.0) -> list[dict[str, Any]]:
+    """OpenRouter's public model list (no key, no quota): id, family, context, params, price.
 
+    `free_only` keeps the `:free` models; otherwise paid models whose output price is at most
+    `max_output_per_m` USD per million tokens are listed too (D-016). Prices are per million tokens.
     Lives here because this module is the only one that reaches the provider (spec §5).
     """
     resp = httpx.get(MODELS_URL, timeout=timeout)
@@ -473,7 +476,16 @@ def list_free_models(timeout: float = 30.0) -> list[dict[str, Any]]:
     out = []
     for m in resp.json().get("data", []):
         mid = str(m.get("id", ""))
-        if not mid.endswith(":free"):
+        pricing = m.get("pricing") or {}
+        try:
+            prompt_m = float(pricing.get("prompt") or 0) * 1e6
+            output_m = float(pricing.get("completion") or 0) * 1e6
+        except (TypeError, ValueError):
+            continue
+        free = mid.endswith(":free")
+        if free_only and not free:
+            continue
+        if not free and max_output_per_m is not None and output_m > max_output_per_m:
             continue
         out.append({
             "id": mid,
@@ -481,8 +493,15 @@ def list_free_models(timeout: float = 30.0) -> list[dict[str, Any]]:
             "name": m.get("name"),
             "context_length": m.get("context_length"),
             "supported_parameters": m.get("supported_parameters") or [],
+            "prompt_usd_per_m": round(prompt_m, 4),
+            "output_usd_per_m": round(output_m, 4),
         })
     return sorted(out, key=lambda m: m["id"])
+
+
+def list_free_models(timeout: float = 30.0) -> list[dict[str, Any]]:
+    """OpenRouter's current `:free` models (see list_models)."""
+    return list_models(free_only=True, timeout=timeout)
 
 
 def read_calls(run_dir: Path) -> list[dict]:
@@ -546,7 +565,7 @@ def public_calls_jsonl(run_dir: Path) -> str:
 
 __all__ = [
     "CallResult", "ModelClient", "ModelsConfig", "MissingKeyError", "ConfigError", "load_models_config",
-    "list_versions", "check_version", "list_free_models", "VersionInfo", "VERSION_IDS", "V1_SINGLE", "V2_SEVEN", "ROLE_IDS",
+    "list_versions", "check_version", "list_free_models", "list_models", "VersionInfo", "VERSION_IDS", "V1_SINGLE", "V2_SEVEN", "ROLE_IDS",
     "api_key_present", "read_calls", "redact_secrets", "public_calls_jsonl", "OK", "INVALID_FORMAT", "RETRY", "ERROR",
     "BUDGET_STOP", "DEFAULT_MAX_RUN_COST_USD",
 ]

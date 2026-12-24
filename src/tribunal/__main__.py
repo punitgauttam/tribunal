@@ -61,12 +61,17 @@ def _short_check(text: str | None) -> list[str]:
     return errors or ([] if isinstance(data, dict) and data.get("ok") is True else ['expected {"ok": true}'])
 
 
-def cmd_models() -> int:
-    """Print OpenRouter's current free models (no key needed, no quota used)."""
-    from tribunal.model_client import list_free_models
-    for m in list_free_models():
+def cmd_models(paid: bool = False, max_output: float | None = None) -> int:
+    """Print OpenRouter's current models with prices (no key needed, no quota used).
+
+    Free models only by default; with --paid, also paid ones up to --max-output USD per million
+    output tokens (D-016).
+    """
+    from tribunal.model_client import list_models
+    for m in list_models(free_only=not paid, max_output_per_m=max_output):
         rf = "json" if {"response_format", "structured_outputs"} & set(m["supported_parameters"]) else "-"
-        print(f"{m['id']:<60} {m['family']:<16} ctx={m['context_length'] or '?':<8} {rf}")
+        print(f"{m['id']:<60} {m['family']:<16} ctx={m['context_length'] or '?':<8} {rf:<5} "
+              f"in=${m['prompt_usd_per_m']:.3f}/M out=${m['output_usd_per_m']:.3f}/M")
     return 0
 
 
@@ -106,10 +111,11 @@ def cmd_probe(models: list[str], kind: str, case_id: str = "TRB-JS-001") -> int:
         c = calls[-1] if calls else {}
         row = {"model": model, "outcome": res.outcome, "latency_ms": c.get("latency_ms"),
                "prompt_tokens": c.get("prompt_tokens"), "completion_tokens": c.get("completion_tokens"),
-               "http_status": c.get("http_status"), "errors": res.errors[:2]}
+               "cost_usd": c.get("cost_usd"), "http_status": c.get("http_status"), "errors": res.errors[:2]}
         results.append(row)
         err = ("; ".join(res.errors))[:160]
-        print(f"{model:<58} {res.outcome:<15} {row['latency_ms'] or 0:>7} ms  {err}", flush=True)
+        print(f"{model:<58} {res.outcome:<15} {row['latency_ms'] or 0:>7} ms  "
+              f"${row['cost_usd'] or 0:.5f}  {err}", flush=True)
     (run_dir / "probe.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
     print(f"Log: {run_dir}")
     return 0
@@ -125,7 +131,10 @@ def main(argv: list[str] | None = None) -> int:
                      help="v1-single (one model for all 7 roles) or v2-seven (7 distinct models); "
                           "default: default_version in config/models.yaml")
     sub.add_parser("list", help="list cases and earlier runs")
-    sub.add_parser("models", help="list OpenRouter's current free models (no quota used)")
+    models = sub.add_parser("models", help="list OpenRouter's current models and prices (no quota used)")
+    models.add_argument("--paid", action="store_true", help="include paid models")
+    models.add_argument("--max-output", type=float, default=None,
+                        help="with --paid: highest output price, USD per million tokens")
     probe = sub.add_parser("probe", help="one call per model, no retry, to see which models answer (uses quota)")
     probe.add_argument("kind", choices=("short", "advocate"), help="a tiny JSON prompt, or a full advocate prompt")
     probe.add_argument("models", nargs="+", help="OpenRouter model IDs")
@@ -133,7 +142,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "run":
         return cmd_run(args.case_id, args.tribunal_version)
     if args.command == "models":
-        return cmd_models()
+        return cmd_models(args.paid, args.max_output)
     if args.command == "probe":
         return cmd_probe(args.models, args.kind)
     return cmd_list()

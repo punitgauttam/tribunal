@@ -1,0 +1,76 @@
+[
+  {
+    "model": "anthropic/claude-haiku-5.5",
+    "outcome": "invalid_format",
+    "latency_ms": 9415,
+    "prompt_tokens": 3438,
+    "completion_tokens": 1328,
+    "cost_usd": 0.0010078,
+    "http_status": 200,
+    "errors": [
+      "field 'closing' has 128 words; the limit is 120"
+    ]
+  },
+  {
+    "model": "openai/gpt-6-luna",
+    "outcome": "ok",
+    "latency_ms": 7840,
+    "prompt_tokens": 2254,
+    "completion_tokens": 858,
+    "cost_usd": 0.000710675,
+    "http_status": 200,
+    "errors": []
+  },
+  {
+    "model": "google/gemini-2.5-flash-lite",
+    "outcome": "ok",
+    "latency_ms": 4315,
+    "prompt_tokens": 2379,
+    "completion_tokens": 532,
+    "cost_usd": 0.0004507,
+    "http_status": 200,
+    "errors": []
+  },
+  {
+    "model": "deepseek/deepseek-v4-flash",
+    "outcome": "ok",
+    "latency_ms": 17247,
+    "prompt_tokens": 2354,
+    "completion_tokens": 1144,
+    "cost_usd": 0.00032494,
+    "http_status": 200,
+    "errors": []
+  },
+  {
+    "model": "mistralai/mistral-5-flash",
+    "outcome": "ok",
+    "latency_ms": 22792,
+    "prompt_tokens": 2320,
+    "completion_tokens": 3473,
+    "cost_usd": 0.0012855,
+    "http_status": 200,
+    "errors": []
+  },
+  {
+    "model": "qwen/qwen3.7-flash",
+    "outcome": "ok",
+    "latency_ms": 29984,
+    "prompt_tokens": 2404,
+    "completion_tokens": 3209,
+    "cost_usd": 0.00048929,
+    "http_status": 200,
+    "errors": []
+  },
+  {
+    "model": "meta-llama/llama-4-scout",
+    "outcome": "error",
+    "latency_ms": 546,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "cost_usd": 0.0,
+    "http_status": 404,
+    "errors": [
+      "provider error HTTP 404: No endpoints found for meta-llama/llama-4-scout. Every candidate endpoint was removed during routing: Filter by Tier Endpoint Rows removed deepinfra/fp8/flex, deepinfra/fp8/priority (Excluded tier endpoint rows the request did not opt into); Filter by Parameters removed deepinfra/fp8; Add BYOK Endpo"
+    ]
+  }
+]

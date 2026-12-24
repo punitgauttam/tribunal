@@ -139,3 +139,33 @@ The best 9 were the 6 models that answered the short call, plus the three strong
 **Why:** D-015 found only 4 of the 7 free models needed for Version 2 working, all from two families. Paid models close the gap and widen the families, but a real spending limit needs a hard stop in code: a run whose models loop or ramble must fail loudly, not drain the key. The cap sits in the one model client (AGENTS.md fixed point 1), so no path can bypass it.
 **Limits:** a call already in flight cannot be recalled, and the three judges run in parallel, so a run can end a little above $0.25. A call refused by the cap is not sent and so is not in `calls.jsonl`. It shows on the role's failure card instead. The key's own $5 limit stays the last guard. The key is read only from the environment and is never printed, logged or committed (fixed point 6).
 **Considered:** a cap per call (it does not bound a run of seven calls plus retries); a cap checked before each call from a token estimate (prices differ per model and the estimate could be wrong; the reported cost is exact); keeping free models only (D-015 shows v2 cannot be built that way today).
+
+### D-017 · 2026-12-24 · Models for both versions: 7 families for v2, one free model for v1 (closes D-015)
+**Method:** `python -m tribunal models --paid --max-output 1` read OpenRouter's public list with prices (no key, no quota) on 2026-12-24 at 11:55 IST. From the families named in the brief, one current, non-batch model each that supports `response_format` and costs under $1 per million output tokens was picked. Each got **one full-size advocate prompt** (Grey Worm's real prompt for TRB-JS-001, about 2 300–3 400 prompt tokens, no retry, validated with the advocate format) through `ModelClient`. Log: `docs/runs/probes/probe-20261224-062805-advocate/` (`calls.jsonl` + `probe.json`). Probe cost: **$0.0043** in total.
+
+| Model | Family | Price in / out (USD per M tokens) | Full advocate prompt | Cost |
+|---|---|---|---|---|
+| `openai/gpt-6-luna` | openai | 0.10 / 0.50 | **valid**, 7.8 s, 858 completion tokens | $0.00071 |
+| `google/gemini-2.5-flash-lite` | google | 0.10 / 0.40 | **valid**, 4.3 s, 532 | $0.00045 |
+| `deepseek/deepseek-v4-flash` | deepseek | 0.09 / 0.18 | **valid**, 17.2 s, 1 144 | $0.00032 |
+| `mistralai/mistral-5-flash` | mistral | 0.084 / 0.24 | **valid**, 22.8 s, 3 473 | $0.00129 |
+| `qwen/qwen3.7-flash` | qwen | 0.03 / 0.13 | **valid**, 30.0 s, 3 209 | $0.00049 |
+| `anthropic/claude-haiku-5.5` | anthropic | 0.10 / 0.50 | invalid: `closing` had 128 words (limit 120) | $0.00101 |
+| `meta-llama/llama-4-scout` | meta | 0.10 / 0.30 | HTTP 404: no endpoint available to this key | $0 |
+
+**Decision, v2-seven:** 7 distinct models from **7 families**, every one of which returned a valid full advocate prompt in a probe: two of the four free models that passed in D-015 and five paid models from this probe.
+
+| Role | Model | Why here |
+|---|---|---|
+| Jon Snow | `mistralai/mistral-5-flash` | valid; longest argument of the paid probes |
+| Tyrion Lannister | `qwen/qwen3.7-flash` | valid |
+| Daenerys Targaryen | `liquid/lfm-3-1.7b:free` | free; valid in D-015 and as Daenerys in D-010 |
+| Grey Worm | `google/gemini-2.5-flash-lite` | valid, fastest |
+| Judge A | `openai/gpt-6-luna` | valid; a general model of a family that has not judged here before |
+| Judge B | `deepseek/deepseek-v4-flash` | valid |
+| Judge C | `nvidia/nemotron-3.5-super-vl:free` | free; has ruled validly as Judge C in every earlier run |
+
+Nemotron 3.5 Lightning and Nemotron 3 Nano Omni, the other two free models that passed in D-015, are not used: both are nvidia, and a third and fourth nvidia model would cost two families. Claude Haiku 5.5 is not used: in a real run it would get one format retry, but in the probe it broke the 120-word limit, and five others passed cleanly. Llama 4 Scout had no endpoint for this key. So v2 has no Anthropic or Meta model.
+**Decision, v1-single:** stays on `nvidia/nemotron-3.5-super-vl:free`. It is free, the deployed run `run-20261223-121410-TRB-JS-001` was COMPLETE on it, and it was valid in the D-015 probe. If it fails on rate limits, the fallback is a cheap paid model from the table above, recorded here first (never a silent switch).
+**Expected cost:** a v2 run is 7 calls at about $0.0005–$0.002 each on the paid roles, so about $0.01; a v1 run is $0. Both are far below the $0.25 per-run cap and the $1.50 target (D-016).
+**Not tested by the probe:** the judge format. Each judge model was probed with an advocate prompt only, as the brief asked; the real runs (step 3) test the judges.

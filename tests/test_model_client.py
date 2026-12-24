@@ -147,8 +147,7 @@ def test_real_config_resolves_every_role():
     cfg = load_models_config()
     assert set(cfg.roles) == {"jon_snow", "tyrion_lannister", "daenerys_targaryen", "grey_worm",
                               "judge_a", "judge_b", "judge_c"}
-    for model in cfg.roles.values():
-        assert model.endswith(":free")
+    assert all("/" in model for model in cfg.roles.values())
 
 
 def test_bad_config(tmp_path: Path):
@@ -330,7 +329,8 @@ def test_real_config_defines_both_versions():
     v2 = load_models_config(version="v2-seven")
     assert len(set(v1.roles.values())) == 1 and len(set(v2.roles.values())) == 7
     assert set(v1.roles) == set(v2.roles) == set(ROLE_IDS)
-    assert all(m.endswith(":free") for m in list(v1.roles.values()) + list(v2.roles.values()))
+    # D-017: v2's seven models come from seven different families (the vendor part of the ID).
+    assert len({m.split("/")[0] for m in v2.roles.values()}) == 7
 
 
 def test_probe_short_check():

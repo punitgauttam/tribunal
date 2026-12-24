@@ -1,7 +1,8 @@
 # Models per role for the two versions of the Tribunal (spec v0.4 §5, DECISIONS D-014).
 # All calls go through src/tribunal/model_client.py. Free OpenRouter models end in ":free";
-# the current list is at https://openrouter.ai/models (filter: free). Record every change in
-# docs/DECISIONS.md.
+# cheap paid models are allowed since D-016 (per-run cost cap: settings.max_run_cost_usd).
+# `python -m tribunal models --paid --max-output 1` lists current models and prices.
+# Record every change in docs/DECISIONS.md.
 #
 # Exactly two versions. Everything except the models is identical in both.
 #   v1-single: one `model` plays all 7 roles.
@@ -15,21 +16,22 @@ versions:
   v1-single:
     label: "Version 1"
     description: "One model plays all seven roles: four advocates and three judges."
-    model: "nvidia/nemotron-3.5-super-vl:free"
+    model: "nvidia/nemotron-3.5-super-vl:free"   # D-017: free; deployed run 121410 COMPLETE on 2026-12-23; valid in the D-015 probe
 
   v2-seven:
     label: "Version 2"
     description: "Seven different models, one per role. No model plays two roles."
-    # NOT READY (D-015, 2026-12-23): only 4 of these 7 returned a valid full advocate prompt in the probe.
-    # The other 3 are distinct IDs on record that failed today; v2 must not be run until 7 pass.
+    # D-017 (2026-12-24): 7 distinct models from 7 families; each returned a valid full advocate prompt
+    # in a probe (D-015 for the free ones, probe-20261224-062805-advocate for the paid ones).
+    # Prices are OpenRouter's, USD per million tokens (input / output), read on 2026-12-24.
     roles:
-      jon_snow: "nvidia/nemotron-3.5-lightning:free"                     # probe: valid (157.9 s)
-      tyrion_lannister: "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"  # probe: valid (38.2 s)
-      daenerys_targaryen: "liquid/lfm-3-1.7b:free"                       # probe: valid (35.5 s)
-      grey_worm: "prime-intellect/intellect-4:free"                      # probe: HTTP 429 upstream (twice)
-      judge_a: "nvidia/nemotron-3-ultra-550b-a55b:free"                  # probe: timeout at 240 s
-      judge_b: "z-ai/glm-5.3:free"                                       # probe: HTTP 429 upstream (twice)
-      judge_c: "nvidia/nemotron-3.5-super-vl:free"                       # probe: valid (57.7 s)
+      jon_snow: "mistralai/mistral-5-flash"              # mistral   $0.084 / $0.24
+      tyrion_lannister: "qwen/qwen3.7-flash"             # qwen      $0.03 / $0.13
+      daenerys_targaryen: "liquid/lfm-3-1.7b:free"       # liquid    free
+      grey_worm: "google/gemini-2.5-flash-lite"          # google    $0.10 / $0.40
+      judge_a: "openai/gpt-6-luna"                       # openai    $0.10 / $0.50
+      judge_b: "deepseek/deepseek-v4-flash"              # deepseek  $0.09 / $0.18
+      judge_c: "nvidia/nemotron-3.5-super-vl:free"       # nvidia    free
 
 settings:
   temperature: 0.4
