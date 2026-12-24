@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compare versions · TRB-JS-001 · Tribunal</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="site">
+    <a class="brand" href="/">Tribunal</a>
+    <nav><a href="/">Cases</a><a href="/history">History</a><a href="/compare/TRB-JS-001">Compare versions</a></nav>
+  </header>
+  
+  <main>
+    
+<h1>Compare versions · TRB-JS-001</h1>
+<p class="note">The latest Version 1 run and the latest Version 2 run of this case, next to each other. Each judge's verdict
+  is shown on its own. This page does not count, combine or score verdicts, within a run or across versions.</p>
+
+<div class="card table-wrap">
+<table class="compare">
+  <thead>
+    <tr><th></th><th data-version="v1-single">Version 1<span class="kind">Version 1 (v1-single: one model for all 7 roles)</span></th><th data-version="v2-seven">Version 2<span class="kind">Version 2 (v2-seven: 7 distinct models, one per role)</span></th></tr>
+  </thead>
+  <tbody>
+    <tr><th>Run</th><td><a href="/runs/run-20261224-073758-TRB-JS-001">run-20261224-073758-TRB-JS-001</a></td><td><a href="/runs/run-20261224-074417-TRB-JS-001">run-20261224-074417-TRB-JS-001</a></td></tr>
+    <tr><th>Status</th><td><span class="pill pill-complete">COMPLETE</span></td><td><span class="pill pill-complete">COMPLETE</span></td></tr>
+    
+    <tr class="judge-row" data-judge="judge_a"><th>Judge A <span class="kind">Duty and Right</span></th>
+      <td>
+        
+        
+        <span class="verdict">NOT JUSTIFIED</span><span class="model">nvidia/nemotron-3.5-super-vl:free</span>
+        
+      </td><td>
+        
+        
+        <span class="verdict">NOT JUSTIFIED</span><span class="model">openai/gpt-6-luna</span>
+        
+      </td>
+    </tr>
+    
+    <tr class="judge-row" data-judge="judge_b"><th>Judge B <span class="kind">Harm and Liberty</span></th>
+      <td>
+        
+        
+        <span class="verdict">JUSTIFIED</span><span class="model">nvidia/nemotron-3.5-super-vl:free</span>
+        
+      </td><td>
+        
+        
+        <span class="verdict">JUSTIFIED</span><span class="model">deepseek/deepseek-v4-flash</span>
+        
+      </td>
+    </tr>
+    
+    <tr class="judge-row" data-judge="judge_c"><th>Judge C <span class="kind">Power and Responsibility</span></th>
+      <td>
+        
+        
+        <span class="verdict">NOT JUSTIFIED</span><span class="model">nvidia/nemotron-3.5-super-vl:free</span>
+        
+      </td><td>
+        
+        
+        <span class="verdict">NOT JUSTIFIED</span><span class="model">nvidia/nemotron-3.5-super-vl:free</span>
+        
+      </td>
+    </tr>
+    
+    <tr><th>Models by role</th><td>
+      <ul class="version-models"><li>jon_snow: <span class="model">nvidia/nemotron-3.5-super-vl:free</span></li><li>tyrion_lannister: <span class="model">nvidia/nemotron-3.5-super-vl:free</span></li><li>daenerys_targaryen: <span class="model">nvidia/nemotron-3.5-super-vl:free</span></li><li>grey_worm: <span class="model">nvidia/nemotron-3.5-super-vl:free</span></li><li>judge_a: <span class="model">nvidia/nemotron-3.5-super-vl:free</span></li><li>judge_b: <span class="model">nvidia/nemotron-3.5-super-vl:free</span></li><li>judge_c: <span class="model">nvidia/nemotron-3.5-super-vl:free</span></li></ul>
+      <span class="note">1 distinct model(s) called</span></td><td>
+      <ul class="version-models"><li>jon_snow: <span class="model">mistralai/mistral-5-flash</span></li><li>tyrion_lannister: <span class="model">qwen/qwen3.7-flash</span></li><li>daenerys_targaryen: <span class="model">liquid/lfm-3-1.7b:free</span></li><li>grey_worm: <span class="model">google/gemini-2.5-flash-lite</span></li><li>judge_a: <span class="model">openai/gpt-6-luna</span></li><li>judge_b: <span class="model">deepseek/deepseek-v4-flash</span></li><li>judge_c: <span class="model">nvidia/nemotron-3.5-super-vl:free</span></li></ul>
+      <span class="note">7 distinct model(s) called</span></td></tr>
+    <tr><th>Calls</th><td>8</td><td>7</td></tr>
+    <tr><th>Tokens</th><td>26824 + 26716 = 53540</td><td>24581 + 22523 = 47104</td></tr>
+    <tr><th>Cost</th><td>$0.000000</td><td>$0.004804</td></tr>
+    <tr><th>Time</th><td>515.9 s model · 368.0 s wall</td><td>226.1 s model · 200.0 s wall</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="note">Read each run's protocol for the reasons behind every ruling. The judgment is yours.</p>
+
+  </main>
+  <footer class="site">The Tribunal never decides for you. Rulings are shown apart and never merged.</footer>
+  
+</body>
+</html>
