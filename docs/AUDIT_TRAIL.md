@@ -237,3 +237,12 @@ Did: OpenCode added a version-aware fake client (`make_versioned`) whose judges 
 Reviewed by Claude Code: read the diff against spec §7 and §9; checked the helpers it uses (`COMBINING`, `visible_text`, `_run_and_open`, `write_config`) and that the stripped note matches `compare.html` word for word. Mutation check: a planted "Majority verdict: JUSTIFIED" row in `compare.html` made the no-combining test fail (template restored afterwards). No changes made.
 Checked: OpenCode reported "176 passed, 0 failed (1 deprecation warning)". Re-run by Claude Code: `.venv/Scripts/python -m pytest -q` → 176 passed, 1 warning (Starlette/anyio deprecation).
 Commit: 22dc632 (pre-T-15, empty: the tree was already clean), b03a027
+
+### T-16 · 2026-12-24 · Test of the two versions' model rule on the real config (OpenCode turn)
+Spec: v0.4.1 §5, §9 (Two versions, Seven distinct models)
+Agent: OpenCode 1.19.6 + `opencode/big-pickle` (OpenCode's default free model; non-interactive `opencode run`, orchestrated by Claude Code)
+Asked (exact prompt): "Read AGENTS.md and docs/SPECIFICATION.md §5. Add a test that config/models.yaml v2-seven lists exactly 7 roles with 7 distinct model IDs, and that v1-single uses one model for all 7 roles. Run .venv/Scripts/python -m pytest -q and report."
+Did: OpenCode added `test_real_models_yaml_version_model_rules` to `tests/test_model_client.py`. It reads `config/models.yaml` with `yaml.safe_load`, not through the loader, so it checks the file itself: `v2-seven.roles` has exactly the 7 role IDs and 7 distinct values, each an ID with a vendor prefix; `v1-single.model` is one ID, and `load_models_config(version="v1-single")` maps all 7 roles to it. It touched only that file. Console log: `docs/agent-logs/T-16-opencode.txt` (nothing needed redacting).
+Reviewed by Claude Code: read the diff against spec §5. It overlaps `test_real_config_defines_both_versions` (which goes through the loader) but adds a check on the raw file, so it was kept. The imports inside the function are a style nit, left as written. Mutation check: putting Judge B on Judge A's model in `config/models.yaml` made the test fail (config restored afterwards). No changes made.
+Checked: OpenCode reported "177 passed, 1 warning (Starlette/anyio deprecation), no failures". Re-run by Claude Code: `.venv/Scripts/python -m pytest -q` → 177 passed, 1 warning.
+Commit: 0f62839 (pre-T-16, empty: the tree was already clean), 7ffac92
