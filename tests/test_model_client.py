@@ -333,6 +333,24 @@ def test_real_config_defines_both_versions():
     assert len({m.split("/")[0] for m in v2.roles.values()}) == 7
 
 
+def test_real_models_yaml_version_model_rules():
+    """config/models.yaml: v2-seven lists 7 roles with 7 distinct IDs; v1-single uses one model for all 7."""
+    import yaml
+
+    from tribunal.model_client import CONFIG_PATH
+
+    raw = yaml.safe_load(CONFIG_PATH.read_text(encoding="utf-8"))
+    v2_roles = raw["versions"]["v2-seven"]["roles"]
+    assert len(v2_roles) == 7 and set(v2_roles) == set(ROLE_IDS)
+    assert len(set(v2_roles.values())) == 7
+    assert all(isinstance(m, str) and "/" in m for m in v2_roles.values())
+
+    v1_model = raw["versions"]["v1-single"]["model"]
+    assert isinstance(v1_model, str) and "/" in v1_model
+    v1 = load_models_config(version="v1-single")
+    assert v1.roles == {role: v1_model for role in ROLE_IDS}
+
+
 def test_probe_short_check():
     from tribunal.__main__ import _short_check
     assert _short_check('{"ok": true}') == []
