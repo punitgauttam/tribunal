@@ -33,6 +33,8 @@ CALLS_FILE = "calls.jsonl"
 
 # Outcomes written to calls.jsonl / budget.json (spec §6).
 OK, INVALID_FORMAT, RETRY, ERROR = "ok", "invalid_format", "retry", "error"
+BUDGET_STOP = "budget_stop"  # CallResult outcome when the run's cost cap stopped a call before it was sent (D-016)
+DEFAULT_MAX_RUN_COST_USD = 0.25
 
 Validator = Callable[[str | None], list[str]]
 
@@ -75,6 +77,7 @@ class ModelsConfig:
     max_retries: int = 1
     retry_backoff_seconds: float = 5.0
     max_tokens: int | None = None
+    max_run_cost_usd: float | None = DEFAULT_MAX_RUN_COST_USD  # per-run cost cap (D-016); None = no cap
 
     def model_for(self, role: str) -> str:
         if role not in self.roles:
@@ -188,7 +191,24 @@ def load_models_config(path: Path | None = None, version: str | None = None) -> 
         max_retries=int(s.get("max_retries", 1)),
         retry_backoff_seconds=float(s.get("retry_backoff_seconds", 5)),
         max_tokens=int(s["max_tokens"]) if s.get("max_tokens") else None,
+        max_run_cost_usd=_cost_cap(s),
     )
+
+
+def _cost_cap(settings: dict) -> float | None:
+    """settings.max_run_cost_usd: a positive dollar amount, or null for no cap (D-016)."""
+    if "max_run_cost_usd" not in settings:
+        return DEFAULT_MAX_RUN_COST_USD
+    value = settings["max_run_cost_usd"]
+    if value is None:
+        return None
+    try:
+        cap = float(value)
+    except (TypeError, ValueError):
+        raise ConfigError(f"settings.max_run_cost_usd must be a dollar amount, got {value!r}") from None
+    if cap <= 0:
+        raise ConfigError(f"settings.max_run_cost_usd must be above 0, got {value!r}")
+    return cap
 
 
 def clean_key(raw: str | None) -> str:
@@ -257,6 +277,7 @@ class ModelClient:
         self._sleep = sleep
         self._lock = threading.Lock()
         self._http: httpx.Client | None = None
+        self.spent_usd = 0.0  # sum of cost_usd over every logged attempt of this run
 
     # -- key handling (overridden by the fake client, which needs no key)
     def _get_key(self, api_key: str | None) -> str:
@@ -272,6 +293,15 @@ class ModelClient:
     def model_for(self, role: str) -> str:
         return self.config.model_for(role)
 
+    @property
+    def over_budget(self) -> bool:
+        cap = self.config.max_run_cost_usd
+        return cap is not None and self.spent_usd > cap
+
+    def budget_message(self) -> str:
+        return (f"budget cap: this run has cost ${self.spent_usd:.4f}, over the "
+                f"${self.config.max_run_cost_usd:.2f} per-run cap; no further calls were sent")
+
     def close(self) -> None:
         if self._http is not None:
             self._http.close()
@@ -286,6 +316,9 @@ class ModelClient:
         result = CallResult(role=role, model=model, text=None, outcome=ERROR)
         attempts = 1 + max(0, self.config.max_retries)
         for attempt in range(1, attempts + 1):
+            if self.over_budget:  # the cap stops the run: nothing is sent, nothing is invented
+                result.outcome, result.errors = BUDGET_STOP, [self.budget_message()]
+                break
             started = time.perf_counter()
             sent = self._send(payload, role=role)
             latency_ms = int((time.perf_counter() - started) * 1000)
@@ -421,6 +454,7 @@ class ModelClient:
         record = redact_secrets(record, (self._api_key,))  # defence in depth: headers are never logged
         line = json.dumps(record, ensure_ascii=False)
         with self._lock:
+            self.spent_usd += record["cost_usd"]
             with self.calls_path.open("a", encoding="utf-8") as fh:
                 fh.write(line + "\n")
         return record["call_id"]
@@ -514,4 +548,5 @@ __all__ = [
     "CallResult", "ModelClient", "ModelsConfig", "MissingKeyError", "ConfigError", "load_models_config",
     "list_versions", "check_version", "list_free_models", "VersionInfo", "VERSION_IDS", "V1_SINGLE", "V2_SEVEN", "ROLE_IDS",
     "api_key_present", "read_calls", "redact_secrets", "public_calls_jsonl", "OK", "INVALID_FORMAT", "RETRY", "ERROR",
+    "BUDGET_STOP", "DEFAULT_MAX_RUN_COST_USD",
 ]

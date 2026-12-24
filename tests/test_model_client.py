@@ -339,3 +339,44 @@ def test_probe_short_check():
     assert _short_check('{"ok": "yes"}') == ['expected {"ok": true}']
     assert _short_check('{"ok": false}') == ['expected {"ok": true}']
     assert _short_check("no json") != []
+
+
+# --------------------------------------------------------------------------- per-run cost cap (D-016)
+
+
+def test_cost_cap_stops_calls_once_the_run_costs_more_than_the_cap(tmp_path: Path):
+    # The fake reports $0.0001 a call; a $0.00025 cap lets 3 calls through, then refuses.
+    client = FakeModelClient(tmp_path, config=fake_config(max_run_cost_usd=0.00025))
+    outcomes = [client.complete("jon_snow", MSGS).outcome for _ in range(4)]
+    assert outcomes == ["ok", "ok", "ok", "budget_stop"]
+    assert len(client.sent) == 3  # the refused call was never sent
+    assert len(read_calls(tmp_path)) == 3  # and so not logged as a call
+    assert client.over_budget and abs(client.spent_usd - 0.0003) < 1e-12
+    refused = client.complete("judge_a", MSGS)
+    assert refused.text is None and not refused.ok
+    assert refused.errors == [client.budget_message()]
+    assert "$0.0003" in refused.errors[0] and "per-run cap" in refused.errors[0]
+
+
+def test_no_cap_when_configured_null(tmp_path: Path):
+    client = FakeModelClient(tmp_path, config=fake_config(max_run_cost_usd=None))
+    assert all(client.complete("jon_snow", MSGS).ok for _ in range(5))
+    assert not client.over_budget
+
+
+def test_cost_cap_is_read_from_config(tmp_path: Path):
+    path = tmp_path / "models.yaml"
+    base = models_yaml("vendor/one:free", V2_TEST_MODELS)
+    path.write_text(base, encoding="utf-8")
+    assert load_models_config(path).max_run_cost_usd == 0.25  # default when the setting is absent
+    for value, expected in (("0.10", 0.10), ("null", None)):
+        path.write_text(base.replace("settings:\n", f"settings:\n  max_run_cost_usd: {value}\n"), encoding="utf-8")
+        assert load_models_config(path).max_run_cost_usd == expected
+    for bad in ("0", "-1", "lots"):
+        path.write_text(base.replace("settings:\n", f"settings:\n  max_run_cost_usd: {bad}\n"), encoding="utf-8")
+        with pytest.raises(ConfigError, match="max_run_cost_usd"):
+            load_models_config(path)
+
+
+def test_real_config_caps_each_run_at_25_cents():
+    assert load_models_config().max_run_cost_usd == 0.25

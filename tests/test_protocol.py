@@ -2,7 +2,7 @@ import json
 import re
 from pathlib import Path
 
-from tests.fakes import FakeModelClient, HTTPFailure, default_responder
+from tests.fakes import FakeModelClient, HTTPFailure, default_responder, fake_config
 from tribunal.model_client import read_calls
 from tribunal.protocol import CLOSING_LINE, list_runs, load_protocol
 from tribunal.runner import Runner
@@ -163,3 +163,24 @@ def test_old_protocol_without_version_still_opens(tmp_path: Path):
     path.write_text(json.dumps(data), encoding="utf-8")
     html = TestClient(create_app(runs_base=tmp_path, key_check=lambda: True)).get(f"/runs/{result.run_id}").text
     assert "none (before v0.4; arrangement split)" in html
+
+
+def test_cost_cap_fails_the_run_loudly_and_judges_are_not_run(tmp_path: Path):
+    # $0.0001 a call: the cap lets three advocates through and stops the fourth (D-016).
+    result = Runner(CASE, runs_base=tmp_path,
+                    client_factory=lambda d: FakeModelClient(d, config=fake_config(max_run_cost_usd=0.00025))).run()
+    assert result.status == "FAILED"
+    assert result.error.startswith("stopped by the budget cap:") and "Grey Worm" in result.error
+    grey = result.advocates[3]
+    assert grey.output is None and grey.failure.kind == "budget"
+    assert all(j.output is None and j.failure.kind == "not_run" for j in result.judges)
+    assert len(read_calls(result.run_dir)) == 3
+    protocol, budget = load_protocol(result.run_dir)
+    assert budget["max_run_cost_usd"] == 0.00025
+    md = (result.run_dir / "protocol.md").read_text(encoding="utf-8")
+    assert "stopped by the budget cap" in md and "Cost cap:" in md
+
+
+def test_budget_records_the_cap_of_a_normal_run(tmp_path: Path):
+    _, budget = load_protocol(run(tmp_path).run_dir)
+    assert budget["max_run_cost_usd"] == fake_config().max_run_cost_usd == 0.25

@@ -27,7 +27,7 @@ from tribunal.formats import (
     validate_advocate,
     validate_judge,
 )
-from tribunal.model_client import (INVALID_FORMAT, OK, CallResult, ConfigError, MissingKeyError, ModelClient,
+from tribunal.model_client import (BUDGET_STOP, INVALID_FORMAT, OK, CallResult, ConfigError, MissingKeyError, ModelClient,
                                    check_version)
 from tribunal.protocol import write_run
 from tribunal.prompts import advocate_messages, format_retry_messages, judge_messages
@@ -41,7 +41,7 @@ EventSink = Callable[[dict[str, Any]], None]
 
 @dataclass
 class Failure:
-    kind: str  # invalid_format | provider_error | timeout | not_run | internal_error
+    kind: str  # invalid_format | provider_error | timeout | budget | not_run | internal_error
     message: str
     errors: list[str] = field(default_factory=list)
 
@@ -71,6 +71,7 @@ class RunResult:
     run_dir: Path
     version: str | None = None  # "v1-single" or "v2-seven" (spec v0.4 §5)
     models: dict[str, str] = field(default_factory=dict)
+    max_run_cost_usd: float | None = None  # the per-run cost cap this run ran under (D-016)
     started_at: str = ""
     finished_at: str | None = None
     error: str | None = None
@@ -107,6 +108,8 @@ def _failure_from(result: CallResult) -> Failure:
     if result.outcome == INVALID_FORMAT:
         return Failure("invalid_format", "Output did not match the required format after one retry.",
                        list(result.errors))
+    if result.outcome == BUDGET_STOP:
+        return Failure("budget", result.errors[0], list(result.errors))
     message = result.errors[0] if result.errors else "unknown provider failure"
     kind = "timeout" if "timeout" in message else "provider_error"
     return Failure(kind, message, list(result.errors))
@@ -207,6 +210,7 @@ class Runner:
 
     def _run_case(self, case: Case, client: ModelClient) -> None:
         self.result.version = client.config.version
+        self.result.max_run_cost_usd = client.config.max_run_cost_usd
         # Last guard (the app and CLI check first): a bad version config never reaches a model.
         try:
             check_version(client.config.version, client.config.roles,
@@ -235,7 +239,7 @@ class Runner:
                 rec.failure = Failure("not_run", f"Not run: advocate(s) failed ({', '.join(failed)}).")
                 self._set_status(rec, ROLE_FAILED)
             self.result.status = FAILED
-            self.result.error = f"advocate(s) failed: {', '.join(failed)}"
+            self.result.error = _with_budget(client, f"advocate(s) failed: {', '.join(failed)}")
             return
 
         # Steps 5–6: judges in parallel; each sees all four arguments and no ruling.
@@ -249,7 +253,7 @@ class Runner:
         self.result.status = COMPLETE if valid == len(self.result.judges) else PARTIAL if valid else FAILED
         if self.result.status != COMPLETE:
             names = [r.name for r in self.result.judges if r.output is None]
-            self.result.error = f"judge(s) failed: {', '.join(names)}"
+            self.result.error = _with_budget(client, f"judge(s) failed: {', '.join(names)}")
 
     def _call_role(self, client: ModelClient, rec: RoleRecord, messages: list[dict[str, str]]) -> None:
         self._set_status(rec, ROLE_RUNNING)
@@ -269,6 +273,11 @@ class Runner:
             rec.output = None
             rec.failure = _failure_from(result)
             self._set_status(rec, ROLE_FAILED)
+
+
+def _with_budget(client: ModelClient, error: str) -> str:
+    """Put the cost cap first in the run's error when it is what stopped the run (D-016)."""
+    return f"stopped by the {client.budget_message()}; {error}" if client.over_budget else error
 
 
 def _safe(case_id: str) -> bool:

@@ -26,7 +26,8 @@ BUDGET_CALL_FIELDS = ("call_id", "role", "model", "purpose", "attempt", "prompt_
 
 def build_budget(run_dir: Path, run_id: str, started_at: str | None = None,
                  finished_at: str | None = None, version: str | None = None,
-                 models: dict[str, str] | None = None) -> dict[str, Any]:
+                 models: dict[str, str] | None = None,
+                 max_run_cost_usd: float | None = None) -> dict[str, Any]:
     calls = [{k: c.get(k) for k in BUDGET_CALL_FIELDS} for c in read_calls(run_dir)]
     prompt = sum(c["prompt_tokens"] or 0 for c in calls)
     completion = sum(c["completion_tokens"] or 0 for c in calls)
@@ -38,6 +39,7 @@ def build_budget(run_dir: Path, run_id: str, started_at: str | None = None,
         "run_id": run_id,
         "version": version,
         "models": dict(models or {}),  # role -> model
+        "max_run_cost_usd": max_run_cost_usd,  # per-run cost cap (D-016); null = none recorded
         "calls": calls,
         "totals": {
             "calls": len(calls),
@@ -191,7 +193,9 @@ def render_markdown(protocol: dict, budget: dict) -> str:
         f"Models: {', '.join(budget['models_used']) or '—'} · Calls: {t['calls']} · "
         f"Tokens: {t['prompt_tokens']} prompt + {t['completion_tokens']} completion = {t['total_tokens']} · "
         f"Cost: ${t['cost_usd']:.6f} · Model time: {t['latency_ms'] / 1000:.1f} s"
-        + (f" · Wall time: {t['wall_time_ms'] / 1000:.1f} s" if t["wall_time_ms"] is not None else ""),
+        + (f" · Wall time: {t['wall_time_ms'] / 1000:.1f} s" if t["wall_time_ms"] is not None else "")
+        + (f" · Cost cap: ${budget['max_run_cost_usd']:.2f} per run"
+           if budget.get("max_run_cost_usd") is not None else ""),
         "",
         "| Role | Model | Purpose | Attempt | Prompt tok. | Completion tok. | Cost (USD) | Latency (ms) | Outcome |",
         "|---|---|---|---|---|---|---|---|---|",
@@ -261,7 +265,8 @@ def write_run(result: Any) -> dict[str, Path]:
     run_dir.mkdir(parents=True, exist_ok=True)
     protocol = build_protocol(result)
     budget = build_budget(run_dir, result.run_id, result.started_at, result.finished_at,
-                          version=result.version, models=result.models)
+                          version=result.version, models=result.models,
+                          max_run_cost_usd=getattr(result, "max_run_cost_usd", None))
     paths = {name: run_dir / name for name in (PROTOCOL_JSON, PROTOCOL_MD, BUDGET_JSON)}
     paths[PROTOCOL_JSON].write_text(json.dumps(protocol, indent=2, ensure_ascii=False), encoding="utf-8")
     paths[BUDGET_JSON].write_text(json.dumps(budget, indent=2, ensure_ascii=False), encoding="utf-8")

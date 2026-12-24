@@ -1,6 +1,6 @@
 # Tribunal — Specification
 
-Version 0.4 · 23 December 2026 · Owner: Punit Gautam (with Abhay Dixit)
+Version 0.4.1 · 24 December 2026 · Owner: Punit Gautam (with Abhay Dixit)
 
 This is the specification for the Tribunal, the running project of the Agentic Software Engineering course. Every agent turn is checked against this file. When a decision changes, this file changes first, and the reason goes into `docs/DECISIONS.md`.
 
@@ -70,7 +70,8 @@ Structured output: each role is asked to answer in JSON matching its format sche
 - The user chooses the version for each run. A `v2-seven` configuration in which any two roles share a model, or a role has no model, is refused with a clear error **before any run starts** (no run folder, no model call). A run never switches version or model midway, and never falls back to another model.
 - Every run records its version and the model of every role, in `protocol.json`, `protocol.md`, `budget.json`, the history index and the protocol page.
 - The earlier three-step arrangement (single model, split, per-role up to 7 models; D-007, D-009, D-010) is history: its runs stay in `docs/runs/` and `docs/DECISIONS.md`, but it is no longer an option in the code or the interface.
-- Default models are free OpenRouter models (`:free` suffix). Free model names change; the current list is at openrouter.ai/models (filter: free). Each change goes into `docs/DECISIONS.md`.
+- Models are OpenRouter models: free ones (`:free` suffix) where a free model is dependable, and cheap paid ones where none is (v0.4.1, D-016). Model names and prices change; the current list is at openrouter.ai/models. Each change goes into `docs/DECISIONS.md`.
+- **Cost cap** (v0.4.1, D-016): `settings.max_run_cost_usd` in `config/models.yaml` (0.25 USD). The model client adds up the cost OpenRouter reports for every call of a run; once the run has cost more than the cap, it sends no further call. The role whose call was refused gets a FAILED record of kind `budget`, and the run's error starts with "stopped by the budget cap". A call already sent cannot be recalled, so a run can end slightly above the cap; `budget.json` records the cap.
 - Timeouts: 90 s with no response from the provider, and a hard cap of 240 s per call (changed in v0.2, see `docs/DECISIONS.md` D-008). One retry on network error or HTTP 429/5xx, with backoff. No silent fallback to another model: a fallback, if added, must be visible in the call log and protocol.
 
 ## 6. Outputs of every run
@@ -81,7 +82,7 @@ Each run gets an ID `run-YYYYMMDD-HHMMSS-<case>` and a folder `runs/<run_id>/`:
 |---|---|
 | `protocol.json` | Case ID, run status, version (`v1-single` or `v2-seven`), the model of every role, 4 arguments, 3 rulings (or failure records), timestamps. |
 | `protocol.md` | The same, readable: version and a role → model table, charge, arguments by side, then the three rulings side by side. No summary, no majority, no count. |
-| `budget.json` | Version and role → model map; per call and totals: model, role, prompt tokens, completion tokens, cost (USD), latency (ms), outcome (`ok`, `invalid_format`, `retry`, `error`). |
+| `budget.json` | Version and role → model map; the per-run cost cap; per call and totals: model, role, prompt tokens, completion tokens, cost (USD), latency (ms), outcome (`ok`, `invalid_format`, `retry`, `error`). |
 | `calls.jsonl` | The call log: one line per model call, with the budget fields plus the raw request messages and raw response text. It never holds the API key or an `Authorization` value: the client redacts them before writing, and again when the file is served for download (v0.3, D-012). |
 
 `runs/` is git-ignored except for example runs that are deliberately committed under `docs/runs/` as evidence.

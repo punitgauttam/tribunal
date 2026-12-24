@@ -37,3 +37,4 @@ settings:
   call_deadline_seconds: 240   # hard cap on one call (D-008)
   max_retries: 1
   retry_backoff_seconds: 10
+  max_run_cost_usd: 0.25       # per-run cost cap (D-016): once a run has cost more, no further call is sent
