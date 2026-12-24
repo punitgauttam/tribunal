@@ -9,6 +9,7 @@ by design (the case files, and for judges the four arguments, which rulings ofte
 counted as a leak.
 """
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -20,7 +21,22 @@ run = Path(sys.argv[1])
 p = json.loads((run / "protocol.json").read_text(encoding="utf-8"))
 b = json.loads((run / "budget.json").read_text(encoding="utf-8"))
 calls = [json.loads(l) for l in (run / "calls.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
-print("status:", p["status"], "| arrangement:", p["arrangement"], "| calls:", len(calls))
+print("status:", p["status"], "| version:", p.get("version") or f"none (arrangement {p.get('arrangement')})",
+      "| calls:", len(calls), "| error:", p.get("error"))
+
+# version rule (spec v0.4 §5): v1 one model for all 7 roles, v2 seven distinct models; files agree
+models = p.get("models") or {}
+if p.get("version"):
+    n = len(set(models.values()))
+    rule = {"v1-single": n == 1, "v2-seven": n == 7 == len(models)}.get(p["version"], False)
+    agree = (b.get("version") == p["version"] and b.get("models") == models
+             and all(a["model"] == models[a["advocate"]] for a in p["arguments"])
+             and all(r["model"] == models[r["judge"]] for r in p["rulings"])
+             and all(c["model"] == models[c["role"]] for c in calls))
+    print(f"version rule: {n} distinct model(s) for {len(models)} roles -> {'OK' if rule else 'BROKEN'}; "
+          f"protocol, budget and calls agree on every role's model: {'OK' if agree else 'MISMATCH'}")
+    for role, model in models.items():
+        print(f"  {role:20} {model}")
 
 args = {a["advocate"]: a for a in p["arguments"]}
 rulings = {r["judge"]: r for r in p["rulings"]}
@@ -92,6 +108,11 @@ pat = re.compile(r'sk-or-v1-[A-Za-z0-9]|\\?"authorization\\?"\s*:|authorization:
 for f in sorted(run.iterdir()):
     hits = pat.findall(f.read_text(encoding="utf-8"))
     print(f"secrets in {f.name}: {hits or 'none'}")
+key = os.environ.get("OPENROUTER_API_KEY", "").strip()
+if key:  # the value itself is never printed
+    found = [f.name for f in sorted(run.iterdir()) if key in f.read_text(encoding="utf-8")
+             or key[-12:] in f.read_text(encoding="utf-8")]
+    print("current API key (or its last 12 characters) in any file:", found or "no")
 
 # no combined verdict
 md = (run / "protocol.md").read_text(encoding="utf-8")

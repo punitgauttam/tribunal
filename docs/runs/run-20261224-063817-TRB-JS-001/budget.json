@@ -1,0 +1,125 @@
+{
+  "run_id": "run-20261224-063817-TRB-JS-001",
+  "version": "v2-seven",
+  "models": {
+    "jon_snow": "mistralai/mistral-5-flash",
+    "tyrion_lannister": "qwen/qwen3.7-flash",
+    "daenerys_targaryen": "liquid/lfm-3-1.7b:free",
+    "grey_worm": "google/gemini-2.5-flash-lite",
+    "judge_a": "openai/gpt-6-luna",
+    "judge_b": "deepseek/deepseek-v4-flash",
+    "judge_c": "nvidia/nemotron-3.5-super-vl:free"
+  },
+  "max_run_cost_usd": 0.25,
+  "calls": [
+    {
+      "call_id": "9d706e64ec8e",
+      "role": "jon_snow",
+      "model": "mistralai/mistral-5-flash",
+      "purpose": "first",
+      "attempt": 1,
+      "prompt_tokens": 2373,
+      "completion_tokens": 2740,
+      "cost_usd": 0.001071165,
+      "latency_ms": 23134,
+      "outcome": "ok",
+      "error": null
+    },
+    {
+      "call_id": "6fefcb93849c",
+      "role": "tyrion_lannister",
+      "model": "qwen/qwen3.7-flash",
+      "purpose": "first",
+      "attempt": 1,
+      "prompt_tokens": 2485,
+      "completion_tokens": 4128,
+      "cost_usd": 0.00061119,
+      "latency_ms": 54003,
+      "outcome": "ok",
+      "error": null
+    },
+    {
+      "call_id": "3460ccf73eb9",
+      "role": "daenerys_targaryen",
+      "model": "liquid/lfm-3-1.7b:free",
+      "purpose": "first",
+      "attempt": 1,
+      "prompt_tokens": 2385,
+      "completion_tokens": 6041,
+      "cost_usd": 0.0,
+      "latency_ms": 29089,
+      "outcome": "ok",
+      "error": null
+    },
+    {
+      "call_id": "58708584e3fa",
+      "role": "grey_worm",
+      "model": "google/gemini-2.5-flash-lite",
+      "purpose": "first",
+      "attempt": 1,
+      "prompt_tokens": 2379,
+      "completion_tokens": 580,
+      "cost_usd": 0.0004699,
+      "latency_ms": 3606,
+      "outcome": "ok",
+      "error": null
+    },
+    {
+      "call_id": "cb0d6e90e054",
+      "role": "judge_b",
+      "model": "deepseek/deepseek-v4-flash",
+      "purpose": "first",
+      "attempt": 1,
+      "prompt_tokens": 4870,
+      "completion_tokens": 614,
+      "cost_usd": 0.00054882,
+      "latency_ms": 4135,
+      "outcome": "ok",
+      "error": null
+    },
+    {
+      "call_id": "250aef89b0f4",
+      "role": "judge_a",
+      "model": "openai/gpt-6-luna",
+      "purpose": "first",
+      "attempt": 1,
+      "prompt_tokens": 4809,
+      "completion_tokens": 880,
+      "cost_usd": 0.00104105,
+      "latency_ms": 7843,
+      "outcome": "ok",
+      "error": null
+    },
+    {
+      "call_id": "06759d742606",
+      "role": "judge_c",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "purpose": "first",
+      "attempt": 1,
+      "prompt_tokens": 4953,
+      "completion_tokens": 6035,
+      "cost_usd": 0.0,
+      "latency_ms": 115226,
+      "outcome": "ok",
+      "error": null
+    }
+  ],
+  "totals": {
+    "calls": 7,
+    "prompt_tokens": 24254,
+    "completion_tokens": 21018,
+    "total_tokens": 45272,
+    "cost_usd": 0.00374212,
+    "latency_ms": 237036,
+    "wall_time_ms": 225000
+  },
+  "models_used": [
+    "deepseek/deepseek-v4-flash",
+    "google/gemini-2.5-flash-lite",
+    "liquid/lfm-3-1.7b:free",
+    "mistralai/mistral-5-flash",
+    "nvidia/nemotron-3.5-super-vl:free",
+    "openai/gpt-6-luna",
+    "qwen/qwen3.7-flash"
+  ]
+}
