@@ -2,6 +2,8 @@
 
 Four advocates argue. Three judges rule alone. You decide.
 
+**For the grader: [`docs/EVIDENCE.md`](docs/EVIDENCE.md) maps every requirement, definition-of-done point and §9 check to the file, test or run that proves it.**
+
 The Tribunal is a web app that examines a hard decision from the past with language-model agents. Two advocates defend, two prosecute, and three judges, each working from a different moral and political tradition, give separate rulings with their reasons. The rulings are shown side by side and are never merged into one answer: the final judgment stays with the user.
 
 The first case is **TRB-JS-001**: was Jon Snow justified in killing Daenerys Targaryen? (HBO's *Game of Thrones*, up to Season 8, Episode 6.)
