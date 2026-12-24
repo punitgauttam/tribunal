@@ -1,0 +1,563 @@
+# T-15 · OpenCode 1.19.6 · model opencode/big-pickle (OpenCode's default free model)
+# Command: opencode run --print-logs --log-level INFO "<prompt>" (non-interactive), run from the repository root on 2026-12-24
+# Console output (stdout + stderr), ANSI colour codes removed; any key or token value replaced with [REDACTED].
+# The OpenRouter key was not in OpenCode's environment.
+
+﻿opencode.cmd : timestamp=2026-12-24T07:55:02.397Z level=INFO run=39d6a001 message="creating instance" 
+directory="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal"
+At line:1 char:1006
++ ... d report."; & "$env:APPDATA\npm\opencode.cmd" run --print-logs --log- ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (timestamp=2026-...unal\\tribunal":String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+timestamp=2026-12-24T07:55:02.399Z level=INFO run=39d6a001 message=fromDirectory 
+directory="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal"
+timestamp=2026-12-24T07:55:02.938Z level=INFO run=39d6a001 message=bootstrapping 
+directory="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal"
+timestamp=2026-12-24T07:55:02.952Z level=INFO run=39d6a001 message=loading 
+path="C:\\Users\\acer\\.config\\opencode\\config.json"
+timestamp=2026-12-24T07:55:02.955Z level=INFO run=39d6a001 message=loading 
+path="C:\\Users\\acer\\.config\\opencode\\opencode.json"
+timestamp=2026-12-24T07:55:02.956Z level=INFO run=39d6a001 message=loading 
+path="C:\\Users\\acer\\.config\\opencode\\opencode.jsonc"
+timestamp=2026-12-24T07:55:03.181Z level=INFO run=39d6a001 message="all LSPs are disabled"
+timestamp=2026-12-24T07:55:03.183Z level=INFO run=39d6a001 message="all formatters are disabled"
+timestamp=2026-12-24T07:55:03.183Z level=INFO run=39d6a001 message=init
+timestamp=2026-12-24T07:55:03.551Z level=INFO run=39d6a001 message=created id=ses_d58f41e01ffeE7VBM9SdILP4dh 
+slug=tidy-tiger version=1.19.6 projectID=83e3aeb44a40227f00c5f03341a8725ef5be0abd 
+directory="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" path="" workspaceID=undefined parentID=undefined 
+title="New session - 2026-12-24T07:55:03.551Z" agent=undefined model=undefined metadata=undefined permission="[{\"permi
+ssion\":\"question\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"plan_enter\",\"pattern\":\"*\",\"action\"
+:\"deny\"},{\"permission\":\"plan_exit\",\"pattern\":\"*\",\"action\":\"deny\"}]" cost=0 tokens.input=0 
+tokens.output=0 tokens.reasoning=0 tokens.cache.read=0 tokens.cache.write=0 time.created=1798098903551 
+time.updated=1798098903551
+timestamp=2026-12-24T07:55:03.576Z level=INFO run=39d6a001 message="event connected"
+timestamp=2026-12-24T07:55:04.851Z level=INFO run=39d6a001 message=loop session.id=ses_d58f41e01ffeE7VBM9SdILP4dh 
+step=0
+
+> build · big-pickle
+
+timestamp=2026-12-24T07:55:04.942Z level=INFO run=39d6a001 message=stream providerID=opencode modelID=big-pickle 
+session.id=ses_d58f41e01ffeE7VBM9SdILP4dh small=true agent=title mode=primary
+timestamp=2026-12-24T07:55:04.985Z level=INFO run=39d6a001 message="llm runtime selected" llm.runtime=ai-sdk 
+llm.provider=opencode llm.model=big-pickle
+timestamp=2026-12-24T07:55:06.091Z level=INFO run=39d6a001 message=initialized
+timestamp=2026-12-24T07:55:06.435Z level=INFO run=39d6a001 message=tracking 
+hash=729bc6dbdb8509d00352a3a54c1fc4ec93d8f292 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-24T07:55:06.503Z level=INFO run=39d6a001 message="shell tool using shell" 
+shell="C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.EXE"
+timestamp=2026-12-24T07:55:06.539Z level=WARN run=39d6a001 message="duplicate skill name" name=docs existing="C:\\Users
+\\acer\\.claude\\skills\\synced\\a76b7c96-4bc6-4af8-a876-3cfb5dbf1808_3b5ecc26-b3c3-4969-baa9-b8a3012c4c76\\docs\\SKILL
+.md" duplicate="C:\\Users\\acer\\.claude\\skills\\.trash\\1796413510289-11184-673a7e5f9d922f3ce8691efc365f12d3-mUpuAm\\
+docs\\SKILL.md"
+timestamp=2026-12-24T07:55:06.539Z level=WARN run=39d6a001 message="duplicate skill name" name=pdf existing="C:\\Users\
+\acer\\.claude\\skills\\synced\\a76b7c96-4bc6-4af8-a876-3cfb5dbf1808_3b5ecc26-b3c3-4969-baa9-b8a3012c4c76\\pdf\\SKILL.m
+d" duplicate="C:\\Users\\acer\\.claude\\skills\\.trash\\1796413510307-11184-0c84b69c00770e59624b03f91f627504-fBbRlS\\pd
+f\\SKILL.md"
+timestamp=2026-12-24T07:55:06.539Z level=WARN run=39d6a001 message="duplicate skill name" name=chrome-browser existing=
+"C:\\Users\\acer\\.claude\\skills\\synced\\a76b7c96-4bc6-4af8-a876-3cfb5dbf1808_3b5ecc26-b3c3-4969-baa9-b8a3012c4c76\\c
+hrome-browser\\SKILL.md" duplicate="C:\\Users\\acer\\.claude\\skills\\.trash\\1796413510334-11184-f3f1f98a67e69c17badd4
+1d33e1f272f-sCYIAq\\chrome-browser\\SKILL.md"
+timestamp=2026-12-24T07:55:06.540Z level=WARN run=39d6a001 message="duplicate skill name" name=built-in-browser existin
+g="C:\\Users\\acer\\.claude\\skills\\synced\\a76b7c96-4bc6-4af8-a876-3cfb5dbf1808_3b5ecc26-b3c3-4969-baa9-b8a3012c4c76\
+\built-in-browser\\SKILL.md" duplicate="C:\\Users\\acer\\.claude\\skills\\.trash\\1796413510208-11184-c7b04a67f31ceb39c
+4687801c4e1cdfb-UEm8jP\\built-in-browser\\SKILL.md"
+timestamp=2026-12-24T07:55:06.557Z level=WARN run=39d6a001 message="duplicate skill name" name=morning existing="C:\\Us
+ers\\acer\\.claude\\skills\\synced\\a76b7c96-4bc6-4af8-a876-3cfb5dbf1808_3b5ecc26-b3c3-4969-baa9-b8a3012c4c76\\morning\
+\SKILL.md" duplicate="C:\\Users\\acer\\.claude\\skills\\.trash\\1796413510565-11184-f1f96ff1e297f56228e7b53f04786c0a-gv
+uGIC\\morning\\SKILL.md"
+timestamp=2026-12-24T07:55:06.558Z level=WARN run=39d6a001 message="duplicate skill name" name=google-workspace existin
+g="C:\\Users\\acer\\.claude\\skills\\synced\\a76b7c96-4bc6-4af8-a876-3cfb5dbf1808_3b5ecc26-b3c3-4969-baa9-b8a3012c4c76\
+\google-workspace\\SKILL.md" duplicate="C:\\Users\\acer\\.claude\\skills\\.trash\\1796413510335-11184-ee74e593ca9120a0f
+3d5a0ec86171899-0hFwpC\\google-workspace\\SKILL.md"
+timestamp=2026-12-24T07:55:06.558Z level=WARN run=39d6a001 message="duplicate skill name" name=docx existing="C:\\Users
+\\acer\\.claude\\skills\\synced\\a76b7c96-4bc6-4af8-a876-3cfb5dbf1808_3b5ecc26-b3c3-4969-baa9-b8a3012c4c76\\docx\\SKILL
+.md" duplicate="C:\\Users\\acer\\.claude\\skills\\.trash\\1796413510461-11184-6d0cf5c74853eaf37c2cced7cf2e053a-x91TqI\\
+docx\\SKILL.md"
+timestamp=2026-12-24T07:55:06.558Z level=WARN run=39d6a001 message="duplicate skill name" name=deep-research existing="
+C:\\Users\\acer\\.claude\\skills\\synced\\a76b7c96-4bc6-4af8-a876-3cfb5dbf1808_3b5ecc26-b3c3-4969-baa9-b8a3012c4c76\\de
+ep-research\\SKILL.md" duplicate="C:\\Users\\acer\\.claude\\skills\\.trash\\1796413510307-11184-954761fc48e6aabbd63f526
+55e363ebb-NVdOd5\\deep-research\\SKILL.md"
+timestamp=2026-12-24T07:55:06.558Z level=WARN run=39d6a001 message="duplicate skill name" name=computer-use existing="C
+:\\Users\\acer\\.claude\\skills\\synced\\a76b7c96-4bc6-4af8-a876-3cfb5dbf1808_3b5ecc26-b3c3-4969-baa9-b8a3012c4c76\\com
+puter-use\\SKILL.md" duplicate="C:\\Users\\acer\\.claude\\skills\\.trash\\1796413510221-11184-7fc61b1193099f6f081361b3a
+c72c753-57TnVm\\computer-use\\SKILL.md"
+timestamp=2026-12-24T07:55:06.559Z level=WARN run=39d6a001 message="duplicate skill name" name=import-memory existing="
+C:\\Users\\acer\\.claude\\skills\\synced\\a76b7c96-4bc6-4af8-a876-3cfb5dbf1808_3b5ecc26-b3c3-4969-baa9-b8a3012c4c76\\im
+port-memory\\SKILL.md" duplicate="C:\\Users\\acer\\.claude\\skills\\.trash\\1796413510301-11184-0de375f40c78dc1d353ad0a
+f87622fcf-outc85\\import-memory\\SKILL.md"
+timestamp=2026-12-24T07:55:06.563Z level=WARN run=39d6a001 message="duplicate skill name" name=skill-creator existing="
+C:\\Users\\acer\\.claude\\skills\\synced\\a76b7c96-4bc6-4af8-a876-3cfb5dbf1808_3b5ecc26-b3c3-4969-baa9-b8a3012c4c76\\sk
+ill-creator\\SKILL.md" duplicate="C:\\Users\\acer\\.claude\\skills\\.trash\\1796413510489-11184-96da24dffd4a969858a7c6c
+807e5351a-IgeAtO\\skill-creator\\SKILL.md"
+timestamp=2026-12-24T07:55:06.563Z level=INFO run=39d6a001 message=init count=16
+timestamp=2026-12-24T07:55:07.660Z level=INFO run=39d6a001 message="watcher backend" 
+directory="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" platform=win32 backend=windows
+timestamp=2026-12-24T07:55:07.688Z level=INFO run=39d6a001 message="project copy refresh started" 
+projectID=83e3aeb44a40227f00c5f03341a8725ef5be0abd
+timestamp=2026-12-24T07:55:08.907Z level=INFO run=39d6a001 message="project copy refresh done" 
+projectID=83e3aeb44a40227f00c5f03341a8725ef5be0abd updated=[] removed=[]
+timestamp=2026-12-24T07:55:09.161Z level=INFO run=39d6a001 message="booting location services" 
+directory="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" workspaceID=undefined
+timestamp=2026-12-24T07:55:09.185Z level=INFO run=39d6a001 message=process session.id=ses_d58f41e01ffeE7VBM9SdILP4dh 
+messageID=msg_2a70be719001vakf5sNGNNwRfR
+timestamp=2026-12-24T07:55:09.187Z level=INFO run=39d6a001 message=stream providerID=opencode modelID=big-pickle 
+session.id=ses_d58f41e01ffeE7VBM9SdILP4dh small=false agent=build mode=primary
+timestamp=2026-12-24T07:55:09.192Z level=INFO run=39d6a001 message="llm runtime selected" llm.runtime=ai-sdk 
+llm.provider=opencode llm.model=big-pickle
+timestamp=2026-12-24T07:55:13.920Z level=INFO run=39d6a001 message=evaluated permission=read pattern=AGENTS.md 
+action.permission=read action.pattern=* action.action=allow
+I'll start by reading the required docs and checking the working tree.
+timestamp=2026-12-24T07:55:13.941Z level=INFO run=39d6a001 message=evaluated permission=bash pattern="git status 
+--short" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-24T07:55:13.941Z level=INFO run=39d6a001 message=evaluated permission=bash pattern="git log 
+--oneline -3" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-24T07:55:13.985Z level=INFO run=39d6a001 message="touching file" 
+file="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\AGENTS.md"
+→ Read AGENTS.md
+
+$ git status --short && git log --oneline -3
+At line:1 char:20
++ git status --short && git log --oneline -3
++                    ~~
+The token '&&' is not a valid statement separator in this version.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : InvalidEndOfLine
+
+timestamp=2026-12-24T07:55:14.873Z level=INFO run=39d6a001 message=tracking 
+hash=729bc6dbdb8509d00352a3a54c1fc4ec93d8f292 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-24T07:55:15.215Z level=INFO run=39d6a001 message=loop session.id=ses_d58f41e01ffeE7VBM9SdILP4dh 
+step=1
+timestamp=2026-12-24T07:55:15.550Z level=INFO run=39d6a001 message=tracking 
+hash=729bc6dbdb8509d00352a3a54c1fc4ec93d8f292 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-24T07:55:15.581Z level=INFO run=39d6a001 message=process session.id=ses_d58f41e01ffeE7VBM9SdILP4dh 
+messageID=msg_2a70c0f92001KyfRYmyjakWB7A
+timestamp=2026-12-24T07:55:15.582Z level=INFO run=39d6a001 message=stream providerID=opencode modelID=big-pickle 
+session.id=ses_d58f41e01ffeE7VBM9SdILP4dh small=false agent=build mode=primary
+timestamp=2026-12-24T07:55:15.585Z level=INFO run=39d6a001 message="llm runtime selected" llm.runtime=ai-sdk 
+llm.provider=opencode llm.model=big-pickle
+timestamp=2026-12-24T07:55:18.693Z level=INFO run=39d6a001 message=evaluated permission=bash pattern="git status 
+--short" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-24T07:55:18.693Z level=INFO run=39d6a001 message=evaluated permission=bash pattern="git log 
+--oneline -3" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-24T07:55:18.814Z level=INFO run=39d6a001 message=evaluated permission=read 
+pattern="docs\\SPECIFICATION.md" action.permission=read action.pattern=* action.action=allow
+timestamp=2026-12-24T07:55:18.828Z level=INFO run=39d6a001 message="touching file" 
+file="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\docs\\SPECIFICATION.md"
+→ Read docs/SPECIFICATION.md
+
+$ git status --short; if ($?) { git log --oneline -3 }
+22dc632 pre-T-15: before OpenCode turn
+f1fdedd T-14: deployed v1 and v2 runs (both COMPLETE, all 4 files each), compare page saved, README two-versions 
+section and proof table, audit entry; spend $0.0128
+f4f3630 Step 3: local v1-single run (COMPLETE, $0) and v2-seven run (COMPLETE, 7 models, $0.0037) saved under 
+docs/runs; verify_run.py checks the version rule and the current key
+
+timestamp=2026-12-24T07:55:19.636Z level=INFO run=39d6a001 message=tracking 
+hash=729bc6dbdb8509d00352a3a54c1fc4ec93d8f292 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-24T07:55:19.966Z level=INFO run=39d6a001 message=loop session.id=ses_d58f41e01ffeE7VBM9SdILP4dh 
+step=2
+timestamp=2026-12-24T07:55:20.305Z level=INFO run=39d6a001 message=tracking 
+hash=729bc6dbdb8509d00352a3a54c1fc4ec93d8f292 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-24T07:55:20.326Z level=INFO run=39d6a001 message=process session.id=ses_d58f41e01ffeE7VBM9SdILP4dh 
+messageID=msg_2a70c2221001D66jFIENMPhHJP
+timestamp=2026-12-24T07:55:20.327Z level=INFO run=39d6a001 message=stream providerID=opencode modelID=big-pickle 
+session.id=ses_d58f41e01ffeE7VBM9SdILP4dh small=false agent=build mode=primary
+timestamp=2026-12-24T07:55:20.329Z level=INFO run=39d6a001 message="llm runtime selected" llm.runtime=ai-sdk 
+llm.provider=opencode llm.model=big-pickle
+timestamp=2026-12-24T07:55:23.387Z level=INFO run=39d6a001 message=evaluated permission=glob pattern=tests/**/* 
+action.permission=* action.action=allow action.pattern=*
+✱ Glob "tests/**/*" 28 matches
+timestamp=2026-12-24T07:55:23.622Z level=INFO run=39d6a001 message=evaluated permission=glob 
+pattern=src/tribunal/web/**/* action.permission=* action.action=allow action.pattern=*
+Clean tree. Now inspecting the web app, templates, tests, and fakes.
+✱ Glob "src/tribunal/web/**/*" 16 matches
+timestamp=2026-12-24T07:55:24.052Z level=INFO run=39d6a001 message=tracking 
+hash=729bc6dbdb8509d00352a3a54c1fc4ec93d8f292 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-24T07:55:24.365Z level=INFO run=39d6a001 message=loop session.id=ses_d58f41e01ffeE7VBM9SdILP4dh 
+step=3
+timestamp=2026-12-24T07:55:24.695Z level=INFO run=39d6a001 message=tracking 
+hash=729bc6dbdb8509d00352a3a54c1fc4ec93d8f292 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-24T07:55:24.716Z level=INFO run=39d6a001 message=process session.id=ses_d58f41e01ffeE7VBM9SdILP4dh 
+messageID=msg_2a70c334f00144IwLcbkyYyen8
+timestamp=2026-12-24T07:55:24.717Z level=INFO run=39d6a001 message=stream providerID=opencode modelID=big-pickle 
+session.id=ses_d58f41e01ffeE7VBM9SdILP4dh small=false agent=build mode=primary
+timestamp=2026-12-24T07:55:24.719Z level=INFO run=39d6a001 message="llm runtime selected" llm.runtime=ai-sdk 
+llm.provider=opencode llm.model=big-pickle
+timestamp=2026-12-24T07:55:28.953Z level=INFO run=39d6a001 message=evaluated permission=read 
+pattern="tests\\test_web.py" action.permission=read action.pattern=* action.action=allow
+timestamp=2026-12-24T07:55:28.967Z level=INFO run=39d6a001 message="touching file" 
+file="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\tests\\test_web.py"
+→ Read tests/test_web.py
+timestamp=2026-12-24T07:55:28.981Z level=INFO run=39d6a001 message=evaluated permission=read pattern="tests\\fakes.py" 
+action.permission=read action.pattern=* action.action=allow
+timestamp=2026-12-24T07:55:28.991Z level=INFO run=39d6a001 message="touching file" 
+file="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\tests\\fakes.py"
+→ Read tests/fakes.py
+timestamp=2026-12-24T07:55:29.108Z level=INFO run=39d6a001 message=evaluated permission=read 
+pattern="src\\tribunal\\web\\templates\\compare.html" action.permission=read action.pattern=* action.action=allow
+timestamp=2026-12-24T07:55:29.127Z level=INFO run=39d6a001 message="touching file" 
+file="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\src\\tribunal\\web\\templates\\compare.html"
+→ Read src/tribunal/web/templates/compare.html
+timestamp=2026-12-24T07:55:29.471Z level=INFO run=39d6a001 message=tracking 
+hash=729bc6dbdb8509d00352a3a54c1fc4ec93d8f292 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-24T07:55:29.798Z level=INFO run=39d6a001 message=loop session.id=ses_d58f41e01ffeE7VBM9SdILP4dh 
+step=4
+timestamp=2026-12-24T07:55:30.121Z level=INFO run=39d6a001 message=tracking 
+hash=729bc6dbdb8509d00352a3a54c1fc4ec93d8f292 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-24T07:55:30.142Z level=INFO run=39d6a001 message=process session.id=ses_d58f41e01ffeE7VBM9SdILP4dh 
+messageID=msg_2a70c4889001UFboBT5NGKxJi1
+timestamp=2026-12-24T07:55:30.143Z level=INFO run=39d6a001 message=stream providerID=opencode modelID=big-pickle 
+session.id=ses_d58f41e01ffeE7VBM9SdILP4dh small=false agent=build mode=primary
+timestamp=2026-12-24T07:55:30.146Z level=INFO run=39d6a001 message="llm runtime selected" llm.runtime=ai-sdk 
+llm.provider=opencode llm.model=big-pickle
+timestamp=2026-12-24T07:55:36.848Z level=INFO run=39d6a001 message=evaluated permission=read 
+pattern="tests\\samples.py" action.permission=read action.pattern=* action.action=allow
+timestamp=2026-12-24T07:55:36.859Z level=INFO run=39d6a001 message="touching file" 
+file="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\tests\\samples.py"
+→ Read tests/samples.py
+timestamp=2026-12-24T07:55:36.921Z level=INFO run=39d6a001 message=evaluated permission=grep pattern=compare 
+action.permission=* action.action=allow action.pattern=*
+✱ Grep "compare" in src/tribunal/web/app.py · 9 matches
+timestamp=2026-12-24T07:55:37.396Z level=INFO run=39d6a001 message=tracking 
+hash=729bc6dbdb8509d00352a3a54c1fc4ec93d8f292 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-24T07:55:37.707Z level=INFO run=39d6a001 message=loop session.id=ses_d58f41e01ffeE7VBM9SdILP4dh 
+step=5
+timestamp=2026-12-24T07:55:38.011Z level=INFO run=39d6a001 message=tracking 
+hash=729bc6dbdb8509d00352a3a54c1fc4ec93d8f292 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-24T07:55:38.033Z level=INFO run=39d6a001 message=process session.id=ses_d58f41e01ffeE7VBM9SdILP4dh 
+messageID=msg_2a70c676e001gkyrROd1xBs2Nl
+timestamp=2026-12-24T07:55:38.034Z level=INFO run=39d6a001 message=stream providerID=opencode modelID=big-pickle 
+session.id=ses_d58f41e01ffeE7VBM9SdILP4dh small=false agent=build mode=primary
+timestamp=2026-12-24T07:55:38.036Z level=INFO run=39d6a001 message="llm runtime selected" llm.runtime=ai-sdk 
+llm.provider=opencode llm.model=big-pickle
+timestamp=2026-12-24T07:55:42.474Z level=INFO run=39d6a001 message=evaluated permission=read 
+pattern="src\\tribunal\\web\\app.py" action.permission=read action.pattern=* action.action=allow
+timestamp=2026-12-24T07:55:42.488Z level=INFO run=39d6a001 message="touching file" 
+file="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\src\\tribunal\\web\\app.py"
+→ Read src/tribunal/web/app.py [offset=285, limit=45]
+timestamp=2026-12-24T07:55:42.798Z level=INFO run=39d6a001 message=tracking 
+hash=729bc6dbdb8509d00352a3a54c1fc4ec93d8f292 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-24T07:55:43.114Z level=INFO run=39d6a001 message=loop session.id=ses_d58f41e01ffeE7VBM9SdILP4dh 
+step=6
+timestamp=2026-12-24T07:55:43.437Z level=INFO run=39d6a001 message=tracking 
+hash=729bc6dbdb8509d00352a3a54c1fc4ec93d8f292 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-24T07:55:43.462Z level=INFO run=39d6a001 message=process session.id=ses_d58f41e01ffeE7VBM9SdILP4dh 
+messageID=msg_2a70c7c8d0014PcJtojYgFUPzo
+timestamp=2026-12-24T07:55:43.464Z level=INFO run=39d6a001 message=stream providerID=opencode modelID=big-pickle 
+session.id=ses_d58f41e01ffeE7VBM9SdILP4dh small=false agent=build mode=primary
+timestamp=2026-12-24T07:55:43.467Z level=INFO run=39d6a001 message="llm runtime selected" llm.runtime=ai-sdk 
+llm.provider=opencode llm.model=big-pickle
+timestamp=2026-12-24T07:55:55.220Z level=INFO run=39d6a001 message=evaluated permission=glob 
+pattern=case/TRB-JS-001/judges/*.md action.permission=* action.action=allow action.pattern=*
+✱ Glob "case/TRB-JS-001/judges/*.md" 3 matches
+timestamp=2026-12-24T07:55:55.697Z level=INFO run=39d6a001 message=tracking 
+hash=729bc6dbdb8509d00352a3a54c1fc4ec93d8f292 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-24T07:55:56.012Z level=INFO run=39d6a001 message=loop session.id=ses_d58f41e01ffeE7VBM9SdILP4dh 
+step=7
+timestamp=2026-12-24T07:55:56.336Z level=INFO run=39d6a001 message=tracking 
+hash=729bc6dbdb8509d00352a3a54c1fc4ec93d8f292 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-24T07:55:56.357Z level=INFO run=39d6a001 message=process session.id=ses_d58f41e01ffeE7VBM9SdILP4dh 
+messageID=msg_2a70caeef001pq8kxlAuY70Myp
+timestamp=2026-12-24T07:55:56.358Z level=INFO run=39d6a001 message=stream providerID=opencode modelID=big-pickle 
+session.id=ses_d58f41e01ffeE7VBM9SdILP4dh small=false agent=build mode=primary
+timestamp=2026-12-24T07:55:56.361Z level=INFO run=39d6a001 message="llm runtime selected" llm.runtime=ai-sdk 
+llm.provider=opencode llm.model=big-pickle
+timestamp=2026-12-24T07:56:00.888Z level=INFO run=39d6a001 message=evaluated permission=bash 
+pattern=".venv/Scripts/python -m pytest -q" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-24T07:56:03.709Z level=INFO run=39d6a001 message=cleanup prune=7.days
+
+$ .venv/Scripts/python -m pytest -q
+........................................................................ [ 41%]
+........................................................................ [ 82%]
+..............................                                           [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\starlette\testclient.py:40
+  C:\Users\acer\OneDrive\Desktop\Tribunal\tribunal\.venv\Lib\site-packages\starlette\testclient.py:40: 
+DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+174 passed, 1 warning in 10.92s
+
+timestamp=2026-12-24T07:56:14.503Z level=INFO run=39d6a001 message=tracking 
+hash=729bc6dbdb8509d00352a3a54c1fc4ec93d8f292 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-24T07:56:14.809Z level=INFO run=39d6a001 message=loop session.id=ses_d58f41e01ffeE7VBM9SdILP4dh 
+step=8
+timestamp=2026-12-24T07:56:15.134Z level=INFO run=39d6a001 message=tracking 
+hash=729bc6dbdb8509d00352a3a54c1fc4ec93d8f292 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-24T07:56:15.155Z level=INFO run=39d6a001 message=process session.id=ses_d58f41e01ffeE7VBM9SdILP4dh 
+messageID=msg_2a70cf85c001kE6BkASGmK8IaU
+timestamp=2026-12-24T07:56:15.156Z level=INFO run=39d6a001 message=stream providerID=opencode modelID=big-pickle 
+session.id=ses_d58f41e01ffeE7VBM9SdILP4dh small=false agent=build mode=primary
+timestamp=2026-12-24T07:56:15.159Z level=INFO run=39d6a001 message="llm runtime selected" llm.runtime=ai-sdk 
+llm.provider=opencode llm.model=big-pickle
+timestamp=2026-12-24T07:56:23.665Z level=INFO run=39d6a001 message=evaluated permission=read 
+pattern="src\\tribunal\\web\\templates\\base.html" action.permission=read action.pattern=* action.action=allow
+timestamp=2026-12-24T07:56:23.682Z level=INFO run=39d6a001 message="touching file" 
+file="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\src\\tribunal\\web\\templates\\base.html"
+→ Read src/tribunal/web/templates/base.html
+timestamp=2026-12-24T07:56:23.999Z level=INFO run=39d6a001 message=tracking 
+hash=729bc6dbdb8509d00352a3a54c1fc4ec93d8f292 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-24T07:56:24.329Z level=INFO run=39d6a001 message=loop session.id=ses_d58f41e01ffeE7VBM9SdILP4dh 
+step=9
+timestamp=2026-12-24T07:56:24.653Z level=INFO run=39d6a001 message=tracking 
+hash=729bc6dbdb8509d00352a3a54c1fc4ec93d8f292 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-24T07:56:24.673Z level=INFO run=39d6a001 message=process session.id=ses_d58f41e01ffeE7VBM9SdILP4dh 
+messageID=msg_2a70d1d8d001fw6BCoBC0gOQ8T
+timestamp=2026-12-24T07:56:24.674Z level=INFO run=39d6a001 message=stream providerID=opencode modelID=big-pickle 
+session.id=ses_d58f41e01ffeE7VBM9SdILP4dh small=false agent=build mode=primary
+timestamp=2026-12-24T07:56:24.677Z level=INFO run=39d6a001 message="llm runtime selected" llm.runtime=ai-sdk 
+llm.provider=opencode llm.model=big-pickle
+timestamp=2026-12-24T07:56:38.228Z level=INFO run=39d6a001 message=evaluated permission=edit 
+pattern="tests\\test_web.py" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-24T07:56:38.232Z level=INFO run=39d6a001 message=formatting 
+file="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\tests\\test_web.py"
+timestamp=2026-12-24T07:56:38.241Z level=INFO run=39d6a001 message="touching file" 
+file="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\tests\\test_web.py"
+
+← Edit tests/test_web.py
+Index: C:\Users\acer\OneDrive\Desktop\Tribunal\tribunal\tests\test_web.py
+===================================================================
+--- C:\Users\acer\OneDrive\Desktop\Tribunal\tribunal\tests\test_web.py
++++ C:\Users\acer\OneDrive\Desktop\Tribunal\tribunal\tests\test_web.py
+@@ -6,10 +6,11 @@
+ 
+ import pytest
+ from fastapi.testclient import TestClient
+ 
+-from tests.fakes import FakeModelClient, app_client_factory, default_responder
++from tests.fakes import FakeModelClient, app_client_factory, default_responder, fake_config
+ from tests.samples import NEW_SHEET, V2_TEST_MODELS, judge_output, models_yaml
++from tribunal.model_client import ModelsConfig
+ from tribunal.web.app import create_app
+ 
+ CASE = "TRB-JS-001"
+ COMBINING = re.compile(r"majority|tally|unanim|consensus|combined verdict|overall verdict|score|"
+
+
+Plan: add a version-aware fake responder plus two tests in `tests/test_web.py` — one asserting each judge's verdict/model appears in the correct version column, one asserting no combined verdict/majority/tally/score anywhere on the page.
+timestamp=2026-12-24T07:56:39.029Z level=INFO run=39d6a001 message=tracking 
+hash=449140712b679f1b58957bdf1dccbae79e6bcf0c cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-24T07:56:39.468Z level=INFO run=39d6a001 message=loop session.id=ses_d58f41e01ffeE7VBM9SdILP4dh 
+step=10
+timestamp=2026-12-24T07:56:39.790Z level=INFO run=39d6a001 message=tracking 
+hash=449140712b679f1b58957bdf1dccbae79e6bcf0c cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-24T07:56:39.817Z level=INFO run=39d6a001 message=process session.id=ses_d58f41e01ffeE7VBM9SdILP4dh 
+messageID=msg_2a70d58af001du8K1jUKv1U7Cp
+timestamp=2026-12-24T07:56:39.818Z level=INFO run=39d6a001 message=stream providerID=opencode modelID=big-pickle 
+session.id=ses_d58f41e01ffeE7VBM9SdILP4dh small=false agent=build mode=primary
+timestamp=2026-12-24T07:56:39.820Z level=INFO run=39d6a001 message="llm runtime selected" llm.runtime=ai-sdk 
+llm.provider=opencode llm.model=big-pickle
+timestamp=2026-12-24T07:56:48.457Z level=INFO run=39d6a001 message=evaluated permission=edit 
+pattern="tests\\test_web.py" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-24T07:56:48.459Z level=INFO run=39d6a001 message=formatting 
+file="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\tests\\test_web.py"
+timestamp=2026-12-24T07:56:48.468Z level=INFO run=39d6a001 message="touching file" 
+file="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\tests\\test_web.py"
+← Edit tests/test_web.py
+Index: C:\Users\acer\OneDrive\Desktop\Tribunal\tribunal\tests\test_web.py
+===================================================================
+--- C:\Users\acer\OneDrive\Desktop\Tribunal\tribunal\tests\test_web.py
++++ C:\Users\acer\OneDrive\Desktop\Tribunal\tribunal\tests\test_web.py
+@@ -458,8 +458,70 @@
+     assert not COMBINING.search(text.replace("does not count, combine or score", ""))
+     assert not re.search(r"agree|same verdict|differ", text, re.IGNORECASE)
+ 
+ 
++COMPARE_VERDICTS = {
++    "v1-single": {"judge_a": "JUSTIFIED", "judge_b": "NOT JUSTIFIED", "judge_c": "JUSTIFIED"},
++    "v2-seven": {"judge_a": "NOT JUSTIFIED", "judge_b": "NOT JUSTIFIED", "judge_c": "JUSTIFIED"},
++}
++
++
++def make_versioned(tmp_path: Path):
++    """Fake client whose judge verdicts depend on the version, so the two columns can be told apart."""
++    def factory(run_dir: Path, config: ModelsConfig) -> FakeModelClient:
++        def responder(role: str, messages: list[dict], n: int) -> str:
++            if role.startswith("judge"):
++                return json.dumps(judge_output(verdict=COMPARE_VERDICTS[config.version][role],
++                                               tag=f"[[OUTPUT-OF-{role}]]"))
++            return default_responder(role, messages, n)
++        return FakeModelClient(run_dir, responder=responder,
++                               config=fake_config(config.version, roles=dict(config.roles)))
++    app = create_app(client_factory=factory, runs_base=tmp_path,
++                     key_check=lambda: True, config_path=write_config(tmp_path))
++    return app, TestClient(app)
++
++
++def test_compare_page_shows_each_judges_ruling_for_both_versions_separately(tmp_path):
++    app, client = make_versioned(tmp_path)
++    v1_id, _ = _run_and_open(app, client, "v1-single")
++    time.sleep(1.1)
++    v2_id, _ = _run_and_open(app, client, "v2-seven")
++
++    html = client.get(f"/compare/{CASE}").text
++    header = html.split("<thead>")[1].split("</thead>")[0]
++    assert re.findall(r'data-version="([^"]+)"', header) == ["v1-single", "v2-seven"]
++    assert f'href="/runs/{v1_id}"' in html and f'href="/runs/{v2_id}"' in html
++
++    rows = re.findall(r'<tr class="judge-row" data-judge="([^"]+)">(.*?)</tr>', html, re.DOTALL)
++    assert [judge for judge, _ in rows] == ["judge_a", "judge_b", "judge_c"]
++    for judge, row in rows:
++        cells = re.findall(r"<td>(.*?)</td>", row, re.DOTALL)
++        assert len(cells) == 2
++        expected = [("v1-single", "fake/single:free"), ("v2-seven", V2_TEST_MODELS[judge])]
++        for (version, model), cell in zip(expected, cells):
++            assert re.findall(r'class="verdict">([^<]+)<', cell) == [COMPARE_VERDICTS[version][judge]]
++            assert f'<span class="model">{model}</span>' in cell
++    assert html.count('class="verdict"') == 6
++
++
++def test_compare_page_contains_no_combined_verdict_majority_tally_or_score(tmp_path):
++    app, client = make_versioned(tmp_path)
++    _run_and_open(app, client, "v1-single")
++    time.sleep(1.1)
++    _run_and_open(app, client, "v2-seven")
++
++    html = client.get(f"/compare/{CASE}").text
++    raw = html.replace("does not count, combine or score", "")
++    text = visible_text(raw)
++    assert not COMBINING.search(text)
++    assert not re.search(r"(class|id)=\"[^\"]*(majority|tally|score|combined|agreement|consensus)",
++                         raw, re.IGNORECASE)
++    rows = re.findall(r'<tr class="judge-row"[^>]*>(.*?)</tr>', html, re.DOTALL)
++    assert len(rows) == 3
++    assert html.split("<tbody>")[1].split("</tbody>")[0].count('class="verdict"') == sum(
++        row.count('class="verdict"') for row in rows) == 6
++
++
+ def test_compare_page_unknown_case_is_404(tmp_path):
+     _, client = make(tmp_path)
+     assert client.get("/compare/NOPE-1").status_code == 404
+ 
+
+
+timestamp=2026-12-24T07:56:49.102Z level=INFO run=39d6a001 message=tracking 
+hash=3da13104145f255459b0a430684e30749a4482e4 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-24T07:56:49.509Z level=INFO run=39d6a001 message=loop session.id=ses_d58f41e01ffeE7VBM9SdILP4dh 
+step=11
+timestamp=2026-12-24T07:56:49.889Z level=INFO run=39d6a001 message=tracking 
+hash=3da13104145f255459b0a430684e30749a4482e4 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-24T07:56:49.917Z level=INFO run=39d6a001 message=process session.id=ses_d58f41e01ffeE7VBM9SdILP4dh 
+messageID=msg_2a70d7fe9001pEXz9jSJdQuD9e
+timestamp=2026-12-24T07:56:49.919Z level=INFO run=39d6a001 message=stream providerID=opencode modelID=big-pickle 
+session.id=ses_d58f41e01ffeE7VBM9SdILP4dh small=false agent=build mode=primary
+timestamp=2026-12-24T07:56:49.923Z level=INFO run=39d6a001 message="llm runtime selected" llm.runtime=ai-sdk 
+llm.provider=opencode llm.model=big-pickle
+timestamp=2026-12-24T07:56:53.450Z level=INFO run=39d6a001 message=evaluated permission=bash 
+pattern=".venv/Scripts/python -m pytest -q" action.permission=* action.action=allow action.pattern=*
+$ .venv/Scripts/python -m pytest -q
+........................................................................ [ 40%]
+........................................................................ [ 81%]
+................................                                         [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\starlette\testclient.py:40
+  C:\Users\acer\OneDrive\Desktop\Tribunal\tribunal\.venv\Lib\site-packages\starlette\testclient.py:40: 
+DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+176 passed, 1 warning in 13.57s
+
+timestamp=2026-12-24T07:57:09.424Z level=INFO run=39d6a001 message=tracking 
+hash=3da13104145f255459b0a430684e30749a4482e4 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-24T07:57:09.739Z level=INFO run=39d6a001 message=loop session.id=ses_d58f41e01ffeE7VBM9SdILP4dh 
+step=12
+timestamp=2026-12-24T07:57:10.060Z level=INFO run=39d6a001 message=tracking 
+hash=3da13104145f255459b0a430684e30749a4482e4 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-24T07:57:10.084Z level=INFO run=39d6a001 message=process session.id=ses_d58f41e01ffeE7VBM9SdILP4dh 
+messageID=msg_2a70dcef0001XdRISRQ2gK3JHu
+timestamp=2026-12-24T07:57:10.085Z level=INFO run=39d6a001 message=stream providerID=opencode modelID=big-pickle 
+session.id=ses_d58f41e01ffeE7VBM9SdILP4dh small=false agent=build mode=primary
+timestamp=2026-12-24T07:57:10.088Z level=INFO run=39d6a001 message="llm runtime selected" llm.runtime=ai-sdk 
+llm.provider=opencode llm.model=big-pickle
+timestamp=2026-12-24T07:57:14.380Z level=INFO run=39d6a001 message=evaluated permission=bash pattern="git diff --stat" 
+action.permission=* action.action=allow action.pattern=*
+$ git diff --stat
+warning: in the working copy of 'tests/test_web.py', LF will be replaced by CRLF the next time Git touches it
+ tests/test_web.py | 65 ++++++++++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 64 insertions(+), 1 deletion(-)
+
+timestamp=2026-12-24T07:57:15.244Z level=INFO run=39d6a001 message=tracking 
+hash=3da13104145f255459b0a430684e30749a4482e4 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-24T07:57:15.558Z level=INFO run=39d6a001 message=loop session.id=ses_d58f41e01ffeE7VBM9SdILP4dh 
+step=13
+timestamp=2026-12-24T07:57:15.897Z level=INFO run=39d6a001 message=tracking 
+hash=3da13104145f255459b0a430684e30749a4482e4 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-24T07:57:15.917Z level=INFO run=39d6a001 message=process session.id=ses_d58f41e01ffeE7VBM9SdILP4dh 
+messageID=msg_2a70de5aa001eZWnNxU3VRMe5A
+timestamp=2026-12-24T07:57:15.919Z level=INFO run=39d6a001 message=stream providerID=opencode modelID=big-pickle 
+session.id=ses_d58f41e01ffeE7VBM9SdILP4dh small=false agent=build mode=primary
+timestamp=2026-12-24T07:57:15.921Z level=INFO run=39d6a001 message="llm runtime selected" llm.runtime=ai-sdk 
+llm.provider=opencode llm.model=big-pickle
+Added two tests in `tests/test_web.py` using a version-aware fake model client:
+- `test_compare_page_shows_each_judges_ruling_for_both_versions_separately`: distinct per-version verdicts prove each judge's verdict and model render in the correct version column (3 judges × 2 versions).
+- `test_compare_page_contains_no_combined_verdict_majority_tally_or_score`: no combining terms/attributes and no verdict display outside the six judge-row cells.
+
+`.venv/Scripts/python -m pytest -q`: 176 passed, 0 failed (1 deprecation warning).
+timestamp=2026-12-24T07:57:20.221Z level=INFO run=39d6a001 message=tracking 
+hash=3da13104145f255459b0a430684e30749a4482e4 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-24T07:57:20.649Z level=INFO run=39d6a001 message=loop session.id=ses_d58f41e01ffeE7VBM9SdILP4dh 
+step=14
+timestamp=2026-12-24T07:57:20.652Z level=INFO run=39d6a001 message="exiting loop" 
+session.id=ses_d58f41e01ffeE7VBM9SdILP4dh
+timestamp=2026-12-24T07:57:20.672Z level=INFO run=39d6a001 message="disposing instance" 
+directory="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal"

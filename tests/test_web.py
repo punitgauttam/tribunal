@@ -7,8 +7,9 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from tests.fakes import FakeModelClient, app_client_factory, default_responder
+from tests.fakes import FakeModelClient, app_client_factory, default_responder, fake_config
 from tests.samples import NEW_SHEET, V2_TEST_MODELS, judge_output, models_yaml
+from tribunal.model_client import ModelsConfig
 from tribunal.web.app import create_app
 
 CASE = "TRB-JS-001"
@@ -456,6 +457,68 @@ def test_compare_page_shows_latest_v1_and_v2_side_by_side_without_combining(tmp_
     assert "Tokens" in text and "Cost" in text and "Time" in text
     assert not COMBINING.search(text.replace("does not count, combine or score", ""))
     assert not re.search(r"agree|same verdict|differ", text, re.IGNORECASE)
+
+
+COMPARE_VERDICTS = {
+    "v1-single": {"judge_a": "JUSTIFIED", "judge_b": "NOT JUSTIFIED", "judge_c": "JUSTIFIED"},
+    "v2-seven": {"judge_a": "NOT JUSTIFIED", "judge_b": "NOT JUSTIFIED", "judge_c": "JUSTIFIED"},
+}
+
+
+def make_versioned(tmp_path: Path):
+    """Fake client whose judge verdicts depend on the version, so the two columns can be told apart."""
+    def factory(run_dir: Path, config: ModelsConfig) -> FakeModelClient:
+        def responder(role: str, messages: list[dict], n: int) -> str:
+            if role.startswith("judge"):
+                return json.dumps(judge_output(verdict=COMPARE_VERDICTS[config.version][role],
+                                               tag=f"[[OUTPUT-OF-{role}]]"))
+            return default_responder(role, messages, n)
+        return FakeModelClient(run_dir, responder=responder,
+                               config=fake_config(config.version, roles=dict(config.roles)))
+    app = create_app(client_factory=factory, runs_base=tmp_path,
+                     key_check=lambda: True, config_path=write_config(tmp_path))
+    return app, TestClient(app)
+
+
+def test_compare_page_shows_each_judges_ruling_for_both_versions_separately(tmp_path):
+    app, client = make_versioned(tmp_path)
+    v1_id, _ = _run_and_open(app, client, "v1-single")
+    time.sleep(1.1)
+    v2_id, _ = _run_and_open(app, client, "v2-seven")
+
+    html = client.get(f"/compare/{CASE}").text
+    header = html.split("<thead>")[1].split("</thead>")[0]
+    assert re.findall(r'data-version="([^"]+)"', header) == ["v1-single", "v2-seven"]
+    assert f'href="/runs/{v1_id}"' in html and f'href="/runs/{v2_id}"' in html
+
+    rows = re.findall(r'<tr class="judge-row" data-judge="([^"]+)">(.*?)</tr>', html, re.DOTALL)
+    assert [judge for judge, _ in rows] == ["judge_a", "judge_b", "judge_c"]
+    for judge, row in rows:
+        cells = re.findall(r"<td>(.*?)</td>", row, re.DOTALL)
+        assert len(cells) == 2
+        expected = [("v1-single", "fake/single:free"), ("v2-seven", V2_TEST_MODELS[judge])]
+        for (version, model), cell in zip(expected, cells):
+            assert re.findall(r'class="verdict">([^<]+)<', cell) == [COMPARE_VERDICTS[version][judge]]
+            assert f'<span class="model">{model}</span>' in cell
+    assert html.count('class="verdict"') == 6
+
+
+def test_compare_page_contains_no_combined_verdict_majority_tally_or_score(tmp_path):
+    app, client = make_versioned(tmp_path)
+    _run_and_open(app, client, "v1-single")
+    time.sleep(1.1)
+    _run_and_open(app, client, "v2-seven")
+
+    html = client.get(f"/compare/{CASE}").text
+    raw = html.replace("does not count, combine or score", "")
+    text = visible_text(raw)
+    assert not COMBINING.search(text)
+    assert not re.search(r"(class|id)=\"[^\"]*(majority|tally|score|combined|agreement|consensus)",
+                         raw, re.IGNORECASE)
+    rows = re.findall(r'<tr class="judge-row"[^>]*>(.*?)</tr>', html, re.DOTALL)
+    assert len(rows) == 3
+    assert html.split("<tbody>")[1].split("</tbody>")[0].count('class="verdict"') == sum(
+        row.count('class="verdict"') for row in rows) == 6
 
 
 def test_compare_page_unknown_case_is_404(tmp_path):
