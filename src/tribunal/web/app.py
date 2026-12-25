@@ -43,7 +43,15 @@ FAILURE_HELP = {
     "timeout": "The model did not answer within the time limit.",
     "not_run": "This judge was not called because the record of arguments was incomplete.",
     "internal_error": "The Tribunal hit an internal error.",
+    "budget": "This call was not sent: the run had already cost more than the per-run cost cap (D-016).",
 }
+
+# What the user can do about each kind of failure (spec §7.4: the failing role, the reason, and what to do).
+FAILURE_ACTION = {
+    "budget": "Running again will likely stop at the same point: check the models' prices in "
+              "config/models.yaml and the cap in settings.max_run_cost_usd first.",
+}
+DEFAULT_ACTION = "Run the case again."
 
 
 @dataclass
@@ -281,7 +289,8 @@ def create_app(*, client_factory: Callable[[Path, ModelsConfig], ModelClient] | 
                        "model": model} for role, model in (protocol.get("models") or {}).items()]
         return page(request, "protocol.html", p=protocol, budget=budget, defence=defence,
                     version=version_label(protocol), model_rows=model_rows,
-                    prosecution=prosecution, failure_help=FAILURE_HELP, closing=CLOSING_LINE,
+                    prosecution=prosecution, failure_help=FAILURE_HELP, failure_action=FAILURE_ACTION,
+                    default_action=DEFAULT_ACTION, closing=CLOSING_LINE,
                     has_calls=(run_dir / CALLS_FILE).is_file())
 
     @app.get("/runs/{run_id}/{filename}")

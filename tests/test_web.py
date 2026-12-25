@@ -539,3 +539,45 @@ def test_live_page_shows_the_version(tmp_path):
     started.set()
     assert "Version 2 (v2-seven" in html and html.count('class="role-row"') == 7
     wait_done(app, run_id)
+
+
+# --------------------------------------------------------------------------- design review fixes (DESIGN_REVIEW.md)
+
+
+def test_budget_stop_card_explains_itself_and_does_not_just_say_run_again(tmp_path):
+    # $0.0001 a fake call: a $0.00025 cap stops the fourth advocate (D-016).
+    text = models_yaml().replace("settings:\n", "settings:\n  max_run_cost_usd: 0.00025\n")
+    app, client = make(tmp_path, config_text=text)
+    run_id, html = _run_and_open(app, client, "v1-single")
+    page = visible_text(html)
+    assert "FAILED" in page and "stopped by the budget cap" in page
+    card = html.split('FAILED — Grey Worm')[1].split("</div>")[0]
+    assert "not sent" in card and "per-run cost cap" in card
+    assert "What to do:" in card and "config/models.yaml" in card and "Run the case again." not in card
+
+
+def test_other_failures_still_say_run_again(tmp_path):
+    app, client = make(tmp_path, responder=lambda r, m, n: "garbage")
+    _, html = _run_and_open(app, client, "v1-single")
+    assert "What to do:</strong> Run the case again." in html
+
+
+def test_no_ambiguous_v1_wording_and_honest_time_and_cost_on_home(tmp_path):
+    _, client = make(tmp_path)
+    home = visible_text(client.get("/").text)
+    assert "In v1" not in home and "In this release" in home
+    assert "few minutes on free models" not in home and "$0.25" in home
+    sheet = client.post("/charge-sheet", data={"charge_sheet": NEW_SHEET}).text
+    assert "In v1" not in sheet and "In this release" in sheet
+
+
+def test_history_admits_it_is_lost_on_restart(tmp_path):
+    _, client = make(tmp_path)
+    html = client.get("/history").text
+    assert "No runs yet." in html and "until the server restarts" in html and "docs/runs/" in html
+
+
+def test_live_page_says_when_updates_are_interrupted(tmp_path):
+    js = (Path(__file__).resolve().parents[1] / "src/tribunal/web/static/live.js").read_text(encoding="utf-8")
+    assert "source.onerror" in js and "readyState === EventSource.CLOSED" not in js  # shown while reconnecting too
+    assert "fallback.hidden = true" in js  # and hidden again once events flow

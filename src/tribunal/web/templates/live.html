@@ -15,6 +15,7 @@
   {% endfor %}
 </ol>
 <p class="note">Advocates argue one at a time; the three judges then rule in parallel, each alone. When the run ends the protocol opens.</p>
-<p id="fallback" class="note" hidden>Live updates were interrupted. <a href="/runs/{{ run_id }}">Open the protocol</a> once the run has ended.</p>
+<p id="fallback" class="note warn-text" role="status" hidden>Live updates were interrupted; reconnecting. The run continues
+  on the server. If this stays, <a href="/runs/{{ run_id }}">open the protocol</a> once the run has ended.</p>
 {% endblock %}
 {% block scripts %}<script src="/static/live.js"></script>{% endblock %}

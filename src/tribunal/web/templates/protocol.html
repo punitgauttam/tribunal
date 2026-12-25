@@ -7,7 +7,7 @@
   {% if failure %}
   <p><strong>Reason:</strong> {{ failure.kind | replace("_", " ") }}. {{ failure.message }}</p>
   {% if failure.errors %}<ul class="errors">{% for e in failure.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
-  <p class="note">{{ failure_help.get(failure.kind, "") }} What to do: run the case again.</p>
+  <p class="note">{{ failure_help.get(failure.kind, "") }} <strong>What to do:</strong> {{ failure_action.get(failure.kind, default_action) }}</p>
   {% else %}
   <p>No output was produced.</p>
   {% endif %}

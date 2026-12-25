@@ -89,7 +89,9 @@ class FakeModelClient(ModelClient):
 
 
 def app_client_factory(responder: Responder = default_responder):
-    """`client_factory(run_dir, config)` for create_app: the fake client, with the chosen version's models."""
+    """`client_factory(run_dir, config)` for create_app: the fake client, with the chosen version's models and cost cap."""
     def factory(run_dir: Path, config: ModelsConfig) -> FakeModelClient:
-        return FakeModelClient(run_dir, responder=responder, config=fake_config(config.version, roles=dict(config.roles)))
+        return FakeModelClient(run_dir, responder=responder,
+                               config=fake_config(config.version, roles=dict(config.roles),
+                                                  max_run_cost_usd=config.max_run_cost_usd))
     return factory

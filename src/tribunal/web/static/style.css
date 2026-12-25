@@ -143,3 +143,4 @@ fieldset.versions legend { font-weight: 600; padding: 0 .25rem; }
 .run-version .version-line { margin: 0 0 .5rem; }
 table.models td, table.compare td, table.compare th { vertical-align: top; }
 table.compare .verdict { display: block; font-weight: 700; }
+.warn-text { color: var(--warn); font-weight: 600; }

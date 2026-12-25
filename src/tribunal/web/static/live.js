@@ -24,7 +24,10 @@
   }
 
   const source = new EventSource("/runs/" + encodeURIComponent(runId) + "/events");
+  const fallback = document.getElementById("fallback");
+  source.onopen = function () { fallback.hidden = true; };
   source.onmessage = function (msg) {
+    fallback.hidden = true;
     const ev = JSON.parse(msg.data);
     if (ev.type === "role") setRole(ev.role, ev.status, ev.reason);
     if (ev.type === "done") {
@@ -36,9 +39,8 @@
       setTimeout(function () { window.location.href = "/runs/" + encodeURIComponent(runId); }, 900);
     }
   };
+  // The browser retries a dropped connection by itself (readyState CONNECTING); say so instead of looking frozen.
   source.onerror = function () {
-    if (!finished && source.readyState === EventSource.CLOSED) {
-      document.getElementById("fallback").hidden = false;
-    }
+    if (!finished) fallback.hidden = false;
   };
 })();
