@@ -7,8 +7,12 @@ Makes no model call and no network request. Exits 0 only if every check passes.
 2. docs/runs/verify_run.py passes on every saved run that has a calls.jsonl: version rule,
    isolation, budget totals, no secrets, no combining words.
 3. Every relative link in README.md and docs/*.md points at a file or folder tracked by git.
-4. Hygiene: no .env, CLAUDE.md or .claude/ tracked; if OPENROUTER_API_KEY is set, neither it nor
-   its last 12 characters is in any tracked file (the key is never printed).
+4. Hygiene: no .env, CLAUDE.md or .claude/ tracked; no tracked file holds a string shaped like a
+   real OpenRouter key (sk-or-v1- and 32+ letters or digits); if OPENROUTER_API_KEY is set, neither
+   it nor its last 12 characters is in any tracked file. Only file names are printed, never a match.
+
+CI (.github/workflows/merge-gate.yml) runs this on every push and pull request with no secrets;
+there the exact-key check reports "not checked" and the key-shape check still runs.
 """
 from __future__ import annotations
 
@@ -21,6 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PY = sys.executable
+KEY_SHAPE = re.compile(r"sk-or-v1-[A-Za-z0-9]{32,}")
 
 
 def run(args: list[str]) -> subprocess.CompletedProcess:
@@ -86,18 +91,20 @@ def check_links(files: list[str]) -> tuple[bool, str]:
 def check_hygiene(files: list[str]) -> tuple[bool, str]:
     banned = [f for f in files if re.search(r"(^|/)\.env$|(^|/)CLAUDE\.md$|^\.claude/", f)]
     key = os.environ.get("OPENROUTER_API_KEY", "").strip()
-    leaked = []
-    if key:
-        for f in files:
-            try:
-                text = (ROOT / f).read_text(encoding="utf-8", errors="ignore")
-            except OSError:
-                continue
-            if key in text or key[-12:] in text:
-                leaked.append(f)
-    detail = f"banned files: {banned or 'none'}; key in tracked files: " + (
-        ("yes: " + ", ".join(leaked)) if leaked else ("no" if key else "not checked (key not set)"))
-    return not banned and not leaked, detail
+    shaped, leaked = [], []
+    for f in files:
+        try:
+            text = (ROOT / f).read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            continue
+        if KEY_SHAPE.search(text):
+            shaped.append(f)
+        if key and (key in text or key[-12:] in text):
+            leaked.append(f)
+    detail = (f"banned files: {banned or 'none'}; key-shaped strings: {', '.join(shaped) or 'none'}; "
+              "key in tracked files: " + (("yes: " + ", ".join(leaked)) if leaked
+                                          else ("no" if key else "not checked (key not set)")))
+    return not banned and not shaped and not leaked, detail
 
 
 def main() -> int:

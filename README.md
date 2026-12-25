@@ -1,5 +1,7 @@
 # Tribunal
 
+[![merge-gate](https://github.com/punitgauttam/tribunal/actions/workflows/merge-gate.yml/badge.svg)](https://github.com/punitgauttam/tribunal/actions/workflows/merge-gate.yml)
+
 Four advocates argue. Three judges rule alone. You decide.
 
 **For the grader: [`docs/EVIDENCE.md`](docs/EVIDENCE.md) maps every requirement, definition-of-done point and §9 check to the file, test or run that proves it.**
@@ -97,6 +99,7 @@ Start here, in this order:
 | `docs/DESIGN_REVIEW.md` | Interface review against spec §7, before and after per issue |
 | `docs/agent-logs/` | Console logs of the OpenCode turns |
 | `scripts/merge_gate.py` | The checks a change must pass before merge or deploy |
+| `.github/workflows/merge-gate.yml` | Runs the merge gate on every push and pull request, with no secrets (D-018) |
 | `case/TRB-JS-001/` | Charge sheet, rules, output formats, advocate and judge profiles |
 | `config/models.yaml` | The two versions: which model each role uses, and the per-run cost cap |
 | `src/tribunal/` | Application code |
@@ -110,7 +113,7 @@ source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env               # then put your OpenRouter key in .env
 pytest -q                          # no network: tests use a fake model client
-python scripts/merge_gate.py        # pytest + verify every saved run + links + hygiene
+python scripts/merge_gate.py        # pytest + verify every saved run + links + hygiene (also run by CI on every push and PR)
 
 # one run from the command line (writes runs/<run_id>/)
 PYTHONPATH=src python -m tribunal run TRB-JS-001 --version v1-single   # or v2-seven

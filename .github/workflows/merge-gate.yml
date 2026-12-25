@@ -1,0 +1,28 @@
+# Merge gate (D-018): the same check as `python scripts/merge_gate.py`, run on every push and
+# pull request. No secrets: tests use the fake model client and no step calls a model or the network
+# beyond checkout and pip. A failing gate fails this job, so the commit or PR shows red on GitHub.
+name: merge-gate
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENROUTER_API_KEY: ""   # never a secret here; the exact-key check reports "not checked"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Merge gate (pytest, saved runs, links, hygiene)
+        run: python scripts/merge_gate.py
