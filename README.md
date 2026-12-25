@@ -64,8 +64,8 @@ Start here, in this order:
 
 1. **[`docs/SPECIFICATION.md`](docs/SPECIFICATION.md)**: what the system must do (§4 the run, §7 the interface) and how each part is checked (§9). It is the source of truth. It changed four times: to v0.2 because of real-run evidence (D-008); to v0.3 for the paste box, the call-log download and two new checks (D-011 – D-013); to v0.4 for the two versions (D-014); and to v0.4.1 for paid models and the per-run cost cap (D-016).
 2. **[`AGENTS.md`](AGENTS.md)**: the context file the coding agent read before every turn: fixed points (one model client, every call logged, isolation, no merging, loud failures, secrets) and the workflow.
-3. **[`docs/BUILD_PLAN.md`](docs/BUILD_PLAN.md)**: the eight planned agent turns.
-4. **[`docs/AUDIT_TRAIL.md`](docs/AUDIT_TRAIL.md)**: one entry per turn (T-01 to T-14, R-01, T-FINAL, T-FINAL-2): spec section, what was asked, what was done, how it was checked (real `pytest` results), and the commit hash.
+3. **[`docs/BUILD_PLAN.md`](docs/BUILD_PLAN.md)**: the eight planned agent turns. **[`docs/VISION.md`](docs/VISION.md)**: who the Tribunal is for, its one primary usefulness, what it settled, and what real use should test next. **[`docs/DESIGN_REVIEW.md`](docs/DESIGN_REVIEW.md)**: the interface checked against spec §7, with the before and after of each fix.
+4. **[`docs/AUDIT_TRAIL.md`](docs/AUDIT_TRAIL.md)**: one entry per turn (T-01 to T-17, R-01, T-FINAL, T-FINAL-2, T-FINAL-3, T-FINAL-4; T-15 to T-17 by OpenCode, logs in [`docs/agent-logs/`](docs/agent-logs/)): spec section, what was asked, what was done, how it was checked (real `pytest` results), and the commit hash.
 5. **[`docs/DECISIONS.md`](docs/DECISIONS.md)**: every decision with its reason (D-001 to D-017), including model changes forced by rate limits, the old three-step arrangement (history), the two versions and how their models were chosen.
 6. **[`docs/runs/`](docs/runs/)**: real runs (protocol.md, protocol.json, budget.json; runs from 23 Dec on also calls.jsonl), model probes in `probes/`, COMPLETE, PARTIAL and FAILED, indexed in [`docs/runs/README.md`](docs/runs/README.md). [`docs/runs/verify_run.py`](docs/runs/verify_run.py) re-checks a run's formats, isolation, budget totals and secrets from its saved files.
 7. **Code**: [`src/tribunal/`](src/tribunal/). [`model_client.py`](src/tribunal/model_client.py) is the only module that reaches a model. [`prompts.py`](src/tribunal/prompts.py) is the only module that builds prompts. [`runner.py`](src/tribunal/runner.py) runs the fixed sequence; [`protocol.py`](src/tribunal/protocol.py) writes the outputs; [`web/`](src/tribunal/web/) holds the interface. Tests are in [`tests/`](tests/) and never touch the network.
@@ -91,6 +91,11 @@ Start here, in this order:
 | `docs/DECISIONS.md` | Decisions and their reasons |
 | `docs/AUDIT_TRAIL.md` | Each agent turn: what was asked, done and checked |
 | `docs/BUILD_PLAN.md` | The planned build turns |
+| `docs/EVIDENCE.md` | Every requirement mapped to the file, test or run that proves it |
+| `docs/VISION.md` | Product vision: user, primary usefulness, scope, next tests |
+| `docs/DESIGN_REVIEW.md` | Interface review against spec §7, before and after per issue |
+| `docs/agent-logs/` | Console logs of the OpenCode turns |
+| `scripts/merge_gate.py` | The checks a change must pass before merge or deploy |
 | `case/TRB-JS-001/` | Charge sheet, rules, output formats, advocate and judge profiles |
 | `config/models.yaml` | The two versions: which model each role uses, and the per-run cost cap |
 | `src/tribunal/` | Application code |
@@ -104,6 +109,7 @@ source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env               # then put your OpenRouter key in .env
 pytest -q                          # no network: tests use a fake model client
+python scripts/merge_gate.py        # pytest + verify every saved run + links + hygiene
 
 # one run from the command line (writes runs/<run_id>/)
 PYTHONPATH=src python -m tribunal run TRB-JS-001 --version v1-single   # or v2-seven
