@@ -440,7 +440,10 @@ def test_history_labels_each_run_with_its_version(tmp_path):
 def test_compare_page_shows_latest_v1_and_v2_side_by_side_without_combining(tmp_path):
     app, client = make(tmp_path)
     html = client.get(f"/compare/{CASE}").text
-    assert "No Version 1 run of this case yet." in html and "No Version 2 run of this case yet." in html
+    text = visible_text(html)
+    assert "No runs of this case yet." in text
+    assert f'href="/case/{CASE}"' in html
+    assert '<table class="compare">' not in html
     v1_id, _ = _run_and_open(app, client, "v1-single")
     time.sleep(1.1)
     v2_id, _ = _run_and_open(app, client, "v2-seven")
@@ -526,6 +529,30 @@ def test_compare_page_unknown_case_is_404(tmp_path):
     assert client.get("/compare/NOPE-1").status_code == 404
 
 
+def test_compare_page_with_only_one_version_keeps_table_and_per_cell_message(tmp_path):
+    app, client = make(tmp_path)
+    v1_id, _ = _run_and_open(app, client, "v1-single")
+    html = client.get(f"/compare/{CASE}").text
+    text = visible_text(html)
+    assert '<table class="compare">' in html
+    assert f"/runs/{v1_id}" in html
+    assert "No Version 2 run of this case yet." in text
+    assert "No runs of this case yet." not in text
+    # the missing version's cells keep the per-cell placeholder
+    assert html.count("No Version 2 run of this case yet.") == 1
+
+
+def test_compare_page_no_runs_links_to_case(tmp_path):
+    _, client = make(tmp_path)
+    html = client.get(f"/compare/{CASE}").text
+    text = visible_text(html)
+    assert "No runs of this case yet." in text
+    assert "no Version 1 or Version 2 runs" in text
+    assert f'href="/case/{CASE}"' in html
+    assert "Run this case" in text
+    assert '<table class="compare">' not in html
+
+
 def test_live_page_shows_the_version(tmp_path):
     started = threading.Event()
 
@@ -538,6 +565,24 @@ def test_live_page_shows_the_version(tmp_path):
     html = client.get(f"/runs/{run_id}/live").text
     started.set()
     assert "Version 2 (v2-seven" in html and html.count('class="role-row"') == 7
+    wait_done(app, run_id)
+
+
+def test_live_page_shows_per_role_timer_and_four_minute_note(tmp_path):
+    started = threading.Event()
+
+    def slow(role, messages, n):
+        started.wait(5)
+        return default_responder(role, messages, n)
+
+    app, client = make(tmp_path, responder=slow)
+    run_id = start_run(app, client, "v1-single")
+    html = client.get(f"/runs/{run_id}/live").text
+    started.set()
+    assert "A single call can take up to 4 minutes." in visible_text(html)
+    assert html.count("A single call can take up to 4 minutes.") == 1
+    assert html.count('class="role-time"') == 7
+    assert 'data-status="waiting"' in html
     wait_done(app, run_id)
 
 
@@ -581,3 +626,22 @@ def test_live_page_says_when_updates_are_interrupted(tmp_path):
     js = (Path(__file__).resolve().parents[1] / "src/tribunal/web/static/live.js").read_text(encoding="utf-8")
     assert "source.onerror" in js and "readyState === EventSource.CLOSED" not in js  # shown while reconnecting too
     assert "fallback.hidden = true" in js  # and hidden again once events flow
+
+
+def test_every_page_starts_with_the_doctype(tmp_path):
+    # Review of T-17: a byte-order mark before {% extends %} was sent ahead of <!DOCTYPE html>.
+    app, client = make(tmp_path)
+    run_id, _ = _run_and_open(app, client, "v1-single")
+    for url in ("/", f"/case/{CASE}", "/history", f"/compare/{CASE}", f"/runs/{run_id}", "/runs/nope"):
+        assert client.get(url).text.startswith("<!DOCTYPE html>"), url
+    for path in (Path(__file__).resolve().parents[1] / "src/tribunal/web").rglob("*.*"):
+        if path.suffix in (".html", ".js", ".css"):
+            assert not path.read_bytes().startswith(b"\xef\xbb\xbf"), path.name
+
+
+def test_role_events_carry_the_server_start_time_for_the_live_timer(tmp_path):
+    app, client = make(tmp_path)
+    run_id = start_run(app, client, "v1-single")
+    wait_done(app, run_id)
+    running = [e for e in app.state.manager.get(run_id).events if e["type"] == "role" and e["status"] == "running"]
+    assert len(running) == 7 and all(e["started_at"] for e in running)

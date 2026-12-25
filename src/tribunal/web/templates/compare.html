@@ -5,6 +5,13 @@
 <p class="note">The latest Version 1 run and the latest Version 2 run of this case, next to each other. Each judge's verdict
   is shown on its own. This page does not count, combine or score verdicts, within a run or across versions.</p>
 
+{% if not columns[0].run and not columns[1].run %}
+<div class="card empty-state">
+  <p><strong>No runs of this case yet.</strong></p>
+  <p>There are no Version 1 or Version 2 runs of {{ case_id }} to compare yet.</p>
+  <p><a class="button" href="/case/{{ case_id }}">Run this case</a></p>
+</div>
+{% else %}
 <div class="card table-wrap">
 <table class="compare">
   <thead>
@@ -34,5 +41,6 @@
   </tbody>
 </table>
 </div>
+{% endif %}
 <p class="note">Read each run's protocol for the reasons behind every ruling. The judgment is yours.</p>
 {% endblock %}

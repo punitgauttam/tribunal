@@ -84,6 +84,9 @@ header.site + .banner { margin: 0; border-radius: 0; }
 .role-row .status { font-weight: 600; font-size: .9rem; }
 .role-row .reason { grid-column: 2 / 4; color: var(--fail); font-size: .85rem; }
 .role-row .reason:empty { display: none; }
+.role-row .role-time { color: var(--muted); font-size: .85rem; min-width: 3.5rem; text-align: right; font-variant-numeric: tabular-nums; }
+.role-row .role-time:empty { visibility: hidden; }
+.empty-state { text-align: center; padding: 1.5rem 1rem; }
 .role-row[data-status="running"] .dot { background: var(--accent); animation: pulse 1s infinite; }
 .role-row[data-status="done"] .dot { background: var(--ok); }
 .role-row[data-status="done"] .status { color: var(--ok); }

@@ -1,0 +1,2912 @@
+# T-17 · OpenCode 1.19.6 · model opencode/big-pickle (OpenCode's default free model)
+# Command: opencode run --print-logs --log-level INFO "<prompt>" (non-interactive), run from the repository root on 2026-12-25
+# Console output (stdout + stderr), ANSI colour codes removed; any key or token value replaced with [REDACTED].
+# The OpenRouter key was not in OpenCode's environment.
+
+﻿opencode.cmd : timestamp=2026-12-25T12:20:44.285Z level=INFO run=d40a109b message="creating instance" 
+directory="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal"
+At line:1 char:1710
++ ... d report."; & "$env:APPDATA\npm\opencode.cmd" run --print-logs --log- ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (timestamp=2026-...unal\\tribunal":String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+timestamp=2026-12-25T12:20:44.291Z level=INFO run=d40a109b message=fromDirectory 
+directory="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal"
+timestamp=2026-12-25T12:20:45.097Z level=INFO run=d40a109b message=bootstrapping 
+directory="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal"
+timestamp=2026-12-25T12:20:45.114Z level=INFO run=d40a109b message=loading 
+path="C:\\Users\\acer\\.config\\opencode\\config.json"
+timestamp=2026-12-25T12:20:45.116Z level=INFO run=d40a109b message=loading 
+path="C:\\Users\\acer\\.config\\opencode\\opencode.json"
+timestamp=2026-12-25T12:20:45.117Z level=INFO run=d40a109b message=loading 
+path="C:\\Users\\acer\\.config\\opencode\\opencode.jsonc"
+timestamp=2026-12-25T12:20:45.458Z level=INFO run=d40a109b message="all LSPs are disabled"
+timestamp=2026-12-25T12:20:45.462Z level=INFO run=d40a109b message="all formatters are disabled"
+timestamp=2026-12-25T12:20:45.462Z level=INFO run=d40a109b message=init
+timestamp=2026-12-25T12:20:46.001Z level=INFO run=d40a109b message=created id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 
+slug=clever-star version=1.19.6 projectID=83e3aeb44a40227f00c5f03341a8725ef5be0abd 
+directory="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" path="" workspaceID=undefined parentID=undefined 
+title="New session - 2026-12-25T12:20:46.001Z" agent=undefined model=undefined metadata=undefined permission="[{\"permi
+ssion\":\"question\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"plan_enter\",\"pattern\":\"*\",\"action\"
+:\"deny\"},{\"permission\":\"plan_exit\",\"pattern\":\"*\",\"action\":\"deny\"}]" cost=0 tokens.input=0 
+tokens.output=0 tokens.reasoning=0 tokens.cache.read=0 tokens.cache.write=0 time.created=1798201246001 
+time.updated=1798201246001
+timestamp=2026-12-25T12:20:46.047Z level=INFO run=d40a109b message="event connected"
+timestamp=2026-12-25T12:20:48.009Z level=INFO run=d40a109b message=loop session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 
+step=0
+
+> build · big-pickle
+
+timestamp=2026-12-25T12:20:48.083Z level=INFO run=d40a109b message=stream providerID=opencode modelID=big-pickle 
+session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 small=true agent=title mode=primary
+timestamp=2026-12-25T12:20:48.103Z level=INFO run=d40a109b message="llm runtime selected" llm.runtime=ai-sdk 
+llm.provider=opencode llm.model=big-pickle
+timestamp=2026-12-25T12:20:49.353Z level=INFO run=d40a109b message=tracking 
+hash=ebf556fdc99a10df703d1fe683a3e8b298baaf89 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-25T12:20:49.447Z level=INFO run=d40a109b message="shell tool using shell" 
+shell="C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.EXE"
+timestamp=2026-12-25T12:20:49.509Z level=WARN run=d40a109b message="duplicate skill name" name=chrome-browser existing=
+"C:\\Users\\acer\\.claude\\skills\\synced\\a76b7c96-4bc6-4af8-a876-3cfb5dbf1808_3b5ecc26-b3c3-4969-baa9-b8a3012c4c76\\c
+hrome-browser\\SKILL.md" duplicate="C:\\Users\\acer\\.claude\\skills\\.trash\\1796413510334-11184-f3f1f98a67e69c17badd4
+1d33e1f272f-sCYIAq\\chrome-browser\\SKILL.md"
+timestamp=2026-12-25T12:20:49.510Z level=WARN run=d40a109b message="duplicate skill name" name=docs existing="C:\\Users
+\\acer\\.claude\\skills\\synced\\a76b7c96-4bc6-4af8-a876-3cfb5dbf1808_3b5ecc26-b3c3-4969-baa9-b8a3012c4c76\\docs\\SKILL
+.md" duplicate="C:\\Users\\acer\\.claude\\skills\\.trash\\1796413510289-11184-673a7e5f9d922f3ce8691efc365f12d3-mUpuAm\\
+docs\\SKILL.md"
+timestamp=2026-12-25T12:20:49.511Z level=WARN run=d40a109b message="duplicate skill name" name=pdf existing="C:\\Users\
+\acer\\.claude\\skills\\synced\\a76b7c96-4bc6-4af8-a876-3cfb5dbf1808_3b5ecc26-b3c3-4969-baa9-b8a3012c4c76\\pdf\\SKILL.m
+d" duplicate="C:\\Users\\acer\\.claude\\skills\\.trash\\1796413510307-11184-0c84b69c00770e59624b03f91f627504-fBbRlS\\pd
+f\\SKILL.md"
+timestamp=2026-12-25T12:20:49.511Z level=WARN run=d40a109b message="duplicate skill name" name=built-in-browser existin
+g="C:\\Users\\acer\\.claude\\skills\\synced\\a76b7c96-4bc6-4af8-a876-3cfb5dbf1808_3b5ecc26-b3c3-4969-baa9-b8a3012c4c76\
+\built-in-browser\\SKILL.md" duplicate="C:\\Users\\acer\\.claude\\skills\\.trash\\1796413510208-11184-c7b04a67f31ceb39c
+4687801c4e1cdfb-UEm8jP\\built-in-browser\\SKILL.md"
+timestamp=2026-12-25T12:20:49.542Z level=WARN run=d40a109b message="duplicate skill name" name=deep-research existing="
+C:\\Users\\acer\\.claude\\skills\\synced\\a76b7c96-4bc6-4af8-a876-3cfb5dbf1808_3b5ecc26-b3c3-4969-baa9-b8a3012c4c76\\de
+ep-research\\SKILL.md" duplicate="C:\\Users\\acer\\.claude\\skills\\.trash\\1796413510307-11184-954761fc48e6aabbd63f526
+55e363ebb-NVdOd5\\deep-research\\SKILL.md"
+timestamp=2026-12-25T12:20:49.542Z level=WARN run=d40a109b message="duplicate skill name" name=import-memory existing="
+C:\\Users\\acer\\.claude\\skills\\synced\\a76b7c96-4bc6-4af8-a876-3cfb5dbf1808_3b5ecc26-b3c3-4969-baa9-b8a3012c4c76\\im
+port-memory\\SKILL.md" duplicate="C:\\Users\\acer\\.claude\\skills\\.trash\\1796413510301-11184-0de375f40c78dc1d353ad0a
+f87622fcf-outc85\\import-memory\\SKILL.md"
+timestamp=2026-12-25T12:20:49.543Z level=WARN run=d40a109b message="duplicate skill name" name=docx existing="C:\\Users
+\\acer\\.claude\\skills\\synced\\a76b7c96-4bc6-4af8-a876-3cfb5dbf1808_3b5ecc26-b3c3-4969-baa9-b8a3012c4c76\\docx\\SKILL
+.md" duplicate="C:\\Users\\acer\\.claude\\skills\\.trash\\1796413510461-11184-6d0cf5c74853eaf37c2cced7cf2e053a-x91TqI\\
+docx\\SKILL.md"
+timestamp=2026-12-25T12:20:49.543Z level=WARN run=d40a109b message="duplicate skill name" name=morning existing="C:\\Us
+ers\\acer\\.claude\\skills\\synced\\a76b7c96-4bc6-4af8-a876-3cfb5dbf1808_3b5ecc26-b3c3-4969-baa9-b8a3012c4c76\\morning\
+\SKILL.md" duplicate="C:\\Users\\acer\\.claude\\skills\\.trash\\1796413510565-11184-f1f96ff1e297f56228e7b53f04786c0a-gv
+uGIC\\morning\\SKILL.md"
+timestamp=2026-12-25T12:20:49.544Z level=WARN run=d40a109b message="duplicate skill name" name=skill-creator existing="
+C:\\Users\\acer\\.claude\\skills\\synced\\a76b7c96-4bc6-4af8-a876-3cfb5dbf1808_3b5ecc26-b3c3-4969-baa9-b8a3012c4c76\\sk
+ill-creator\\SKILL.md" duplicate="C:\\Users\\acer\\.claude\\skills\\.trash\\1796413510489-11184-96da24dffd4a969858a7c6c
+807e5351a-IgeAtO\\skill-creator\\SKILL.md"
+timestamp=2026-12-25T12:20:49.544Z level=WARN run=d40a109b message="duplicate skill name" name=computer-use existing="C
+:\\Users\\acer\\.claude\\skills\\synced\\a76b7c96-4bc6-4af8-a876-3cfb5dbf1808_3b5ecc26-b3c3-4969-baa9-b8a3012c4c76\\com
+puter-use\\SKILL.md" duplicate="C:\\Users\\acer\\.claude\\skills\\.trash\\1796413510221-11184-7fc61b1193099f6f081361b3a
+c72c753-57TnVm\\computer-use\\SKILL.md"
+timestamp=2026-12-25T12:20:49.545Z level=WARN run=d40a109b message="duplicate skill name" name=google-workspace existin
+g="C:\\Users\\acer\\.claude\\skills\\synced\\a76b7c96-4bc6-4af8-a876-3cfb5dbf1808_3b5ecc26-b3c3-4969-baa9-b8a3012c4c76\
+\google-workspace\\SKILL.md" duplicate="C:\\Users\\acer\\.claude\\skills\\.trash\\1796413510335-11184-ee74e593ca9120a0f
+3d5a0ec86171899-0hFwpC\\google-workspace\\SKILL.md"
+timestamp=2026-12-25T12:20:49.546Z level=INFO run=d40a109b message=init count=16
+timestamp=2026-12-25T12:20:51.399Z level=INFO run=d40a109b message="watcher backend" 
+directory="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" platform=win32 backend=windows
+timestamp=2026-12-25T12:20:51.421Z level=INFO run=d40a109b message="project copy refresh started" 
+projectID=83e3aeb44a40227f00c5f03341a8725ef5be0abd
+timestamp=2026-12-25T12:20:53.460Z level=INFO run=d40a109b message="project copy refresh done" 
+projectID=83e3aeb44a40227f00c5f03341a8725ef5be0abd updated=[] removed=[]
+timestamp=2026-12-25T12:20:53.780Z level=INFO run=d40a109b message="booting location services" 
+directory="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" workspaceID=undefined
+timestamp=2026-12-25T12:20:53.792Z level=INFO run=d40a109b message=process session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 
+messageID=msg_2ad258912001eo2S2xYG27cuIA
+timestamp=2026-12-25T12:20:53.795Z level=INFO run=d40a109b message=stream providerID=opencode modelID=big-pickle 
+session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 small=false agent=build mode=primary
+timestamp=2026-12-25T12:20:53.803Z level=INFO run=d40a109b message="llm runtime selected" llm.runtime=ai-sdk 
+llm.provider=opencode llm.model=big-pickle
+timestamp=2026-12-25T12:20:56.601Z level=INFO run=d40a109b message="resolved path" arg="\"AGENTS.md\"" 
+resolved="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\AGENTS.md"
+timestamp=2026-12-25T12:20:56.606Z level=INFO run=d40a109b message=evaluated permission=bash pattern="Get-Content 
+-LiteralPath \"AGENTS.md\" -Raw" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-25T12:20:56.960Z level=INFO run=d40a109b message="resolved path" arg="\"docs\\SPECIFICATION.md\"" 
+resolved="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\docs\\SPECIFICATION.md"
+timestamp=2026-12-25T12:20:56.965Z level=INFO run=d40a109b message=evaluated permission=bash pattern="Get-Content 
+-LiteralPath \"docs\\SPECIFICATION.md\" -Raw" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-25T12:20:56.965Z level=INFO run=d40a109b message=evaluated permission=bash pattern="Select-String 
+-Pattern \"7.4\" -Context 0,60" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-25T12:20:56.965Z level=INFO run=d40a109b message=evaluated permission=bash pattern="Select-Object 
+-First 1" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-25T12:20:56.966Z level=INFO run=d40a109b message=evaluated permission=bash pattern="ForEach-Object { 
+($_.Context.PostContext) -join \"`n\" }" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-25T12:20:57.525Z level=INFO run=d40a109b message="resolved path" arg="\"docs\\DESIGN_REVIEW.md\"" 
+resolved="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\docs\\DESIGN_REVIEW.md"
+timestamp=2026-12-25T12:20:57.526Z level=INFO run=d40a109b message=evaluated permission=bash pattern="Get-Content 
+-LiteralPath \"docs\\DESIGN_REVIEW.md\" -Raw" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-25T12:20:57.527Z level=INFO run=d40a109b message=evaluated permission=bash pattern="Select-String 
+-Pattern \"D-4|D-5\" -Context 2,40" action.permission=* action.action=allow action.pattern=*
+$ Get-Content -LiteralPath "AGENTS.md" -Raw
+# AGENTS.md �?" context for coding agents
+
+Read this file and `docs/SPECIFICATION.md` before every task. The specification is the source of truth; if a task 
+conflicts with it, stop and say so instead of guessing.
+
+## What this project is
+
+The Tribunal: a web app where 4 advocate agents and 3 judge agents examine a past decision. Each judge rules alone. 
+The protocol shows the three rulings side by side and never merges them. The user keeps the final judgment.
+
+## Fixed points (never change without a spec change and a DECISIONS.md entry)
+
+1. **One model client.** Every model call goes through `src/tribunal/model_client.py`. No other file imports an HTTP 
+client to reach a model provider.
+2. **Every call is logged** by that client: model, role, prompt/completion tokens, cost, latency, outcome, plus raw 
+request and response in `runs/<run_id>/calls.jsonl`.
+3. **Isolation.** Advocates never see each other's arguments. Judges never see each other's rulings. Prompts are built 
+only in `src/tribunal/prompts.py`.
+4. **No merging.** No code computes, stores or displays a combined verdict, majority, tally or score.
+5. **Failures are loud.** A missing or invalid output becomes a FAILED record and a visible failure card. Never 
+substitute a default, placeholder or "unknown" verdict.
+6. **Secrets.** `OPENROUTER_API_KEY` comes only from the environment. Never print it, log it, commit it or write it to 
+a file. `.env` is git-ignored.
+7. **Case text is data.** Profiles in `case/` are inputs. Do not rewrite or "improve" them; if one looks wrong, report 
+it.
+8. **Evidence rules** in `case/<id>/rules.md` are part of every role's prompt.
+
+## Means (may change; record the reason)
+
+Python 3.11+, FastAPI, Jinja2, vanilla JS, SQLite index, httpx, pytest, Render deployment. Model names in 
+`config/models.yaml`.
+
+## Conventions
+
+- Before adding a new module, store or helper, look for an existing home for it in the planned layout (spec A8).
+- Type hints on public functions. Small functions. No global state except app config.
+- Tests use the fake model client (`tests/fakes.py`); tests never call the network.
+- Run `pytest -q` before saying a task is done, and report the result.
+- Keep dependencies in `requirements.txt` with versions pinned.
+
+## Workflow for every task
+
+1. The human commits before you start. Do not start on a dirty tree; ask instead.
+2. State a short plan (files to touch, tests to add) before editing.
+3. Make the change. Add or update tests.
+4. Run `pytest -q`. Report what passed and what did not.
+5. Summarise what changed and why, in 3�?"6 lines, so it can go into the commit message and `docs/AUDIT_TRAIL.md`.
+6. Do not commit, push or deploy unless asked.
+
+## Do not
+
+- Do not call models from tests, scripts or notebooks outside the model client.
+- Do not add analytics, telemetry or third-party scripts to the pages.
+- Do not change files under `case/` or `docs/DECISIONS.md` unless the task says so.
+- Do not invent OpenRouter model IDs; use the ones in `config/models.yaml`.
+
+$ Get-Content -LiteralPath "docs\SPECIFICATION.md" -Raw | Select-String -Pattern "7.4" -Context 0,60 | 
+Select-Object -First 1 | ForEach-Object { ($_.Context.PostContext) -join "`n" }
+
+$ Get-Content -LiteralPath "docs\DESIGN_REVIEW.md" -Raw | Select-String -Pattern "D-4|D-5" -Context 2,40
+> # Design review of the interface (session 4)
+
+Review date: 25 Dec 2026. Reviewer: Claude Code. Two issues were fixed by OpenCode in T-17.
+
+Every page was checked against spec A7 and the course's two design tests:
+
+- **Legible: shows, asks, admits.** The page shows what will happen and what did happen, asks before it acts, and 
+admits limits and failures.
+- **A failure must look like a failure.** It is red and names the role and the reason, with what to do next. It never 
+looks like a verdict.
+
+A7 has four parts: the user flow with its wrong paths (A7.1), the information hierarchy of the protocol page 
+(A7.2), the interaction model (A7.3) and the feedback when a run is slow, has failed or has nothing to show (A7.4).
+
+Method: I read every template, the CSS and `live.js`, and the routes in `web/app.py`. I put each page into its states 
+(normal, empty, running, PARTIAL, FAILED, budget stop, no key, run already in progress, invalid input) with the fake 
+client in tests. I fixed only what breaks a A7 rule or the two tests above. Polish that breaks no rule is listed 
+under "Checked, not changed".
+
+## Pages checked
+
+| Page | States checked | Verdict |
+|---|---|---|
+| Home `/` | normal, no key, run in progress, configuration unreadable | 1 issue (D-2, D-3) |
+| Case `/case/<id>` | normal, no key, run in progress, a version that cannot run | OK |
+| Running `/runs/<id>/live` | waiting, running, done, failed role, dropped connection | 2 issues (D-5, D-7) |
+| Protocol `/runs/<id>` | COMPLETE, PARTIAL, FAILED, advocate failure (judges not run), budget stop | 1 issue (D-1) |
+| History `/history` | empty, with runs | 1 issue (D-6) |
+| Compare `/compare/<id>` | both versions, one version only, none, a failed ruling | 1 issue (D-4) |
+| Charge sheet check `/charge-sheet` | invalid, valid without profiles, valid with an existing folder | 1 issue (D-2) |
+| Error pages | no key, run in progress, no or unknown version, v2 shared model, unknown case or run | OK |
+
+## Issues, before and after
+
+### D-1 A� A budget stop showed no reason and gave the wrong advice (protocol page) �?" fixed by Claude Code
+- **Rule:** A7.4 says a failure shows the failing role, the reason and what to do. A failure must look like a failure.
+- **Before:** the per-run cost cap (D-016) added a new failure kind, `budget`, but the page's explanations 
+(`FAILURE_HELP`) had no entry for it. The card read "Reason: budget. budget cap: �?�" with no plain sentence, and then 
+"What to do: run the case again". That advice is wrong, because a re-run with the same models is likely to stop at the 
+same point.
+- **After:** the card explains "This call was not sent: the run had already cost more than the per-run cost cap". Its 
+**What to do** points to the models' prices in `config/models.yaml` and the cap setting. Each failure kind can now 
+have its own action (`FAILURE_ACTION`); the others still say "Run the case again."
+- **Tests:** `test_budget_stop_card_explains_itself_and_does_not_just_say_run_again` and 
+`test_other_failures_still_say_run_again`. The test fake now passes the config's cost cap to the fake client, so the 
+cap can be tested through the web app.
+
+### D-2 A� "In v1" now reads as "Version 1" (home page, pasted-sheet page) �?" fixed by Claude Code
+- **Rule:** legible (shows). D-014 renamed the release "this release" so that "Version 1" means only the one-model 
+version.
+- **Before:** "In v1 a case also needs its own advocate and judge profiles �?�" on the home page and "In v1 a case 
+runs only from a full case folder" on the pasted-sheet page. A reader who had just chosen Version 2 could think the 
+limit applied to Version 1 only.
+- **After:** both say "In this release �?�".
+- **Test:** `test_no_ambiguous_v1_wording_and_honest_time_and_cost_on_home`.
+
+### D-3 A� The home page hid what a run costs and how long it takes �?" fixed by Claude Code
+- **Rule:** legible (admits); A7.4 feedback.
+- **Before:** "A run takes a few minutes on free models." Since D-017 this is untrue for Version 2, which uses five 
+paid models, and the page never mentioned cost or the cap.
+- **After:** "A run takes about 3�?"7 minutes. Version 1 runs on a free model; Version 2 uses five cheap paid models 
+and costs about half a cent per run. A run that costs more than $0.25 is stopped." The times and costs are those of 
+the four runs from 24 Dec in `docs/runs/`.
+- **Test:** same as D-2.
+
+### D-4 A� The compare page with no runs was an empty grid of dashes �?" fixed by OpenCode (T-17)
+- **Rule:** A7.4 (empty).
+- **Before:** on a fresh deployment, or after a redeploy, `/compare/TRB-JS-001` showed a table with "No Version 1 run 
+of this case yet" in one cell and "�?"" in every other, and no judge rows at all. It neither said what to do nor 
+linked to the run.
+- **After:** see T-17 below.
+
+### D-5 A� A running role gave no sign of time, so a slow call looked frozen (live page) �?" fixed by OpenCode (T-17)
+- **Rule:** A7.4 (slow: "live progress per role, never a blank page").
+- **Before:** a role showed only "running" for as long as its call lasted, up to 240 s (D-008). The page showed only 
+the total elapsed time, so a long call looked the same as a hung page.
+- **After:** see T-17 below.
+
+### D-6 A� History did not admit that it is lost on restart �?" fixed by Claude Code
+- **Rule:** legible (admits).
+- **Before:** after each Render redeploy the deployed history was empty, showing only "No runs yet.", with no hint 
+that earlier runs had existed or where their record is.
+- **After:** a note above the list, in both states: "Runs started on this server. The list is kept until the server 
+restarts or is redeployed; the evidence runs are saved for good in the repository under `docs/runs/`." "No runs yet." 
+stays, as A7.4 requires.
+- **Test:** `test_history_admits_it_is_lost_on_restart`.
+
+### D-7 A� A dropped live connection showed nothing (live page) �?" fixed by Claude Code
+- **Rule:** A7.4 (slow: never a blank page); legible (admits).
+- **Before:** `live.js` showed "Live updates were interrupted" only when the browser had given up (`readyState 
+CLOSED`). On a dropped connection the browser retries by itself (`CONNECTING`), so the note never appeared, and the 
+list froze silently.
+- **After:** the note appears on any error while the run is unfinished: "Live updates were interrupted; reconnecting. 
+The run continues on the server. If this stays, open the protocol once the run has ended." It is in the warning colour 
+and hides again when events arrive.
+- **Test:** `test_live_page_says_when_updates_are_interrupted` (checks the script; there is no browser in the tests).
+
+## Checked, not changed
+
+- **Information hierarchy (A7.2):** the protocol page follows the order exactly: status banner (red for FAILED), 
+version and role �+' model table, three rulings in equal columns (stacked under 860 px), arguments grouped Defence | 
+Prosecution, charge sheet collapsed, budget with three downloads, closing line. No tally anywhere (tests 
+`test_protocol_keeps_three_rulings_apart`, T-15 compare tests).
+- **Asks:** the version picker has no preselected choice (`required` radios), and the case page shows every role's 
+model for each version before the run.
+- **Wrong paths (A7.1):** each has its own error page with a red banner, the words "No run was started", and a way 
+back. Covered by tests: no key, run in progress (button disabled and a 409 page), no or unknown version, v2 with a 
+shared model, invalid pasted sheet, valid sheet without profiles.
+- **A failure looks like a failure:** failure cards are red-bordered, start with "FAILED �?" <role>", and take the 
+place of the missing output. A FAILED run's banner says "It produced no verdict", and the closing line becomes "Run 
+the case again". PARTIAL is amber, never green.
+- **Not changed (polish, no rule broken):** the nav link "Compare versions" points to TRB-JS-001, the only case. Times 
+in History are UTC, which the column heading says.
+
+timestamp=2026-12-25T12:20:59.202Z level=INFO run=d40a109b message=tracking 
+hash=ebf556fdc99a10df703d1fe683a3e8b298baaf89 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-25T12:20:59.758Z level=INFO run=d40a109b message=loop session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 
+step=1
+timestamp=2026-12-25T12:21:00.279Z level=INFO run=d40a109b message=tracking 
+hash=ebf556fdc99a10df703d1fe683a3e8b298baaf89 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-25T12:21:00.324Z level=INFO run=d40a109b message=process session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 
+messageID=msg_2ad25b6f10014g462GfGW4REjG
+timestamp=2026-12-25T12:21:00.327Z level=INFO run=d40a109b message=stream providerID=opencode modelID=big-pickle 
+session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 small=false agent=build mode=primary
+timestamp=2026-12-25T12:21:00.332Z level=INFO run=d40a109b message="llm runtime selected" llm.runtime=ai-sdk 
+llm.provider=opencode llm.model=big-pickle
+timestamp=2026-12-25T12:21:03.241Z level=INFO run=d40a109b message="resolved path" 
+arg="\"src\\tribunal\\web\\templates\\compare.html\"" 
+resolved="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\src\\tribunal\\web\\templates\\compare.html"
+timestamp=2026-12-25T12:21:03.242Z level=INFO run=d40a109b message=evaluated permission=bash pattern="Get-Content 
+-LiteralPath \"src\\tribunal\\web\\templates\\compare.html\" -Raw" action.permission=* action.action=allow 
+action.pattern=*
+timestamp=2026-12-25T12:21:03.278Z level=INFO run=d40a109b message="resolved path" 
+arg="\"src\\tribunal\\web\\templates\\live.html\"" 
+resolved="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\src\\tribunal\\web\\templates\\live.html"
+timestamp=2026-12-25T12:21:03.279Z level=INFO run=d40a109b message=evaluated permission=bash pattern="Get-Content 
+-LiteralPath \"src\\tribunal\\web\\templates\\live.html\" -Raw" action.permission=* action.action=allow 
+action.pattern=*
+timestamp=2026-12-25T12:21:03.379Z level=INFO run=d40a109b message="resolved path" 
+arg="\"src\\tribunal\\web\\static\\live.js\"" 
+resolved="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\src\\tribunal\\web\\static\\live.js"
+timestamp=2026-12-25T12:21:03.381Z level=INFO run=d40a109b message=evaluated permission=bash pattern="Get-Content 
+-LiteralPath \"src\\tribunal\\web\\static\\live.js\" -Raw" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-25T12:21:03.680Z level=INFO run=d40a109b message="resolved path" 
+arg="\"src\\tribunal\\web\\static\\style.css\"" 
+resolved="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\src\\tribunal\\web\\static\\style.css"
+timestamp=2026-12-25T12:21:03.683Z level=INFO run=d40a109b message=evaluated permission=bash pattern="Get-Content 
+-LiteralPath \"src\\tribunal\\web\\static\\style.css\" -Raw" action.permission=* action.action=allow action.pattern=*
+$ Get-Content -LiteralPath "src\tribunal\web\templates\compare.html" -Raw
+{% extends "base.html" %}
+{% block title %}Compare versions A� {{ case_id }} A� Tribunal{% endblock %}
+{% block content %}
+<h1>Compare versions A� {{ case_id }}</h1>
+<p class="note">The latest Version 1 run and the latest Version 2 run of this case, next to each other. Each judge's 
+verdict
+  is shown on its own. This page does not count, combine or score verdicts, within a run or across versions.</p>
+
+<div class="card table-wrap">
+<table class="compare">
+  <thead>
+    <tr><th></th>{% for c in columns %}<th data-version="{{ c.version }}">{{ c.label }}<span class="kind">{{ 
+c.full_label }}</span></th>{% endfor %}</tr>
+  </thead>
+  <tbody>
+    <tr><th>Run</th>{% for c in columns %}<td>{% if c.run %}<a href="/runs/{{ c.run.protocol.run_id }}">{{ 
+c.run.protocol.run_id }}</a>{% else %}<span class="empty">No {{ c.label }} run of this case yet.</span>{% endif 
+%}</td>{% endfor %}</tr>
+    <tr><th>Status</th>{% for c in columns %}<td>{% if c.run %}<span class="pill pill-{{ c.run.protocol.status | lower 
+}}">{{ c.run.protocol.status }}</span>{% else %}�?"{% endif %}</td>{% endfor %}</tr>
+    {% for j in judges %}
+    <tr class="judge-row" data-judge="{{ j.judge }}"><th>{{ j.name }} <span class="kind">{{ j.title }}</span></th>
+      {% for c in columns %}<td>
+        {% set ns = namespace(r=none) %}
+        {% if c.run %}{% for r in c.run.protocol.rulings %}{% if r.judge == j.judge %}{% set ns.r = r %}{% endif %}{% 
+endfor %}{% endif %}
+        {% if ns.r and ns.r.ruling %}<span class="verdict">{{ ns.r.ruling.verdict }}</span><span class="model">{{ 
+ns.r.model }}</span>
+        {% elif ns.r %}<span class="failure-title">FAILED</span> <span class="note">{{ (ns.r.failure.kind if 
+ns.r.failure else "no output") | replace("_", " ") }}</span>
+        {% else %}�?"{% endif %}
+      </td>{% endfor %}
+    </tr>
+    {% endfor %}
+    <tr><th>Models by role</th>{% for c in columns %}<td>{% if c.run and c.run.protocol.models %}
+      <ul class="version-models">{% for role, model in c.run.protocol.models.items() %}<li>{{ role }}: <span 
+class="model">{{ model }}</span></li>{% endfor %}</ul>
+      <span class="note">{{ c.run.budget.models_used | length }} distinct model(s) called</span>{% else %}�?"{% endif 
+%}</td>{% endfor %}</tr>
+    <tr><th>Calls</th>{% for c in columns %}<td>{{ c.run.budget.totals.calls if c.run else "�?"" }}</td>{% endfor 
+%}</tr>
+    <tr><th>Tokens</th>{% for c in columns %}<td>{% if c.run %}{% set t = c.run.budget.totals %}{{ t.prompt_tokens }} 
++ {{ t.completion_tokens }} = {{ t.total_tokens }}{% else %}�?"{% endif %}</td>{% endfor %}</tr>
+    <tr><th>Cost</th>{% for c in columns %}<td>{% if c.run %}${{ "%.6f" | format(c.run.budget.totals.cost_usd) }}{% 
+else %}�?"{% endif %}</td>{% endfor %}</tr>
+    <tr><th>Time</th>{% for c in columns %}<td>{% if c.run %}{% set t = c.run.budget.totals %}{{ "%.1f" | 
+format(t.latency_ms / 1000) }} s model{% if t.wall_time_ms is not none %} A� {{ "%.1f" | format(t.wall_time_ms / 1000) 
+}} s wall{% endif %}{% else %}�?"{% endif %}</td>{% endfor %}</tr>
+  </tbody>
+</table>
+</div>
+<p class="note">Read each run's protocol for the reasons behind every ruling. The judgment is yours.</p>
+{% endblock %}
+
+$ Get-Content -LiteralPath "src\tribunal\web\templates\live.html" -Raw
+{% extends "base.html" %}
+{% block title %}Running {{ case_id }} A� Tribunal{% endblock %}
+{% block content %}
+<h1>Running {{ case_id }}</h1>
+<p class="note">Run <code>{{ run_id }}</code> A� {{ version }} A� Elapsed <span id="elapsed">0:00</span> A� <span 
+id="run-state">running</span></p>
+
+<ol class="card progress" id="progress" data-run="{{ run_id }}" data-started="{{ started }}">
+  {% for r in roles %}
+  <li class="role-row" id="role-{{ r.id }}" data-status="waiting">
+    <span class="dot" aria-hidden="true"></span>
+    <span class="who"><strong>{{ r.name }}</strong> <span class="kind">{{ r.kind }} A� {{ r.detail }}</span></span>
+    <span class="status">waiting</span>
+    <span class="reason"></span>
+  </li>
+  {% endfor %}
+</ol>
+<p class="note">Advocates argue one at a time; the three judges then rule in parallel, each alone. When the run ends 
+the protocol opens.</p>
+<p id="fallback" class="note warn-text" role="status" hidden>Live updates were interrupted; reconnecting. The run 
+continues
+  on the server. If this stays, <a href="/runs/{{ run_id }}">open the protocol</a> once the run has ended.</p>
+{% endblock %}
+{% block scripts %}<script src="/static/live.js"></script>{% endblock %}
+
+$ Get-Content -LiteralPath "src\tribunal\web\static\live.js" -Raw
+// Live progress for one run via Server-Sent Events (spec A7.1 step 3).
+(function () {
+  const list = document.getElementById("progress");
+  if (!list) return;
+  const runId = list.dataset.run;
+  const started = Number(list.dataset.started);
+  const elapsed = document.getElementById("elapsed");
+  const state = document.getElementById("run-state");
+  let finished = false;
+
+  function tick() {
+    const s = Math.max(0, Math.floor((Date.now() - started) / 1000));
+    elapsed.textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+  }
+  const timer = setInterval(tick, 1000);
+  tick();
+
+  function setRole(id, status, reason) {
+    const row = document.getElementById("role-" + id);
+    if (!row) return;
+    row.dataset.status = status;
+    row.querySelector(".status").textContent = status;
+    row.querySelector(".reason").textContent = reason || "";
+  }
+
+  const source = new EventSource("/runs/" + encodeURIComponent(runId) + "/events");
+  const fallback = document.getElementById("fallback");
+  source.onopen = function () { fallback.hidden = true; };
+  source.onmessage = function (msg) {
+    fallback.hidden = true;
+    const ev = JSON.parse(msg.data);
+    if (ev.type === "role") setRole(ev.role, ev.status, ev.reason);
+    if (ev.type === "done") {
+      finished = true;
+      source.close();
+      clearInterval(timer);
+      state.textContent = "ended: " + ev.status;
+      state.className = "state-" + String(ev.status).toLowerCase();
+      setTimeout(function () { window.location.href = "/runs/" + encodeURIComponent(runId); }, 900);
+    }
+  };
+  // The browser retries a dropped connection by itself (readyState CONNECTING); say so instead of looking frozen.
+  source.onerror = function () {
+    if (!finished) fallback.hidden = false;
+  };
+})();
+
+$ Get-Content -LiteralPath "src\tribunal\web\static\style.css" -Raw
+:root {
+  --ink: #1d1d1f;
+  --muted: #5f6368;
+  --line: #dcdcdc;
+  --paper: #faf8f4;
+  --card: #ffffff;
+  --accent: #2f4a6d;
+  --ok: #1e6b3a;
+  --ok-bg: #e6f4ea;
+  --warn: #8a5a00;
+  --warn-bg: #fff4d6;
+  --fail: #b00020;
+  --fail-bg: #fde7ea;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; color: var(--ink); background: var(--paper);
+  font: 16px/1.55 Georgia, "Times New Roman", serif;
+}
+main { max-width: 1200px; margin: 0 auto; padding: 1rem 1.25rem 3rem; }
+h1, h2, h3, .brand, nav, button, .button, .banner, .note, table, .pill, .kind, .status, .model, label, select {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+h1 { font-size: 1.8rem; margin: 1rem 0 .25rem; }
+h2 { font-size: 1.25rem; margin: 2rem 0 .75rem; }
+h3 { font-size: 1.05rem; margin: 0 0 .25rem; }
+a { color: var(--accent); }
+code { font-size: .9em; }
+
+header.site { display: flex; justify-content: space-between; align-items: center;
+  padding: .75rem 1.25rem; background: var(--ink); }
+header.site a { color: #fff; text-decoration: none; }
+.brand { font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+nav a { margin-left: 1.25rem; }
+footer.site { text-align: center; color: var(--muted); font-size: .85rem; padding: 2rem 1rem; }
+
+.hero { text-align: center; padding: 2rem 0 1rem; }
+.hero h1 { font-size: 2.4rem; }
+.tagline { font-size: 1.2rem; color: var(--muted); }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.25rem; margin: 
+1rem 0; }
+.note { color: var(--muted); font-size: .9rem; }
+.doc { white-space: pre-wrap; font-size: .95rem; }
+details > summary { cursor: pointer; font-family: system-ui, sans-serif; font-weight: 600; }
+details[open] > summary { margin-bottom: .5rem; }
+
+button, .button {
+  display: inline-block; border: 0; border-radius: 6px; padding: .6rem 1.2rem; font-size: 1rem;
+  background: var(--accent); color: #fff; cursor: pointer; text-decoration: none;
+}
+.button.secondary { background: #e9edf3; color: var(--accent); }
+button:disabled { background: #9aa3ad; cursor: not-allowed; }
+.run-form { display: grid; gap: .5rem; max-width: 520px; margin: 1rem auto; }
+.run-form.inline { display: flex; align-items: center; gap: 1rem; max-width: none; margin: 1rem 0; }
+.run-form select { padding: .5rem; font-size: 1rem; }
+.paste-form textarea { width: 100%; box-sizing: border-box; font: .9rem/1.4 monospace; padding: .5rem; }
+.pasted { white-space: pre-wrap; font-size: .85rem; }
+.actions { display: flex; gap: .75rem; justify-content: flex-end; flex-wrap: wrap; }
+
+.banner { padding: .8rem 1.25rem; border-radius: 6px; margin: 1rem 0; border: 2px solid transparent; }
+.banner-complete { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); }
+.banner-partial { background: var(--warn-bg); color: var(--warn); border-color: var(--warn); }
+.banner-failed { background: var(--fail); color: #fff; border-color: var(--fail); }
+header.site + .banner { margin: 0; border-radius: 0; }
+.status-banner { font-size: 1.1rem; }
+.error-text { display: block; font-size: .9rem; margin-top: .25rem; opacity: .95; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.roles { list-style: none; padding: 0; margin: 0; }
+.roles li { padding: .5rem 0; border-bottom: 1px solid var(--line); }
+.roles li:last-child { border-bottom: 0; }
+.side { font: 600 .75rem system-ui, sans-serif; text-transform: uppercase; padding: .1rem .4rem; border-radius: 4px; }
+.side-defence { background: #e3ecf7; color: #234; }
+.side-prosecution { background: #f6e6e0; color: #522; }
+.model { display: block; color: var(--muted); font-size: .8rem; margin-top: .25rem; }
+
+/* Live progress */
+.progress { list-style: none; padding: .5rem 1rem; }
+.role-row { display: grid; grid-template-columns: 1rem 1fr auto; gap: .25rem .75rem; align-items: center;
+  padding: .6rem 0; border-bottom: 1px solid var(--line); }
+.role-row:last-child { border-bottom: 0; }
+.role-row .dot { width: .8rem; height: .8rem; border-radius: 50%; background: #c9c9c9; }
+.role-row .kind { color: var(--muted); font-size: .85rem; }
+.role-row .status { font-weight: 600; font-size: .9rem; }
+.role-row .reason { grid-column: 2 / 4; color: var(--fail); font-size: .85rem; }
+.role-row .reason:empty { display: none; }
+.role-row[data-status="running"] .dot { background: var(--accent); animation: pulse 1s infinite; }
+.role-row[data-status="done"] .dot { background: var(--ok); }
+.role-row[data-status="done"] .status { color: var(--ok); }
+.role-row[data-status="failed"] .dot { background: var(--fail); }
+.role-row[data-status="failed"] .status { color: var(--fail); }
+@keyframes pulse { 50% { opacity: .3; } }
+.state-complete { color: var(--ok); font-weight: 700; }
+.state-partial { color: var(--warn); font-weight: 700; }
+.state-failed { color: var(--fail); font-weight: 700; }
+
+/* Protocol: three equal columns, same size, same order; stacked on mobile */
+.rulings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; align-items: stretch; }
+.ruling { margin: 0; display: flex; flex-direction: column; }
+.ruling .model, .argument .model { margin-top: auto; padding-top: .5rem; }
+.subtitle { color: var(--muted); margin: 0 0 .75rem; font-style: italic; }
+.verdict { font: 700 1.2rem system-ui, sans-serif; letter-spacing: .04em; margin: .25rem 0 .75rem;
+  padding: .4rem .6rem; border: 2px solid var(--ink); border-radius: 4px; text-align: center; }
+.facts { display: block; color: var(--muted); font-size: .88rem; }
+.sides { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.side-head { text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-size: .9rem; }
+.argument { display: flex; flex-direction: column; }
+blockquote { margin: .75rem 0; padding-left: .9rem; border-left: 3px solid var(--line); font-style: italic; }
+
+.failure-card { background: var(--fail-bg); border: 2px solid var(--fail); border-radius: 6px; padding: .75rem 1rem; }
+.failure-title { color: var(--fail); font: 700 1rem system-ui, sans-serif; margin: 0 0 .5rem; }
+.errors { font-size: .85rem; }
+
+.budget dl { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1rem; margin: 0 0 1rem; }
+.budget dt { font: 600 .9rem system-ui, sans-serif; color: var(--muted); }
+.budget dd { margin: 0; }
+.downloads { display: flex; gap: .75rem; flex-wrap: wrap; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .85rem; }
+th, td { text-align: left; padding: .4rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr.outcome-error td, tr.outcome-invalid_format td { color: var(--fail); }
+.pill { font-size: .75rem; font-weight: 700; padding: .1rem .5rem; border-radius: 10px; }
+.pill-complete { background: var(--ok-bg); color: var(--ok); }
+.pill-partial { background: var(--warn-bg); color: var(--warn); }
+.pill-failed { background: var(--fail); color: #fff; }
+.pill-running { background: #e9edf3; color: var(--accent); }
+.closing { text-align: center; font-size: 1.2rem; font-style: italic; margin: 2.5rem 0 1rem; }
+.empty { text-align: center; color: var(--muted); }
+
+@media (max-width: 860px) {
+  .rulings, .sides, .grid-2 { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 1.9rem; }
+  .run-form.inline { flex-direction: column; align-items: stretch; }
+}
+/* versions (spec v0.4) */
+fieldset.versions { border: 1px solid var(--line); border-radius: 6px; padding: .5rem 1rem; margin: 0 0 .75rem; }
+fieldset.versions legend { font-weight: 600; padding: 0 .25rem; }
+.version-option { display: flex; gap: .6rem; align-items: flex-start; padding: .4rem 0; cursor: pointer; }
+.version-option input { margin-top: .3rem; }
+.version-disabled { opacity: .7; cursor: not-allowed; }
+.version-models { margin: .25rem 0 0; padding-left: 1.1rem; font-size: .85rem; }
+.version-models .model { display: inline; }
+.run-version .version-line { margin: 0 0 .5rem; }
+table.models td, table.compare td, table.compare th { vertical-align: top; }
+table.compare .verdict { display: block; font-weight: 700; }
+.warn-text { color: var(--warn); font-weight: 600; }
+
+timestamp=2026-12-25T12:21:05.798Z level=INFO run=d40a109b message=tracking 
+hash=e1d3b1f80387e4feb19f2973e13d4221d8cf5536 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-25T12:21:06.490Z level=INFO run=d40a109b message=loop session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 
+step=2
+timestamp=2026-12-25T12:21:07.067Z level=INFO run=d40a109b message=tracking 
+hash=e1d3b1f80387e4feb19f2973e13d4221d8cf5536 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-25T12:21:07.111Z level=INFO run=d40a109b message=process session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 
+messageID=msg_2ad25d13d001wsJLl2iispY3iN
+timestamp=2026-12-25T12:21:07.113Z level=INFO run=d40a109b message=stream providerID=opencode modelID=big-pickle 
+session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 small=false agent=build mode=primary
+timestamp=2026-12-25T12:21:07.118Z level=INFO run=d40a109b message="llm runtime selected" llm.runtime=ai-sdk 
+llm.provider=opencode llm.model=big-pickle
+timestamp=2026-12-25T12:21:12.260Z level=INFO run=d40a109b message="resolved path" 
+arg="\"src\\tribunal\\web\\app.py\"" 
+resolved="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\src\\tribunal\\web\\app.py"
+timestamp=2026-12-25T12:21:12.261Z level=INFO run=d40a109b message=evaluated permission=bash pattern="Get-Content 
+-LiteralPath \"src\\tribunal\\web\\app.py\" -Raw" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-25T12:21:12.261Z level=INFO run=d40a109b message=evaluated permission=bash pattern="Select-Object 
+-First 220" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-25T12:21:12.293Z level=INFO run=d40a109b message="resolved path" arg="\"tests\\test_web.py\"" 
+resolved="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\tests\\test_web.py"
+timestamp=2026-12-25T12:21:12.294Z level=INFO run=d40a109b message=evaluated permission=bash pattern="Get-Content 
+-LiteralPath \"tests\\test_web.py\" -Raw" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-25T12:21:12.319Z level=INFO run=d40a109b message="resolved path" arg="\"tests\\fakes.py\"" 
+resolved="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\tests\\fakes.py"
+timestamp=2026-12-25T12:21:12.320Z level=INFO run=d40a109b message=evaluated permission=bash pattern="Get-Content 
+-LiteralPath \"tests\\fakes.py\" -Raw" action.permission=* action.action=allow action.pattern=*
+$ Get-Content -LiteralPath "tests\test_web.py" -Raw
+import json
+import re
+import threading
+import time
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+
+from tests.fakes import FakeModelClient, app_client_factory, default_responder, fake_config
+from tests.samples import NEW_SHEET, V2_TEST_MODELS, judge_output, models_yaml
+from tribunal.model_client import ModelsConfig
+from tribunal.web.app import create_app
+
+CASE = "TRB-JS-001"
+COMBINING = re.compile(r"majority|tally|unanim|consensus|combined verdict|overall verdict|score|"
+                       r"\b[0-3] of 3\b|[0-3]\s*[-�?"]\s*[0-3] (split|ruling|decision)", re.IGNORECASE)
+
+
+def write_config(tmp_path: Path, text: str | None = None) -> Path:
+    path = tmp_path / "config" / "models.yaml"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text if text is not None else models_yaml(), encoding="utf-8")
+    return path
+
+
+def make(tmp_path: Path, responder=default_responder, key=True, config_text: str | None = None):
+    app = create_app(client_factory=app_client_factory(responder), runs_base=tmp_path,
+                     key_check=lambda: key, config_path=write_config(tmp_path, config_text))
+    return app, TestClient(app)
+
+
+def wait_done(app, run_id: str, timeout: float = 10.0):
+    live = app.state.manager.get(run_id)
+    end = time.time() + timeout
+    while not live.done and time.time() < end:
+        time.sleep(0.02)
+    assert live.done
+
+
+def start_run(app, client, version: str = "v1-single") -> str:
+    resp = client.post("/run", data={"case_id": CASE, "version": version}, follow_redirects=False)
+    assert resp.status_code == 303, resp.text
+    match = re.match(r"^/runs/(run-[^/]+)/live$", resp.headers["location"])
+    assert match
+    return match.group(1)
+
+
+def visible_text(html: str) -> str:
+    html = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", html, flags=re.DOTALL)
+    return re.sub(r"<[^>]+>", " ", html)
+
+
+def test_home(tmp_path):
+    _, client = make(tmp_path)
+    html = client.get("/").text
+    assert "Four advocates argue. Three judges rule alone. You decide." in html
+    assert f'<option value="{CASE}" selected>' in html
+    assert "Run tribunal" in html and "disabled" not in html.split("Run tribunal")[0].split("<button")[-1]
+
+
+def test_case_view_shows_everything_sent(tmp_path):
+    _, client = make(tmp_path)
+    html = client.get(f"/case/{CASE}").text
+    for name in ("Jon Snow", "Tyrion Lannister", "Daenerys Targaryen", "Grey Worm", "Judge A", "Judge B",
+                 "Judge C", "Duty and Right", "Harm and Liberty", "Power and Responsibility"):
+        assert name in html
+    assert "Agreed factual record" in html and "What counts as evidence" in html
+
+
+def test_unknown_case(tmp_path):
+    _, client = make(tmp_path)
+    assert client.get("/case/NOPE-1").status_code == 404
+
+
+def test_no_key_error_page_and_no_run(tmp_path):
+    _, client = make(tmp_path, key=False)
+    home = client.get("/").text
+    assert "No API key configured" in home
+    resp = client.post("/run", data={"case_id": CASE, "version": "v1-single"}, follow_redirects=False)
+    assert resp.status_code == 503 and "No API key configured" in resp.text
+    assert not any(p.name.startswith("run-") for p in tmp_path.iterdir())
+
+
+def test_complete_run_flow(tmp_path):
+    app, client = make(tmp_path)
+    run_id = start_run(app, client)
+    live_html = client.get(f"/runs/{run_id}/live").text
+    assert live_html.count('class="role-row"') == 7 and "/static/live.js" in live_html
+    wait_done(app, run_id)
+
+    stream = client.get(f"/runs/{run_id}/events").text
+    events = [json.loads(line[6:]) for line in stream.splitlines() if line.startswith("data: ")]
+    roles_done = {e["role"] for e in events if e["type"] == "role" and e["status"] == "done"}
+    assert len(roles_done) == 7 and events[-1]["type"] == "done" and events[-1]["status"] == "COMPLETE"
+
+    html = client.get(f"/runs/{run_id}").text
+    assert "banner-complete" in html
+    assert html.count('class="card ruling"') == 3
+    assert html.count('class="verdict"') == 3
+    order = [html.index(f'data-judge="{j}"') for j in ("judge_a", "judge_b", "judge_c")]
+    assert order == sorted(order)
+    assert html.index("Defence") < html.index("Prosecution")
+    assert "The judges have ruled. The judgment is yours." in html
+    assert not COMBINING.search(visible_text(html))
+    for name in ("protocol.md", "budget.json"):
+        assert f"/runs/{run_id}/{name}" in html
+        assert client.get(f"/runs/{run_id}/{name}").status_code == 200
+
+
+def test_failed_run_is_shown_as_failure(tmp_path):
+    app, client = make(tmp_path, responder=lambda r, m, n: "no json here")
+    run_id = start_run(app, client)
+    wait_done(app, run_id)
+    html = client.get(f"/runs/{run_id}").text
+    assert "banner-failed" in html and "It produced no verdict" in html
+    assert 'class="verdict"' not in html
+    assert html.count('class="failure-card"') == 7  # 4 advocates + 3 judges not run
+    assert "The judges have ruled" not in html
+    text = visible_text(html).replace("JUSTIFIED or NOT JUSTIFIED", "")
+    assert "JUSTIFIED" not in text
+
+
+def test_partial_run_shows_failure_card_in_place(tmp_path):
+    def responder(role, messages, n):
+        return json.dumps(judge_output(verdict="BOTH")) if role == "judge_b" else default_responder(role, messages, n)
+
+    app, client = make(tmp_path, responder=responder)
+    run_id = start_run(app, client)
+    wait_done(app, run_id)
+    html = client.get(f"/runs/{run_id}").text
+    assert "banner-partial" in html
+    assert html.count('class="verdict"') == 2 and html.count('class="failure-card"') == 1
+    b = html.split('data-judge="judge_b"')[1].split("</article>")[0]
+    assert "FAILED �?" Judge B" in b and "invalid format" in b
+
+
+def test_second_run_is_refused_while_running(tmp_path):
+    gate = threading.Event()
+
+    def slow(role, messages, n):
+        gate.wait(5)
+        return default_responder(role, messages, n)
+
+    app, client = make(tmp_path, responder=slow)
+    run_id = start_run(app, client)
+    assert "disabled" in client.get("/").text.split("Run tribunal")[0].split("<button")[-1]
+    second = client.post("/run", data={"case_id": CASE, "version": "v1-single"}, follow_redirects=False)
+    assert second.status_code == 409 and "already in progress" in second.text
+    assert client.get(f"/runs/{run_id}", follow_redirects=False).status_code == 303
+    gate.set()
+    wait_done(app, run_id)
+    assert len([p for p in tmp_path.iterdir() if p.name.startswith("run-")]) == 1
+
+
+def test_history(tmp_path):
+    app, client = make(tmp_path)
+    assert "No runs yet." in client.get("/history").text
+    run_id = start_run(app, client)
+    wait_done(app, run_id)
+    html = client.get("/history").text
+    assert run_id in html and "COMPLETE" in html and "$" in html
+
+
+@pytest.mark.parametrize("path", ["/runs/nope", "/runs/../../etc/live", "/runs/run-20261221-000000-X/secret.txt",
+                                  "/runs/run-20261221-000000-X/protocol.md"])
+def test_bad_paths_are_404(tmp_path, path):
+    _, client = make(tmp_path)
+    assert client.get(path).status_code == 404
+
+
+def test_module_app_starts_without_key(monkeypatch):
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    import tribunal.web.app as web
+    monkeypatch.setattr(web, "load_dotenv", lambda *a, **k: None)
+    app = web.create_app()
+    client = TestClient(app)
+    assert client.get("/healthz").json()["api_key_configured"] is False
+    assert "No API key configured" in client.get("/").text
+
+
+# --- pasted charge sheets (spec A3): checked, never run -------------------------------------------
+
+
+def make_no_model(tmp_path: Path):
+    """App whose fake client factory fails the test if any model client is ever built."""
+    built = []
+
+    def factory(d):
+        built.append(d)
+        return FakeModelClient(d)
+
+    app = create_app(client_factory=lambda d, cfg: factory(d), runs_base=tmp_path, key_check=lambda: True)
+    return app, TestClient(app), built
+
+
+def assert_no_run(app, tmp_path: Path, built: list):
+    assert app.state.manager.active is None and not app.state.manager.recent
+    assert built == []
+    assert not any(p.name.startswith("run-") for p in tmp_path.iterdir())
+
+
+def test_home_has_paste_form(tmp_path):
+    _, client = make(tmp_path)
+    html = client.get("/").text
+    assert 'action="/charge-sheet"' in html and 'name="charge_sheet"' in html
+
+
+def test_invalid_charge_sheet_lists_problems_and_starts_no_run(tmp_path):
+    app, client, built = make_no_model(tmp_path)
+    resp = client.post("/charge-sheet", data={"charge_sheet": "Jon did a bad thing. Was he right?"})
+    assert resp.status_code == 400
+    text = visible_text(resp.text)
+    assert "Charge sheet is invalid" in text and "No run was started" in text
+    for label in ("Case ID: missing", "Question: missing", "Allowed verdicts: missing",
+                  "Agreed facts: missing", "Open questions: missing"):
+        assert label in text
+    assert "Profiles needed" not in text
+    assert_no_run(app, tmp_path, built)
+
+
+def test_empty_charge_sheet_is_refused(tmp_path):
+    app, client, built = make_no_model(tmp_path)
+    resp = client.post("/charge-sheet", data={"charge_sheet": ""})
+    assert resp.status_code == 400 and "the charge sheet is empty" in resp.text
+    assert_no_run(app, tmp_path, built)
+
+
+def test_valid_charge_sheet_without_profiles_says_profiles_needed(tmp_path):
+    app, client, built = make_no_model(tmp_path)
+    resp = client.post("/charge-sheet", data={"charge_sheet": NEW_SHEET})
+    assert resp.status_code == 422
+    text = visible_text(resp.text)
+    assert "Profiles needed for this case" in text and "No run was started" in text
+    assert "TRB-XY-002" in text and "case/TRB-XY-002/" in text
+    assert "four advocate profiles" in text and "three judge profiles" in text
+    assert "already exists" not in text
+    # never anything that looks like a run or a verdict
+    for word in ("COMPLETE", "PARTIAL", "/runs/", "Verdict", "The judges have ruled"):
+        assert word not in resp.text
+    assert not COMBINING.search(text)
+    assert_no_run(app, tmp_path, built)
+
+
+def test_pasted_official_sheet_is_not_run_from_paste(tmp_path):
+    app, client, built = make_no_model(tmp_path)
+    sheet = (Path(__file__).resolve().parents[1] / "case" / CASE / "charge_sheet.md").read_text(encoding="utf-8")
+    resp = client.post("/charge-sheet", data={"charge_sheet": sheet})
+    assert resp.status_code == 422
+    text = visible_text(resp.text)
+    assert "Profiles needed" in text and "already exists" in text and "pick it on the home page" in text
+    assert_no_run(app, tmp_path, built)
+
+
+def test_pasted_text_is_escaped(tmp_path):
+    _, client, _ = make_no_model(tmp_path)
+    resp = client.post("/charge-sheet", data={"charge_sheet": "<script>alert(1)</script>"})
+    assert resp.status_code == 400
+    assert "<script>alert(1)</script>" not in resp.text and "&lt;script&gt;" in resp.text
+
+
+def test_paste_works_without_key_and_still_starts_no_run(tmp_path):
+    app = create_app(client_factory=lambda d, cfg: pytest.fail("no model client may be built"), runs_base=tmp_path,
+                     key_check=lambda: False)
+    resp = TestClient(app).post("/charge-sheet", data={"charge_sheet": NEW_SHEET})
+    assert resp.status_code == 422 and "Profiles needed for this case" in resp.text
+    assert app.state.manager.active is None and list(tmp_path.iterdir()) == []
+
+
+
+# --- call-log download (spec A6, A9) ---------------------------------------------------------------
+
+SECRET = "[REDACTED]"
+
+
+def test_calls_jsonl_download_lets_isolation_be_checked(tmp_path, monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", SECRET)
+    app, client = make(tmp_path)
+    run_id = start_run(app, client)
+    wait_done(app, run_id)
+    html = client.get(f"/runs/{run_id}").text
+    assert f'href="/runs/{run_id}/calls.jsonl"' in html and "Download calls.jsonl" in html
+
+    resp = client.get(f"/runs/{run_id}/calls.jsonl")
+    assert resp.status_code == 200 and resp.headers["content-type"].startswith("application/x-ndjson")
+    assert f'filename="{run_id}-calls.jsonl"' in resp.headers["content-disposition"]
+    calls = [json.loads(line) for line in resp.text.splitlines()]
+    budget = client.get(f"/runs/{run_id}/budget.json").json()
+    assert len(calls) == len(budget["calls"]) == 7
+    assert SECRET not in resp.text and "authorization" not in resp.text.lower()
+    # isolation can be checked from the download: no judge request holds another judge's output
+    for c in calls:
+        sent = json.dumps(c["request"]["messages"])
+        if c["role"].startswith("judge"):
+            others = {"judge_a", "judge_b", "judge_c"} - {c["role"]}
+            assert not any(f"[[OUTPUT-OF-{o}]]" in sent for o in others)
+
+
+def test_calls_jsonl_download_never_contains_key_or_authorization(tmp_path, monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", SECRET)
+    app, client = make(tmp_path)
+    run_id = start_run(app, client)
+    wait_done(app, run_id)
+    with (tmp_path / run_id / "calls.jsonl").open("a", encoding="utf-8") as fh:  # simulate a leaky log line
+        fh.write(json.dumps({"role": "judge_a", "request": {"headers": {"Authorization": f"Bearer {SECRET}"}},
+                             "raw_response": {"error": {"message": f"invalid key {SECRET}"}}}) + "\n")
+    text = client.get(f"/runs/{run_id}/calls.jsonl").text
+    assert SECRET not in text and "Bearer" not in text and "[REDACTED]" in text
+
+
+def test_no_calls_link_when_run_has_no_call_log(tmp_path):
+    app, client = make(tmp_path)
+    run_id = start_run(app, client)
+    wait_done(app, run_id)
+    (tmp_path / run_id / "calls.jsonl").unlink()
+    assert "calls.jsonl" not in client.get(f"/runs/{run_id}").text
+    assert client.get(f"/runs/{run_id}/calls.jsonl").status_code == 404
+
+
+def test_healthz_reports_deployed_commit_and_never_the_key(tmp_path, monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "[REDACTED]-IS-A-TEST-SECRET")
+    monkeypatch.setenv("RENDER_GIT_COMMIT", "dad2eab0123456789abcdef0123456789abcdef0")
+    _, client = make(tmp_path)
+    resp = client.get("/healthz")
+    assert resp.json()["commit"] == "dad2eab" and "sk-or" not in resp.text
+    monkeypatch.delenv("RENDER_GIT_COMMIT")
+    assert client.get("/healthz").json()["commit"] is None
+
+
+# --- two versions (spec v0.4 A5, A7; D-014) --------------------------------------------------------
+
+def test_case_page_asks_for_a_version_and_preselects_none(tmp_path):
+    _, client = make(tmp_path)
+    html = client.get(f"/case/{CASE}").text
+    radios = re.findall(r'<input type="radio" name="version" value="([^"]+)"([^>]*)>', html)
+    assert [v for v, _ in radios] == ["v1-single", "v2-seven"]
+    assert all("checked" not in attrs and "required" in attrs and "disabled" not in attrs for _, attrs in radios)
+    text = visible_text(html)
+    assert "Version 1" in text and "One model plays all seven roles." in text
+    assert "Version 2" in text and "Seven different models, one per role." in text
+    for model in V2_TEST_MODELS.values():
+        assert model in html
+    assert html.index('name="version"') < html.index("Run tribunal")
+
+
+def test_home_run_form_also_asks_for_a_version(tmp_path):
+    _, client = make(tmp_path)
+    html = client.get("/").text
+    form = html.split('action="/run"')[1].split("</form>")[0]
+    assert 'value="v1-single"' in form and 'value="v2-seven"' in form
+
+
+@pytest.mark.parametrize("data", [{"case_id": CASE}, {"case_id": CASE, "version": "split"},
+                                  {"case_id": CASE, "version": "v3"}])
+def test_run_without_a_valid_version_is_refused(tmp_path, data):
+    app, client, built = make_no_model(tmp_path)
+    resp = client.post("/run", data=data, follow_redirects=False)
+    assert resp.status_code == 400 and "Choose a version" in resp.text and "No run was started" in resp.text
+    assert_no_run(app, tmp_path, built)
+
+
+def test_v2_with_a_shared_model_starts_no_run(tmp_path):
+    built = []
+    shared = dict(V2_TEST_MODELS, judge_b="fake/alpha:free")  # Jon Snow and Judge B share a model
+    app = create_app(client_factory=lambda d, cfg: built.append(d), runs_base=tmp_path, key_check=lambda: True,
+                     config_path=write_config(tmp_path, models_yaml(v2=shared)))
+    client = TestClient(app)
+    resp = client.post("/run", data={"case_id": CASE, "version": "v2-seven"}, follow_redirects=False)
+    assert resp.status_code == 400
+    text = visible_text(resp.text)
+    assert "This version cannot run" in text and "jon_snow and judge_b share fake/alpha:free" in text
+    assert "No run was started" in text
+    assert_no_run(app, tmp_path, built)
+    # the case page shows Version 2 as not runnable, and Version 1 still works
+    html = client.get(f"/case/{CASE}").text
+    assert re.search(r'value="v2-seven"[^>]*disabled', html) and "Cannot run:" in html
+    assert not re.search(r'value="v1-single"[^>]*disabled', html)
+
+
+def _run_and_open(app, client, version):
+    run_id = start_run(app, client, version)
+    wait_done(app, run_id)
+    return run_id, client.get(f"/runs/{run_id}").text
+
+
+def test_v1_run_uses_one_model_everywhere_and_says_so(tmp_path):
+    app, client = make(tmp_path)
+    run_id, html = _run_and_open(app, client, "v1-single")
+    protocol = client.get(f"/runs/{run_id}/protocol.json").json()
+    budget = client.get(f"/runs/{run_id}/budget.json").json()
+    md = client.get(f"/runs/{run_id}/protocol.md").text
+    calls = [json.loads(line) for line in client.get(f"/runs/{run_id}/calls.jsonl").text.splitlines()]
+    assert protocol["status"] == "COMPLETE" and protocol["version"] == budget["version"] == "v1-single"
+    assert set(protocol["models"].values()) == {"fake/single:free"} and budget["models"] == protocol["models"]
+    assert {c["model"] for c in calls} == {"fake/single:free"}
+    assert "Version: Version 1 (v1-single" in md and "| Jon Snow | fake/single:free |" in md
+    assert 'data-version="v1-single"' in html and "Version 1 (v1-single" in visible_text(html)
+    assert html.count('<tr data-role="') == 7
+
+
+def test_v2_run_uses_seven_distinct_models_role_by_role(tmp_path):
+    app, client = make(tmp_path)
+    run_id, html = _run_and_open(app, client, "v2-seven")
+    protocol = client.get(f"/runs/{run_id}/protocol.json").json()
+    budget = client.get(f"/runs/{run_id}/budget.json").json()
+    md = client.get(f"/runs/{run_id}/protocol.md").text
+    calls = [json.loads(line) for line in client.get(f"/runs/{run_id}/calls.jsonl").text.splitlines()]
+    assert protocol["status"] == "COMPLETE" and protocol["version"] == budget["version"] == "v2-seven"
+    assert protocol["models"] == budget["models"] == V2_TEST_MODELS
+    assert len(set(protocol["models"].values())) == 7 and len(budget["models_used"]) == 7
+    for c in calls:  # every call went to its own role's model
+        assert c["model"] == V2_TEST_MODELS[c["role"]]
+    for rec in protocol["arguments"]:
+        assert rec["model"] == V2_TEST_MODELS[rec["advocate"]]
+    for rec in protocol["rulings"]:
+        assert rec["model"] == V2_TEST_MODELS[rec["judge"]]
+    assert "Version: Version 2 (v2-seven" in md
+    for model in V2_TEST_MODELS.values():
+        assert f"| {model} |" in md
+    for role, model in V2_TEST_MODELS.items():
+        assert re.search(rf'<tr data-role="{role}">.*?{re.escape(model)}', html, re.DOTALL)
+    # the three rulings stay side by side and uncombined in both versions
+    assert html.count('class="card ruling"') == 3 and not COMBINING.search(visible_text(html))
+
+
+def test_history_labels_each_run_with_its_version(tmp_path):
+    app, client = make(tmp_path)
+    v1_id, _ = _run_and_open(app, client, "v1-single")
+    time.sleep(1.1)  # run IDs are per second
+    v2_id, _ = _run_and_open(app, client, "v2-seven")
+    html = client.get("/history").text
+    assert "<th>Version</th>" in html
+    rows = {m.group(1): m.group(2) for m in re.finditer(
+        r'<a href="/runs/(run-[^"]+)">.*?class="version-cell" data-version="([^"]*)"', html, re.DOTALL)}
+    assert rows == {v1_id: "v1-single", v2_id: "v2-seven"}
+    text = visible_text(html)
+    assert "Version 1 (v1-single" in text and "Version 2 (v2-seven" in text
+
+
+def test_compare_page_shows_latest_v1_and_v2_side_by_side_without_combining(tmp_path):
+    app, client = make(tmp_path)
+    html = client.get(f"/compare/{CASE}").text
+    assert "No Version 1 run of this case yet." in html and "No Version 2 run of this case yet." in html
+    v1_id, _ = _run_and_open(app, client, "v1-single")
+    time.sleep(1.1)
+    v2_id, _ = _run_and_open(app, client, "v2-seven")
+    html = client.get(f"/compare/{CASE}").text
+    text = visible_text(html)
+    assert f"/runs/{v1_id}" in html and f"/runs/{v2_id}" in html
+    assert html.index('data-version="v1-single"') < html.index('data-version="v2-seven"')
+    assert html.count('class="judge-row"') == 3
+    for judge in ("judge_a", "judge_b", "judge_c"):
+        row = html.split(f'data-judge="{judge}"')[1].split("</tr>")[0]
+        assert row.count('class="verdict"') == 2  # one verdict per version, each in its own cell
+    for model in ["fake/single:free"] + list(V2_TEST_MODELS.values()):
+        assert model in html
+    assert "Tokens" in text and "Cost" in text and "Time" in text
+    assert not COMBINING.search(text.replace("does not count, combine or score", ""))
+    assert not re.search(r"agree|same verdict|differ", text, re.IGNORECASE)
+
+
+COMPARE_VERDICTS = {
+    "v1-single": {"judge_a": "JUSTIFIED", "judge_b": "NOT JUSTIFIED", "judge_c": "JUSTIFIED"},
+    "v2-seven": {"judge_a": "NOT JUSTIFIED", "judge_b": "NOT JUSTIFIED", "judge_c": "JUSTIFIED"},
+}
+
+
+def make_versioned(tmp_path: Path):
+    """Fake client whose judge verdicts depend on the version, so the two columns can be told apart."""
+    def factory(run_dir: Path, config: ModelsConfig) -> FakeModelClient:
+        def responder(role: str, messages: list[dict], n: int) -> str:
+            if role.startswith("judge"):
+                return json.dumps(judge_output(verdict=COMPARE_VERDICTS[config.version][role],
+                                               tag=f"[[OUTPUT-OF-{role}]]"))
+            return default_responder(role, messages, n)
+        return FakeModelClient(run_dir, responder=responder,
+                               config=fake_config(config.version, roles=dict(config.roles)))
+    app = create_app(client_factory=factory, runs_base=tmp_path,
+                     key_check=lambda: True, config_path=write_config(tmp_path))
+    return app, TestClient(app)
+
+
+def test_compare_page_shows_each_judges_ruling_for_both_versions_separately(tmp_path):
+    app, client = make_versioned(tmp_path)
+    v1_id, _ = _run_and_open(app, client, "v1-single")
+    time.sleep(1.1)
+    v2_id, _ = _run_and_open(app, client, "v2-seven")
+
+    html = client.get(f"/compare/{CASE}").text
+    header = html.split("<thead>")[1].split("</thead>")[0]
+    assert re.findall(r'data-version="([^"]+)"', header) == ["v1-single", "v2-seven"]
+    assert f'href="/runs/{v1_id}"' in html and f'href="/runs/{v2_id}"' in html
+
+    rows = re.findall(r'<tr class="judge-row" data-judge="([^"]+)">(.*?)</tr>', html, re.DOTALL)
+    assert [judge for judge, _ in rows] == ["judge_a", "judge_b", "judge_c"]
+    for judge, row in rows:
+        cells = re.findall(r"<td>(.*?)</td>", row, re.DOTALL)
+        assert len(cells) == 2
+        expected = [("v1-single", "fake/single:free"), ("v2-seven", V2_TEST_MODELS[judge])]
+        for (version, model), cell in zip(expected, cells):
+            assert re.findall(r'class="verdict">([^<]+)<', cell) == [COMPARE_VERDICTS[version][judge]]
+            assert f'<span class="model">{model}</span>' in cell
+    assert html.count('class="verdict"') == 6
+
+
+def test_compare_page_contains_no_combined_verdict_majority_tally_or_score(tmp_path):
+    app, client = make_versioned(tmp_path)
+    _run_and_open(app, client, "v1-single")
+    time.sleep(1.1)
+    _run_and_open(app, client, "v2-seven")
+
+    html = client.get(f"/compare/{CASE}").text
+    raw = html.replace("does not count, combine or score", "")
+    text = visible_text(raw)
+    assert not COMBINING.search(text)
+    assert not re.search(r"(class|id)=\"[^\"]*(majority|tally|score|combined|agreement|consensus)",
+                         raw, re.IGNORECASE)
+    rows = re.findall(r'<tr class="judge-row"[^>]*>(.*?)</tr>', html, re.DOTALL)
+    assert len(rows) == 3
+    assert html.split("<tbody>")[1].split("</tbody>")[0].count('class="verdict"') == sum(
+        row.count('class="verdict"') for row in rows) == 6
+
+
+def test_compare_page_unknown_case_is_404(tmp_path):
+    _, client = make(tmp_path)
+    assert client.get("/compare/NOPE-1").status_code == 404
+
+
+def test_live_page_shows_the_version(tmp_path):
+    started = threading.Event()
+
+    def slow(role, messages, n):  # hold the first call so the live page is read while the run is active
+        started.wait(5)
+        return default_responder(role, messages, n)
+
+    app, client = make(tmp_path, responder=slow)
+    run_id = start_run(app, client, "v2-seven")
+    html = client.get(f"/runs/{run_id}/live").text
+    started.set()
+    assert "Version 2 (v2-seven" in html and html.count('class="role-row"') == 7
+    wait_done(app, run_id)
+
+
+# --------------------------------------------------------------------------- design review fixes (DESIGN_REVIEW.md)
+
+
+def test_budget_stop_card_explains_itself_and_does_not_just_say_run_again(tmp_path):
+    # $0.0001 a fake call: a $0.00025 cap stops the fourth advocate (D-016).
+    text = models_yaml().replace("settings:\n", "settings:\n  max_run_cost_usd: 0.00025\n")
+    app, client = make(tmp_path, config_text=text)
+    run_id, html = _run_and_open(app, client, "v1-single")
+    page = visible_text(html)
+    assert "FAILED" in page and "stopped by the budget cap" in page
+    card = html.split('FAILED �?" Grey Worm')[1].split("</div>")[0]
+    assert "not sent" in card and "per-run cost cap" in card
+    assert "What to do:" in card and "config/models.yaml" in card and "Run the case again." not in card
+
+
+def test_other_failures_still_say_run_again(tmp_path):
+    app, client = make(tmp_path, responder=lambda r, m, n: "garbage")
+    _, html = _run_and_open(app, client, "v1-single")
+    assert "What to do:</strong> Run the case again." in html
+
+
+def test_no_ambiguous_v1_wording_and_honest_time_and_cost_on_home(tmp_path):
+    _, client = make(tmp_path)
+    home = visible_text(client.get("/").text)
+    assert "In v1" not in home and "In this release" in home
+    assert "few minutes on free models" not in home and "$0.25" in home
+    sheet = client.post("/charge-sheet", data={"charge_sheet": NEW_SHEET}).text
+    assert "In v1" not in sheet and "In this release" in sheet
+
+
+def test_history_admits_it_is_lost_on_restart(tmp_path):
+    _, client = make(tmp_path)
+    html = client.get("/history").text
+    assert "No runs yet." in html and "until the server restarts" in html and "docs/runs/" in html
+
+
+def test_live_page_says_when_updates_are_interrupted(tmp_path):
+    js = (Path(__file__).resolve().parents[1] / "src/tribunal/web/static/live.js").read_text(encoding="utf-8")
+    assert "source.onerror" in js and "readyState === EventSource.CLOSED" not in js  # shown while reconnecting too
+    assert "fallback.hidden = true" in js  # and hidden again once events flow
+
+$ Get-Content -LiteralPath "tests\fakes.py" -Raw
+"""A fake model client for tests: same interface and logging as ModelClient, no network.
+
+It subclasses ModelClient and replaces only `_send` (the HTTP call) and key
+handling, so tests exercise the real retry, validation and calls.jsonl code.
+"""
+
+from __future__ import annotations
+
+import json
+import threading
+from pathlib import Path
+from typing import Any, Callable
+
+from tests.samples import advocate_output, judge_output
+from tribunal.model_client import ModelClient, ModelsConfig, _Attempt
+
+ROLES = ("jon_snow", "tyrion_lannister", "daenerys_targaryen", "grey_worm", "judge_a", "judge_b", "judge_c")
+
+
+FAKE_V2_MODELS = {r: f"fake/{r.replace('_', '-')}:free" for r in ROLES}  # 7 distinct fake models
+
+
+def fake_config(version: str = "v1-single", **overrides: Any) -> ModelsConfig:
+    roles = dict(FAKE_V2_MODELS) if version == "v2-seven" else {r: "fake/model:free" for r in ROLES}
+    values: dict[str, Any] = dict(
+        version=version,
+        roles=roles,
+        label="Version 2" if version == "v2-seven" else "Version 1",
+        temperature=0.0,
+        timeout_seconds=1,
+        max_retries=1,
+        retry_backoff_seconds=0,
+    )
+    values.update(overrides)
+    return ModelsConfig(**values)
+
+
+class HTTPFailure:
+    """Return this from a responder to simulate an HTTP error status."""
+
+    def __init__(self, status: int, message: str = "fake failure") -> None:
+        self.status, self.message = status, message
+
+
+class NetworkFailure:
+    """Return this from a responder to simulate a timeout / connection error."""
+
+
+def default_responder(role: str, messages: list[dict], n: int) -> str:
+    """Valid JSON for every role; each output is tagged with the role so leaks are detectable."""
+    tag = f"[[OUTPUT-OF-{role}]]"
+    if role.startswith("judge"):
+        verdict = "JUSTIFIED" if role == "judge_b" else "NOT JUSTIFIED"
+        return json.dumps(judge_output(verdict=verdict, tag=tag))
+    return json.dumps(advocate_output(tag=tag))
+
+
+Responder = Callable[[str, list[dict], int], "str | HTTPFailure | NetworkFailure | None"]
+
+
+class FakeModelClient(ModelClient):
+    def __init__(self, run_dir: Path, responder: Responder = default_responder,
+                 config: ModelsConfig | None = None) -> None:
+        super().__init__(run_dir, config=config or fake_config(), api_key="unused", sleep=lambda s: None)
+        self.responder = responder
+        self.sent: list[tuple[str, list[dict]]] = []  # (role, messages) for every attempt
+        self._count: dict[str, int] = {}
+        self._fake_lock = threading.Lock()
+
+    def _get_key(self, api_key: str | None) -> str:
+        return "fake-key"
+
+    def _send(self, payload: dict[str, Any], *, role: str) -> _Attempt:
+        with self._fake_lock:
+            n = self._count.get(role, 0) + 1
+            self._count[role] = n
+            self.sent.append((role, payload["messages"]))
+        reply = self.responder(role, payload["messages"], n)
+        if isinstance(reply, NetworkFailure):
+            return _Attempt(None, None, "network error: ConnectError")
+        if isinstance(reply, HTTPFailure):
+            return _Attempt(reply.status, {"error": {"code": reply.status, "message": reply.message}}, None)
+        body = {
+            "model": payload["model"],
+            "choices": [{"message": {"role": "assistant", "content": reply}}],
+            "usage": {"prompt_tokens": 100 + n, "completion_tokens": 50, "cost": 0.0001},
+        }
+        return _Attempt(200, body, None)
+
+
+def app_client_factory(responder: Responder = default_responder):
+    """`client_factory(run_dir, config)` for create_app: the fake client, with the chosen version's models and cost 
+cap."""
+    def factory(run_dir: Path, config: ModelsConfig) -> FakeModelClient:
+        return FakeModelClient(run_dir, responder=responder,
+                               config=fake_config(config.version, roles=dict(config.roles),
+                                                  max_run_cost_usd=config.max_run_cost_usd))
+    return factory
+
+$ Get-Content -LiteralPath "src\tribunal\web\app.py" -Raw | Select-Object -First 220
+"""Web interface (spec A7): home, case view, live progress (SSE), protocol, history.
+
+Runs execute in a background thread; only one run at a time per deployment.
+No page shows a combined verdict, majority, tally or score.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import json
+import os
+import re
+import threading
+import time
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Callable
+
+from dotenv import load_dotenv
+from fastapi import FastAPI, Form, HTTPException, Request
+from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse, Response, StreamingResponse
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
+from starlette.exceptions import HTTPException as StarletteHTTPException
+
+from tribunal import PROJECT_ROOT, runs_dir
+from tribunal.case_loader import CaseError, ChargeSheetError, list_cases, load_case, parse_charge_sheet
+from tribunal.model_client import (CALLS_FILE, VERSION_IDS, ConfigError, ModelClient, ModelsConfig, api_key_present,
+                                   api_key_shape_ok, check_version, list_versions, load_models_config,
+                                   public_calls_jsonl)
+from tribunal.protocol import (BUDGET_JSON, PROTOCOL_JSON, PROTOCOL_MD, latest_run, list_runs, load_protocol,
+                               version_label)
+from tribunal.runner import Runner
+
+HERE = Path(__file__).resolve().parent
+RUN_ID_PATTERN = re.compile(r"^run-\d{8}-\d{6}-[A-Z0-9][A-Z0-9-]{0,63}$")
+TAGLINE = "Four advocates argue. Three judges rule alone. You decide."
+CLOSING_LINE = "The judges have ruled. The judgment is yours."
+DEFAULT_CASE = "TRB-JS-001"
+FAILURE_HELP = {
+    "invalid_format": "The model's answer did not match the required format, even after one retry.",
+    "provider_error": "The model provider returned an error (often a free-model rate limit).",
+    "timeout": "The model did not answer within the time limit.",
+    "not_run": "This judge was not called because the record of arguments was incomplete.",
+    "internal_error": "The Tribunal hit an internal error.",
+    "budget": "This call was not sent: the run had already cost more than the per-run cost cap (D-016).",
+}
+
+# What the user can do about each kind of failure (spec A7.4: the failing role, the reason, and what to do).
+FAILURE_ACTION = {
+    "budget": "Running again will likely stop at the same point: check the models' prices in "
+              "config/models.yaml and the cap in settings.max_run_cost_usd first.",
+}
+DEFAULT_ACTION = "Run the case again."
+
+
+@dataclass
+class LiveRun:
+    run_id: str
+    case_id: str
+    version: str | None = None
+    started: float = field(default_factory=time.time)
+    events: list[dict[str, Any]] = field(default_factory=list)
+    done: bool = False
+    status: str = "RUNNING"
+
+
+class RunManager:
+    """Holds the one active run and its progress events."""
+
+    def __init__(self) -> None:
+        self._lock = threading.Lock()
+        self.active: LiveRun | None = None
+        self.recent: dict[str, LiveRun] = {}
+
+    def busy(self) -> LiveRun | None:
+        with self._lock:
+            return self.active if self.active and not self.active.done else None
+
+    def start(self, case_id: str, runner_factory: Callable[[Callable[[dict], None]], Runner],
+              version: str | None = None) -> LiveRun:
+        with self._lock:
+            if self.active and not self.active.done:
+                raise RuntimeError("a run is already in progress")
+            holder: dict[str, LiveRun] = {}
+
+            def sink(event: dict) -> None:
+                live = holder.get("live")
+                if live is not None:
+                    live.events.append(event)
+
+            runner = runner_factory(sink)
+            live = LiveRun(run_id=runner.run_id, case_id=case_id, version=version)
+            holder["live"] = live
+            self.active = live
+            self.recent[live.run_id] = live
+
+        def work() -> None:
+            try:
+                result = runner.run()
+                live.status = result.status
+            except Exception as exc:  # the runner already catches; this is a last guard
+                live.status = "FAILED"
+                live.events.append({"type": "done", "run_id": live.run_id, "status": "FAILED",
+                                    "error": f"internal error: {exc}"})
+            finally:
+                live.done = True
+
+        threading.Thread(target=work, name=f"run-{live.run_id}", daemon=True).start()
+        return live
+
+    def get(self, run_id: str) -> LiveRun | None:
+        return self.recent.get(run_id)
+
+
+def create_app(*, client_factory: Callable[[Path, ModelsConfig], ModelClient] | None = None,
+               runs_base: Path | None = None, key_check: Callable[[], bool] = api_key_present,
+               cases_dir: Path | None = None, config_path: Path | None = None) -> FastAPI:
+    """`client_factory(run_dir, config)` builds the model client of a run (tests pass the fake client)."""
+    load_dotenv(PROJECT_ROOT / ".env")  # no-op when .env is absent (e.g. on Render)
+    app = FastAPI(title="Tribunal", docs_url=None, redoc_url=None, openapi_url=None)
+    templates = Jinja2Templates(directory=str(HERE / "templates"))
+    app.mount("/static", StaticFiles(directory=str(HERE / "static")), name="static")
+    manager = RunManager()
+    app.state.manager = manager
+
+    def base_dir() -> Path:
+        return Path(runs_base) if runs_base else runs_dir()
+
+    def page(request: Request, name: str, status_code: int = 200, **ctx: Any) -> HTMLResponse:
+        ctx.update(request=request, tagline=TAGLINE, key_ok=key_check(), busy=manager.busy())
+        return templates.TemplateResponse(request, name, ctx, status_code=status_code)
+
+    def error_page(request: Request, title: str, message: str, status_code: int,
+                   action: tuple[str, str] | None = None) -> HTMLResponse:
+        return page(request, "error.html", status_code=status_code, title=title, message=message, action=action)
+
+    def run_dir_for(run_id: str) -> Path:
+        if not RUN_ID_PATTERN.match(run_id):
+            raise HTTPException(status_code=404, detail="no such run")
+        return base_dir() / run_id
+
+    def versions_info() -> tuple[list[Any], str | None]:
+        """Both versions for the version picker, or ([], reason) if the config cannot be read."""
+        try:
+            return list_versions(config_path), None
+        except ConfigError as exc:
+            return [], str(exc)
+
+    def page_versions() -> dict[str, Any]:
+        versions, error = versions_info()
+        return {"versions": versions, "versions_error": error}
+
+    @app.get("/healthz")
+    def healthz() -> dict[str, Any]:
+        # booleans only: never any part of the key. `commit` is the git commit Render deployed (None locally).
+        commit = os.environ.get("RENDER_GIT_COMMIT") or None
+        return {"ok": True, "api_key_configured": key_check(), "api_key_shape_ok": api_key_shape_ok(),
+                "commit": commit[:7] if commit else None}
+
+    @app.get("/", response_class=HTMLResponse)
+    def home(request: Request) -> HTMLResponse:
+        cases = list_cases(cases_dir)
+        return page(request, "home.html", cases=cases, default_case=DEFAULT_CASE if DEFAULT_CASE in cases
+                    else (cases[0] if cases else None), **page_versions())
+
+    @app.get("/case/{case_id}", response_class=HTMLResponse)
+    def case_view(request: Request, case_id: str) -> HTMLResponse:
+        try:
+            case = load_case(case_id, cases_dir=cases_dir)
+        except CaseError as exc:
+            return error_page(request, "Case cannot be loaded", str(exc), 404, ("/", "Back to cases"))
+        return page(request, "case.html", case=case, **page_versions())
+
+    @app.post("/run")
+    def start_run(request: Request, case_id: str = Form(...), version: str = Form("")) -> Response:
+        if not key_check():
+            return error_page(
+                request, "No API key configured",
+                "OPENROUTER_API_KEY is not set on this server, so no run was started. "
+                "Set it in the environment (Render: Environment �+' OPENROUTER_API_KEY) and reload.", 503,
+                ("/", "Back to home"))
+        live = manager.busy()
+        if live:
+            return error_page(request, "A run is already in progress",
+                              "Only one run at a time. No second run was started.", 409,
+                              (f"/runs/{live.run_id}/live", "Watch the current run"))
+        if version not in VERSION_IDS:
+            return error_page(request, "Choose a version",
+                              f"Choose Version 1 (v1-single) or Version 2 (v2-seven) before running"
+                              f"{'' if not version else f'; {version!r} is not a version'}. No run was started.",
+                              400, (f"/case/{case_id}" if re.fullmatch(r"[A-Z0-9-]+", case_id) else "/",
+                                    "Back to the case"))
+        try:
+            case = load_case(case_id, cases_dir=cases_dir)
+        except CaseError as exc:
+            return error_page(request, "Case cannot be run", str(exc), 400, ("/", "Back to cases"))
+        try:
+            config = load_models_config(config_path, version=version)
+            check_version(version, config.roles, [p.id for p in case.advocates + case.judges])
+        except ConfigError as exc:
+            return error_page(request, "This version cannot run", str(exc), 400,
+                              (f"/case/{case_id}", "Back to the case"))
+
+        def make_client(run_dir: Path) -> ModelClient:
+            return (client_factory or (lambda d, c: ModelClient(d, config=c)))(run_dir, config)
+
+        def factory(sink: Callable[[dict], None]) -> Runner:
+            return Runner(case_id, client_factory=make_client, runs_base=base_dir(), on_event=sink,
+                          cases_dir=cases_dir)
+
+        try:
+            live = manager.start(case_id, factory, version=version)
+        except RuntimeError:
+            return error_page(request, "A run is already in progress",
+                              "Only one run at a time. No second run was started.", 409)
+        return RedirectResponse(f"/runs/{live.run_id}/live", status_code=303)
+
+    @app.post("/charge-sheet", response_class=HTMLResponse)
+    def submit_charge_sheet(request: Request, charge_sheet: str = Form("")) -> HTMLResponse:
+        """Validate a pasted charge sheet. Never starts a run (spec A3, A10: v1 runs full case folders only)."""
+        try:
+            sheet = parse_charge_sheet(charge_sheet)
+        except ChargeSheetError as exc:
+            return page(request, "charge_sheet.html", status_code=400, sheet=None, problems=exc.problems,
+                        pasted=charge_sheet)
+        return page(request, "charge_sheet.html", status_code=422, sheet=sheet, problems=[],
+                    pasted=charge_sheet, folder_exists=sheet.case_id in list_cases(cases_dir))
+
+    @app.get("/runs/{run_id}/live", response_class=HTMLResponse)
+    def live_page(request: Request, run_id: str) -> Response:
+        run_dir = run_dir_for(run_id)
+        live = manager.get(run_id)
+        if live is None:
+            if (run_dir / PROTOCOL_JSON).exists():
+                return RedirectResponse(f"/runs/{run_id}", status_code=303)
+            raise HTTPException(status_code=404, detail="no such run")
+        try:
+            case = load_case(live.case_id, cases_dir=cases_dir)
+            roles = [{"id": p.id, "name": p.name, "kind": p.role, "detail": p.side or p.title}
+                     for p in case.advocates + case.judges]
+        except CaseError:
+            roles = []
+        return page(request, "live.html", run_id=run_id, case_id=live.case_id, roles=roles,
+                    started=int(live.started * 1000), version=version_label({"version": live.version}))
+
+    @app.get("/runs/{run_id}/events")
+    async def events(run_id: str) -> StreamingResponse:
+        run_dir = run_dir_for(run_id)
+        live = manager.get(run_id)
+        if live is None and not (run_dir / PROTOCOL_JSON).exists():
+            raise HTTPException(status_code=404, detail="no such run")
+
+        async def stream():
+            if live is None:  # finished before this server started: report its status once
+                protocol, _ = load_protocol(run_dir)
+                yield _sse({"type": "done", "run_id": run_id, "status": protocol["status"]})
+                return
+            sent, last_ping = 0, time.time()
+            while True:
+                while sent < len(live.events):
+                    yield _sse(live.events[sent])
+                    sent += 1
+                if live.done and sent >= len(live.events):
+                    return
+                if time.time() - last_ping > 15:
+                    yield ": keep-alive\n\n"
+                    last_ping = time.time()
+                await asyncio.sleep(0.3)
+
+        return StreamingResponse(stream(), media_type="text/event-stream",
+                                 headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+    @app.get("/runs/{run_id}", response_class=HTMLResponse)
+    def protocol_page(request: Request, run_id: str) -> Response:
+        run_dir = run_dir_for(run_id)
+        live = manager.get(run_id)
+        if live is not None and not live.done:
+            return RedirectResponse(f"/runs/{run_id}/live", status_code=303)
+        if not (run_dir / PROTOCOL_JSON).exists():
+            raise HTTPException(status_code=404, detail="no such run")
+        protocol, budget = load_protocol(run_dir)
+        defence = [a for a in protocol["arguments"] if a["side"] == "defence"]
+        prosecution = [a for a in protocol["arguments"] if a["side"] == "prosecution"]
+        names = {a["advocate"]: (a["name"], "advocate", a["side"]) for a in protocol["arguments"]}
+        names.update({r["judge"]: (r["name"], "judge", r["title"]) for r in protocol["rulings"]})
+        model_rows = [{"role": role, "name": names.get(role, (role, "", ""))[0],
+                       "kind": names.get(role, ("", "", ""))[1], "detail": names.get(role, ("", "", ""))[2],
+                       "model": model} for role, model in (protocol.get("models") or {}).items()]
+        return page(request, "protocol.html", p=protocol, budget=budget, defence=defence,
+                    version=version_label(protocol), model_rows=model_rows,
+                    prosecution=prosecution, failure_help=FAILURE_HELP, failure_action=FAILURE_ACTION,
+                    default_action=DEFAULT_ACTION, closing=CLOSING_LINE,
+                    has_calls=(run_dir / CALLS_FILE).is_file())
+
+    @app.get("/runs/{run_id}/{filename}")
+    def download(run_id: str, filename: str) -> Response:
+        if filename not in (PROTOCOL_MD, BUDGET_JSON, PROTOCOL_JSON, CALLS_FILE):
+            raise HTTPException(status_code=404, detail="no such file")
+        path = run_dir_for(run_id) / filename
+        if not path.is_file():
+            raise HTTPException(status_code=404, detail="no such file")
+        if filename == CALLS_FILE:  # the call log, so isolation can be checked; secrets redacted again
+            return Response(public_calls_jsonl(path.parent), media_type="application/x-ndjson; charset=utf-8",
+                            headers={"Content-Disposition": f'attachment; filename="{run_id}-{CALLS_FILE}"'})
+        media = "text/markdown; charset=utf-8" if filename.endswith(".md") else "application/json"
+        return FileResponse(path, media_type=media, filename=f"{run_id}-{filename}")
+
+    @app.get("/compare/{case_id}", response_class=HTMLResponse)
+    def compare(request: Request, case_id: str) -> HTMLResponse:
+        """Latest v1 and latest v2 run of one case, next to each other. Nothing is combined (spec A7.1 step 6)."""
+        if case_id not in list_cases(cases_dir):
+            return error_page(request, "Case not found", f"No case folder {case_id!r}.", 404, ("/", "Back to home"))
+        columns = []
+        for version in VERSION_IDS:
+            row = latest_run(base_dir(), case_id, version)
+            run = None
+            if row and (base_dir() / row["run_id"] / PROTOCOL_JSON).exists():
+                protocol, budget = load_protocol(base_dir() / row["run_id"])
+                run = {"protocol": protocol, "budget": budget}
+            columns.append({"version": version, "label": "Version 1" if version == VERSION_IDS[0] else "Version 2",
+                            "full_label": version_label({"version": version}), "run": run})
+        judges = []
+        for col in columns:
+            for r in (col["run"]["protocol"]["rulings"] if col["run"] else []):
+                if r["judge"] not in [j["judge"] for j in judges]:
+                    judges.append({"judge": r["judge"], "name": r["name"], "title": r["title"]})
+        judges.sort(key=lambda j: j["judge"])
+        return page(request, "compare.html", case_id=case_id, columns=columns, judges=judges)
+
+    @app.get("/history", response_class=HTMLResponse)
+    def history(request: Request) -> HTMLResponse:
+        return page(request, "history.html", runs=list_runs(base_dir()))
+
+    @app.exception_handler(StarletteHTTPException)
+    async def http_error(request: Request, exc: StarletteHTTPException) -> HTMLResponse:
+        return error_page(request, "Not found" if exc.status_code == 404 else "Error", str(exc.detail),
+                          exc.status_code, ("/", "Back to home"))
+
+    return app
+
+
+def _sse(event: dict[str, Any]) -> str:
+    return f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
+
+
+app = create_app()
+
+timestamp=2026-12-25T12:21:13.900Z level=INFO run=d40a109b message=tracking 
+hash=e1d3b1f80387e4feb19f2973e13d4221d8cf5536 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-25T12:21:14.436Z level=INFO run=d40a109b message=loop session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 
+step=3
+timestamp=2026-12-25T12:21:14.951Z level=INFO run=d40a109b message=tracking 
+hash=e1d3b1f80387e4feb19f2973e13d4221d8cf5536 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-25T12:21:14.981Z level=INFO run=d40a109b message=process session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 
+messageID=msg_2ad25f04a001qeIrwV17O0P6NJ
+timestamp=2026-12-25T12:21:14.983Z level=INFO run=d40a109b message=stream providerID=opencode modelID=big-pickle 
+session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 small=false agent=build mode=primary
+timestamp=2026-12-25T12:21:14.986Z level=INFO run=d40a109b message="llm runtime selected" llm.runtime=ai-sdk 
+llm.provider=opencode llm.model=big-pickle
+timestamp=2026-12-25T12:21:20.193Z level=INFO run=d40a109b message="resolved path" 
+arg="\"src\\tribunal\\web\\templates\\base.html\"" 
+resolved="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\src\\tribunal\\web\\templates\\base.html"
+timestamp=2026-12-25T12:21:20.195Z level=INFO run=d40a109b message=evaluated permission=bash pattern="Get-Content 
+-LiteralPath \"src\\tribunal\\web\\templates\\base.html\" -Raw" action.permission=* action.action=allow 
+action.pattern=*
+timestamp=2026-12-25T12:21:20.224Z level=INFO run=d40a109b message="resolved path" 
+arg="\"src\\tribunal\\web\\app.py\"" 
+resolved="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\src\\tribunal\\web\\app.py"
+timestamp=2026-12-25T12:21:20.225Z level=INFO run=d40a109b message=evaluated permission=bash pattern="Get-Content 
+-LiteralPath \"src\\tribunal\\web\\app.py\" -Raw" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-25T12:21:20.226Z level=INFO run=d40a109b message=evaluated permission=bash pattern="Select-Object 
+-Skip 220" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-25T12:21:20.226Z level=INFO run=d40a109b message=evaluated permission=bash pattern="Select-Object 
+-First 140" action.permission=* action.action=allow action.pattern=*
+$ Get-Content -LiteralPath "src\tribunal\web\templates\base.html" -Raw
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Tribunal{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="site">
+    <a class="brand" href="/">Tribunal</a>
+    <nav><a href="/">Cases</a><a href="/history">History</a><a href="/compare/TRB-JS-001">Compare versions</a></nav>
+  </header>
+  {% if not key_ok %}
+  <div class="banner banner-failed" role="alert">
+    <strong>No API key configured.</strong> OPENROUTER_API_KEY is not set on this server, so runs cannot start.
+  </div>
+  {% endif %}
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site">The Tribunal never decides for you. Rulings are shown apart and never merged.</footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
+
+$ Get-Content -LiteralPath "src\tribunal\web\app.py" -Raw | Select-Object -Skip 220 | Select-Object -First 140
+(no output)
+
+timestamp=2026-12-25T12:21:21.651Z level=INFO run=d40a109b message=tracking 
+hash=e1d3b1f80387e4feb19f2973e13d4221d8cf5536 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-25T12:21:22.186Z level=INFO run=d40a109b message=loop session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 
+step=4
+timestamp=2026-12-25T12:21:22.660Z level=INFO run=d40a109b message=tracking 
+hash=e1d3b1f80387e4feb19f2973e13d4221d8cf5536 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-25T12:21:22.690Z level=INFO run=d40a109b message=process session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 
+messageID=msg_2ad260e8f001QrFvPQkziZWkzj
+timestamp=2026-12-25T12:21:22.691Z level=INFO run=d40a109b message=stream providerID=opencode modelID=big-pickle 
+session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 small=false agent=build mode=primary
+timestamp=2026-12-25T12:21:22.695Z level=INFO run=d40a109b message="llm runtime selected" llm.runtime=ai-sdk 
+llm.provider=opencode llm.model=big-pickle
+timestamp=2026-12-25T12:21:46.481Z level=INFO run=d40a109b message=cleanup prune=7.days
+timestamp=2026-12-25T12:22:52.404Z level=INFO run=d40a109b message="resolved path" arg="\"docs\\SPECIFICATION.md\"" 
+resolved="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\docs\\SPECIFICATION.md"
+timestamp=2026-12-25T12:22:52.404Z level=INFO run=d40a109b message=evaluated permission=bash pattern="Get-Content 
+-LiteralPath \"docs\\SPECIFICATION.md\" -Raw" action.permission=* action.action=allow action.pattern=*
+$ $r = Get-Content -LiteralPath "docs\SPECIFICATION.md" -Raw; $m = [regex]::Match($r, '(?ms)^### 7\.4.*?(?=^## 
+8\.)'); $m.Value.Substring(0, [Math]::Min(3000, $m.Value.Length))
+### 7.4 Feedback
+
+- Slow: live progress per role, never a blank page.
+- Failed: the failing role, the reason (timeout, invalid format, provider error), and what to do (retry the run).
+- Empty: history with no runs says "No runs yet."
+
+timestamp=2026-12-25T12:22:53.822Z level=INFO run=d40a109b message=tracking 
+hash=e1d3b1f80387e4feb19f2973e13d4221d8cf5536 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-25T12:22:54.299Z level=INFO run=d40a109b message=loop session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 
+step=5
+timestamp=2026-12-25T12:22:54.765Z level=INFO run=d40a109b message=tracking 
+hash=e1d3b1f80387e4feb19f2973e13d4221d8cf5536 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-25T12:22:54.796Z level=INFO run=d40a109b message=process session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 
+messageID=msg_2ad2776600014fBohtYkYN5IUE
+timestamp=2026-12-25T12:22:54.797Z level=INFO run=d40a109b message=stream providerID=opencode modelID=big-pickle 
+session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 small=false agent=build mode=primary
+timestamp=2026-12-25T12:22:54.800Z level=INFO run=d40a109b message="llm runtime selected" llm.runtime=ai-sdk 
+llm.provider=opencode llm.model=big-pickle
+timestamp=2026-12-25T12:22:59.320Z level=INFO run=d40a109b message="resolved path" 
+arg="\"src\\tribunal\\web\\app.py\"" 
+resolved="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\src\\tribunal\\web\\app.py"
+timestamp=2026-12-25T12:22:59.322Z level=INFO run=d40a109b message=evaluated permission=bash pattern="Get-Content 
+-LiteralPath \"src\\tribunal\\web\\app.py\" -Raw" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-25T12:22:59.323Z level=INFO run=d40a109b message=evaluated permission=bash pattern="Select-String 
+-Pattern \"compare\" -Context 0,60" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-25T12:22:59.323Z level=INFO run=d40a109b message=evaluated permission=bash pattern="Select-Object 
+-First 1" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-25T12:22:59.323Z level=INFO run=d40a109b message=evaluated permission=bash pattern="ForEach-Object { 
+($_.Context.PreContext + $_.Line + \"`n\" + ($_.Context.PostContext -join \"`n\")) }" action.permission=* 
+action.action=allow action.pattern=*
+$ Get-Content -LiteralPath "src\tribunal\web\app.py" -Raw | Select-String -Pattern "compare" -Context 0,60 | 
+Select-Object -First 1 | ForEach-Object { ($_.Context.PreContext + $_.Line + "`n" + ($_.Context.PostContext -join 
+"`n")) }
+"""Web interface (spec A7): home, case view, live progress (SSE), protocol, history.
+
+Runs execute in a background thread; only one run at a time per deployment.
+No page shows a combined verdict, majority, tally or score.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import json
+import os
+import re
+import threading
+import time
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Callable
+
+from dotenv import load_dotenv
+from fastapi import FastAPI, Form, HTTPException, Request
+from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse, Response, StreamingResponse
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
+from starlette.exceptions import HTTPException as StarletteHTTPException
+
+from tribunal import PROJECT_ROOT, runs_dir
+from tribunal.case_loader import CaseError, ChargeSheetError, list_cases, load_case, parse_charge_sheet
+from tribunal.model_client import (CALLS_FILE, VERSION_IDS, ConfigError, ModelClient, ModelsConfig, api_key_present,
+                                   api_key_shape_ok, check_version, list_versions, load_models_config,
+                                   public_calls_jsonl)
+from tribunal.protocol import (BUDGET_JSON, PROTOCOL_JSON, PROTOCOL_MD, latest_run, list_runs, load_protocol,
+                               version_label)
+from tribunal.runner import Runner
+
+HERE = Path(__file__).resolve().parent
+RUN_ID_PATTERN = re.compile(r"^run-\d{8}-\d{6}-[A-Z0-9][A-Z0-9-]{0,63}$")
+TAGLINE = "Four advocates argue. Three judges rule alone. You decide."
+CLOSING_LINE = "The judges have ruled. The judgment is yours."
+DEFAULT_CASE = "TRB-JS-001"
+FAILURE_HELP = {
+    "invalid_format": "The model's answer did not match the required format, even after one retry.",
+    "provider_error": "The model provider returned an error (often a free-model rate limit).",
+    "timeout": "The model did not answer within the time limit.",
+    "not_run": "This judge was not called because the record of arguments was incomplete.",
+    "internal_error": "The Tribunal hit an internal error.",
+    "budget": "This call was not sent: the run had already cost more than the per-run cost cap (D-016).",
+}
+
+# What the user can do about each kind of failure (spec A7.4: the failing role, the reason, and what to do).
+FAILURE_ACTION = {
+    "budget": "Running again will likely stop at the same point: check the models' prices in "
+              "config/models.yaml and the cap in settings.max_run_cost_usd first.",
+}
+DEFAULT_ACTION = "Run the case again."
+
+
+@dataclass
+class LiveRun:
+    run_id: str
+    case_id: str
+    version: str | None = None
+    started: float = field(default_factory=time.time)
+    events: list[dict[str, Any]] = field(default_factory=list)
+    done: bool = False
+    status: str = "RUNNING"
+
+
+class RunManager:
+    """Holds the one active run and its progress events."""
+
+    def __init__(self) -> None:
+        self._lock = threading.Lock()
+        self.active: LiveRun | None = None
+        self.recent: dict[str, LiveRun] = {}
+
+    def busy(self) -> LiveRun | None:
+        with self._lock:
+            return self.active if self.active and not self.active.done else None
+
+    def start(self, case_id: str, runner_factory: Callable[[Callable[[dict], None]], Runner],
+              version: str | None = None) -> LiveRun:
+        with self._lock:
+            if self.active and not self.active.done:
+                raise RuntimeError("a run is already in progress")
+            holder: dict[str, LiveRun] = {}
+
+            def sink(event: dict) -> None:
+                live = holder.get("live")
+                if live is not None:
+                    live.events.append(event)
+
+            runner = runner_factory(sink)
+            live = LiveRun(run_id=runner.run_id, case_id=case_id, version=version)
+            holder["live"] = live
+            self.active = live
+            self.recent[live.run_id] = live
+
+        def work() -> None:
+            try:
+                result = runner.run()
+                live.status = result.status
+            except Exception as exc:  # the runner already catches; this is a last guard
+                live.status = "FAILED"
+                live.events.append({"type": "done", "run_id": live.run_id, "status": "FAILED",
+                                    "error": f"internal error: {exc}"})
+            finally:
+                live.done = True
+
+        threading.Thread(target=work, name=f"run-{live.run_id}", daemon=True).start()
+        return live
+
+    def get(self, run_id: str) -> LiveRun | None:
+        return self.recent.get(run_id)
+
+
+def create_app(*, client_factory: Callable[[Path, ModelsConfig], ModelClient] | None = None,
+               runs_base: Path | None = None, key_check: Callable[[], bool] = api_key_present,
+               cases_dir: Path | None = None, config_path: Path | None = None) -> FastAPI:
+    """`client_factory(run_dir, config)` builds the model client of a run (tests pass the fake client)."""
+    load_dotenv(PROJECT_ROOT / ".env")  # no-op when .env is absent (e.g. on Render)
+    app = FastAPI(title="Tribunal", docs_url=None, redoc_url=None, openapi_url=None)
+    templates = Jinja2Templates(directory=str(HERE / "templates"))
+    app.mount("/static", StaticFiles(directory=str(HERE / "static")), name="static")
+    manager = RunManager()
+    app.state.manager = manager
+
+    def base_dir() -> Path:
+        return Path(runs_base) if runs_base else runs_dir()
+
+    def page(request: Request, name: str, status_code: int = 200, **ctx: Any) -> HTMLResponse:
+        ctx.update(request=request, tagline=TAGLINE, key_ok=key_check(), busy=manager.busy())
+        return templates.TemplateResponse(request, name, ctx, status_code=status_code)
+
+    def error_page(request: Request, title: str, message: str, status_code: int,
+                   action: tuple[str, str] | None = None) -> HTMLResponse:
+        return page(request, "error.html", status_code=status_code, title=title, message=message, action=action)
+
+    def run_dir_for(run_id: str) -> Path:
+        if not RUN_ID_PATTERN.match(run_id):
+            raise HTTPException(status_code=404, detail="no such run")
+        return base_dir() / run_id
+
+    def versions_info() -> tuple[list[Any], str | None]:
+        """Both versions for the version picker, or ([], reason) if the config cannot be read."""
+        try:
+            return list_versions(config_path), None
+        except ConfigError as exc:
+            return [], str(exc)
+
+    def page_versions() -> dict[str, Any]:
+        versions, error = versions_info()
+        return {"versions": versions, "versions_error": error}
+
+    @app.get("/healthz")
+    def healthz() -> dict[str, Any]:
+        # booleans only: never any part of the key. `commit` is the git commit Render deployed (None locally).
+        commit = os.environ.get("RENDER_GIT_COMMIT") or None
+        return {"ok": True, "api_key_configured": key_check(), "api_key_shape_ok": api_key_shape_ok(),
+                "commit": commit[:7] if commit else None}
+
+    @app.get("/", response_class=HTMLResponse)
+    def home(request: Request) -> HTMLResponse:
+        cases = list_cases(cases_dir)
+        return page(request, "home.html", cases=cases, default_case=DEFAULT_CASE if DEFAULT_CASE in cases
+                    else (cases[0] if cases else None), **page_versions())
+
+    @app.get("/case/{case_id}", response_class=HTMLResponse)
+    def case_view(request: Request, case_id: str) -> HTMLResponse:
+        try:
+            case = load_case(case_id, cases_dir=cases_dir)
+        except CaseError as exc:
+            return error_page(request, "Case cannot be loaded", str(exc), 404, ("/", "Back to cases"))
+        return page(request, "case.html", case=case, **page_versions())
+
+    @app.post("/run")
+    def start_run(request: Request, case_id: str = Form(...), version: str = Form("")) -> Response:
+        if not key_check():
+            return error_page(
+                request, "No API key configured",
+                "OPENROUTER_API_KEY is not set on this server, so no run was started. "
+                "Set it in the environment (Render: Environment �+' OPENROUTER_API_KEY) and reload.", 503,
+                ("/", "Back to home"))
+        live = manager.busy()
+        if live:
+            return error_page(request, "A run is already in progress",
+                              "Only one run at a time. No second run was started.", 409,
+                              (f"/runs/{live.run_id}/live", "Watch the current run"))
+        if version not in VERSION_IDS:
+            return error_page(request, "Choose a version",
+                              f"Choose Version 1 (v1-single) or Version 2 (v2-seven) before running"
+                              f"{'' if not version else f'; {version!r} is not a version'}. No run was started.",
+                              400, (f"/case/{case_id}" if re.fullmatch(r"[A-Z0-9-]+", case_id) else "/",
+                                    "Back to the case"))
+        try:
+            case = load_case(case_id, cases_dir=cases_dir)
+        except CaseError as exc:
+            return error_page(request, "Case cannot be run", str(exc), 400, ("/", "Back to cases"))
+        try:
+            config = load_models_config(config_path, version=version)
+            check_version(version, config.roles, [p.id for p in case.advocates + case.judges])
+        except ConfigError as exc:
+            return error_page(request, "This version cannot run", str(exc), 400,
+                              (f"/case/{case_id}", "Back to the case"))
+
+        def make_client(run_dir: Path) -> ModelClient:
+            return (client_factory or (lambda d, c: ModelClient(d, config=c)))(run_dir, config)
+
+        def factory(sink: Callable[[dict], None]) -> Runner:
+            return Runner(case_id, client_factory=make_client, runs_base=base_dir(), on_event=sink,
+                          cases_dir=cases_dir)
+
+        try:
+            live = manager.start(case_id, factory, version=version)
+        except RuntimeError:
+            return error_page(request, "A run is already in progress",
+                              "Only one run at a time. No second run was started.", 409)
+        return RedirectResponse(f"/runs/{live.run_id}/live", status_code=303)
+
+    @app.post("/charge-sheet", response_class=HTMLResponse)
+    def submit_charge_sheet(request: Request, charge_sheet: str = Form("")) -> HTMLResponse:
+        """Validate a pasted charge sheet. Never starts a run (spec A3, A10: v1 runs full case folders only)."""
+        try:
+            sheet = parse_charge_sheet(charge_sheet)
+        except ChargeSheetError as exc:
+            return page(request, "charge_sheet.html", status_code=400, sheet=None, problems=exc.problems,
+                        pasted=charge_sheet)
+        return page(request, "charge_sheet.html", status_code=422, sheet=sheet, problems=[],
+                    pasted=charge_sheet, folder_exists=sheet.case_id in list_cases(cases_dir))
+
+    @app.get("/runs/{run_id}/live", response_class=HTMLResponse)
+    def live_page(request: Request, run_id: str) -> Response:
+        run_dir = run_dir_for(run_id)
+        live = manager.get(run_id)
+        if live is None:
+            if (run_dir / PROTOCOL_JSON).exists():
+                return RedirectResponse(f"/runs/{run_id}", status_code=303)
+            raise HTTPException(status_code=404, detail="no such run")
+        try:
+            case = load_case(live.case_id, cases_dir=cases_dir)
+            roles = [{"id": p.id, "name": p.name, "kind": p.role, "detail": p.side or p.title}
+                     for p in case.advocates + case.judges]
+        except CaseError:
+            roles = []
+        return page(request, "live.html", run_id=run_id, case_id=live.case_id, roles=roles,
+                    started=int(live.started * 1000), version=version_label({"version": live.version}))
+
+    @app.get("/runs/{run_id}/events")
+    async def events(run_id: str) -> StreamingResponse:
+        run_dir = run_dir_for(run_id)
+        live = manager.get(run_id)
+        if live is None and not (run_dir / PROTOCOL_JSON).exists():
+            raise HTTPException(status_code=404, detail="no such run")
+
+        async def stream():
+            if live is None:  # finished before this server started: report its status once
+                protocol, _ = load_protocol(run_dir)
+                yield _sse({"type": "done", "run_id": run_id, "status": protocol["status"]})
+                return
+            sent, last_ping = 0, time.time()
+            while True:
+                while sent < len(live.events):
+                    yield _sse(live.events[sent])
+                    sent += 1
+                if live.done and sent >= len(live.events):
+                    return
+                if time.time() - last_ping > 15:
+                    yield ": keep-alive\n\n"
+                    last_ping = time.time()
+                await asyncio.sleep(0.3)
+
+        return StreamingResponse(stream(), media_type="text/event-stream",
+                                 headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+    @app.get("/runs/{run_id}", response_class=HTMLResponse)
+    def protocol_page(request: Request, run_id: str) -> Response:
+        run_dir = run_dir_for(run_id)
+        live = manager.get(run_id)
+        if live is not None and not live.done:
+            return RedirectResponse(f"/runs/{run_id}/live", status_code=303)
+        if not (run_dir / PROTOCOL_JSON).exists():
+            raise HTTPException(status_code=404, detail="no such run")
+        protocol, budget = load_protocol(run_dir)
+        defence = [a for a in protocol["arguments"] if a["side"] == "defence"]
+        prosecution = [a for a in protocol["arguments"] if a["side"] == "prosecution"]
+        names = {a["advocate"]: (a["name"], "advocate", a["side"]) for a in protocol["arguments"]}
+        names.update({r["judge"]: (r["name"], "judge", r["title"]) for r in protocol["rulings"]})
+        model_rows = [{"role": role, "name": names.get(role, (role, "", ""))[0],
+                       "kind": names.get(role, ("", "", ""))[1], "detail": names.get(role, ("", "", ""))[2],
+                       "model": model} for role, model in (protocol.get("models") or {}).items()]
+        return page(request, "protocol.html", p=protocol, budget=budget, defence=defence,
+                    version=version_label(protocol), model_rows=model_rows,
+                    prosecution=prosecution, failure_help=FAILURE_HELP, failure_action=FAILURE_ACTION,
+                    default_action=DEFAULT_ACTION, closing=CLOSING_LINE,
+                    has_calls=(run_dir / CALLS_FILE).is_file())
+
+    @app.get("/runs/{run_id}/{filename}")
+    def download(run_id: str, filename: str) -> Response:
+        if filename not in (PROTOCOL_MD, BUDGET_JSON, PROTOCOL_JSON, CALLS_FILE):
+            raise HTTPException(status_code=404, detail="no such file")
+        path = run_dir_for(run_id) / filename
+        if not path.is_file():
+            raise HTTPException(status_code=404, detail="no such file")
+        if filename == CALLS_FILE:  # the call log, so isolation can be checked; secrets redacted again
+            return Response(public_calls_jsonl(path.parent), media_type="application/x-ndjson; charset=utf-8",
+                            headers={"Content-Disposition": f'attachment; filename="{run_id}-{CALLS_FILE}"'})
+        media = "text/markdown; charset=utf-8" if filename.endswith(".md") else "application/json"
+        return FileResponse(path, media_type=media, filename=f"{run_id}-{filename}")
+
+    @app.get("/compare/{case_id}", response_class=HTMLResponse)
+    def compare(request: Request, case_id: str) -> HTMLResponse:
+        """Latest v1 and latest v2 run of one case, next to each other. Nothing is combined (spec A7.1 step 6)."""
+        if case_id not in list_cases(cases_dir):
+            return error_page(request, "Case not found", f"No case folder {case_id!r}.", 404, ("/", "Back to home"))
+        columns = []
+        for version in VERSION_IDS:
+            row = latest_run(base_dir(), case_id, version)
+            run = None
+            if row and (base_dir() / row["run_id"] / PROTOCOL_JSON).exists():
+                protocol, budget = load_protocol(base_dir() / row["run_id"])
+                run = {"protocol": protocol, "budget": budget}
+            columns.append({"version": version, "label": "Version 1" if version == VERSION_IDS[0] else "Version 2",
+                            "full_label": version_label({"version": version}), "run": run})
+        judges = []
+        for col in columns:
+            for r in (col["run"]["protocol"]["rulings"] if col["run"] else []):
+                if r["judge"] not in [j["judge"] for j in judges]:
+                    judges.append({"judge": r["judge"], "name": r["name"], "title": r["title"]})
+        judges.sort(key=lambda j: j["judge"])
+        return page(request, "compare.html", case_id=case_id, columns=columns, judges=judges)
+
+    @app.get("/history", response_class=HTMLResponse)
+    def history(request: Request) -> HTMLResponse:
+        return page(request, "history.html", runs=list_runs(base_dir()))
+
+    @app.exception_handler(StarletteHTTPException)
+    async def http_error(request: Request, exc: StarletteHTTPException) -> HTMLResponse:
+        return error_page(request, "Not found" if exc.status_code == 404 else "Error", str(exc.detail),
+                          exc.status_code, ("/", "Back to home"))
+
+    return app
+
+
+def _sse(event: dict[str, Any]) -> str:
+    return f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
+
+
+app = create_app()
+
+timestamp=2026-12-25T12:23:00.541Z level=INFO run=d40a109b message=tracking 
+hash=e1d3b1f80387e4feb19f2973e13d4221d8cf5536 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-25T12:23:00.922Z level=INFO run=d40a109b message=loop session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 
+step=6
+timestamp=2026-12-25T12:23:01.327Z level=INFO run=d40a109b message=tracking 
+hash=e1d3b1f80387e4feb19f2973e13d4221d8cf5536 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-25T12:23:01.359Z level=INFO run=d40a109b message=process session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 
+messageID=msg_2ad27903f001ex0z7Ntm9ettqD
+timestamp=2026-12-25T12:23:01.360Z level=INFO run=d40a109b message=stream providerID=opencode modelID=big-pickle 
+session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 small=false agent=build mode=primary
+timestamp=2026-12-25T12:23:01.363Z level=INFO run=d40a109b message="llm runtime selected" llm.runtime=ai-sdk 
+llm.provider=opencode llm.model=big-pickle
+timestamp=2026-12-25T12:23:41.258Z level=INFO run=d40a109b message=evaluated permission=edit 
+pattern="src\\tribunal\\web\\templates\\compare.html" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-25T12:23:41.263Z level=INFO run=d40a109b message=formatting 
+file="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\src\\tribunal\\web\\templates\\compare.html"
+timestamp=2026-12-25T12:23:41.272Z level=INFO run=d40a109b message="touching file" 
+file="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\src\\tribunal\\web\\templates\\compare.html"
+← Edit src/tribunal/web/templates/compare.html
+Index: C:\Users\acer\OneDrive\Desktop\Tribunal\tribunal\src\tribunal\web\templates\compare.html
+===================================================================
+--- C:\Users\acer\OneDrive\Desktop\Tribunal\tribunal\src\tribunal\web\templates\compare.html
++++ C:\Users\acer\OneDrive\Desktop\Tribunal\tribunal\src\tribunal\web\templates\compare.html
+@@ -1,38 +1,46 @@
+ {% extends "base.html" %}
+-{% block title %}Compare versions · {{ case_id }} · Tribunal{% endblock %}
++{% block title %}Compare versions � {{ case_id }} � Tribunal{% endblock %}
+ {% block content %}
+-<h1>Compare versions · {{ case_id }}</h1>
++<h1>Compare versions � {{ case_id }}</h1>
+ <p class="note">The latest Version 1 run and the latest Version 2 run of this case, next to each other. Each judge's 
+verdict
+   is shown on its own. This page does not count, combine or score verdicts, within a run or across versions.</p>
+ 
++{% if not columns[0].run and not columns[1].run %}
++<div class="card empty-state">
++  <p><strong>No runs of this case yet.</strong></p>
++  <p>There are no Version 1 or Version 2 runs of {{ case_id }} to compare yet.</p>
++  <p><a class="button" href="/case/{{ case_id }}">Run this case</a></p>
++</div>
++{% else %}
+ <div class="card table-wrap">
+ <table class="compare">
+   <thead>
+     <tr><th></th>{% for c in columns %}<th data-version="{{ c.version }}">{{ c.label }}<span class="kind">{{ 
+c.full_label }}</span></th>{% endfor %}</tr>
+   </thead>
+   <tbody>
+     <tr><th>Run</th>{% for c in columns %}<td>{% if c.run %}<a href="/runs/{{ c.run.protocol.run_id }}">{{ 
+c.run.protocol.run_id }}</a>{% else %}<span class="empty">No {{ c.label }} run of this case yet.</span>{% endif 
+%}</td>{% endfor %}</tr>
+-    <tr><th>Status</th>{% for c in columns %}<td>{% if c.run %}<span class="pill pill-{{ c.run.protocol.status | 
+lower }}">{{ c.run.protocol.status }}</span>{% else %}—{% endif %}</td>{% endfor %}</tr>
++    <tr><th>Status</th>{% for c in columns %}<td>{% if c.run %}<span class="pill pill-{{ c.run.protocol.status | 
+lower }}">{{ c.run.protocol.status }}</span>{% else %}�?{% endif %}</td>{% endfor %}</tr>
+     {% for j in judges %}
+     <tr class="judge-row" data-judge="{{ j.judge }}"><th>{{ j.name }} <span class="kind">{{ j.title }}</span></th>
+       {% for c in columns %}<td>
+         {% set ns = namespace(r=none) %}
+         {% if c.run %}{% for r in c.run.protocol.rulings %}{% if r.judge == j.judge %}{% set ns.r = r %}{% endif %}{% 
+endfor %}{% endif %}
+         {% if ns.r and ns.r.ruling %}<span class="verdict">{{ ns.r.ruling.verdict }}</span><span class="model">{{ 
+ns.r.model }}</span>
+         {% elif ns.r %}<span class="failure-title">FAILED</span> <span class="note">{{ (ns.r.failure.kind if 
+ns.r.failure else "no output") | replace("_", " ") }}</span>
+-        {% else %}—{% endif %}
++        {% else %}�?{% endif %}
+       </td>{% endfor %}
+     </tr>
+     {% endfor %}
+     <tr><th>Models by role</th>{% for c in columns %}<td>{% if c.run and c.run.protocol.models %}
+       <ul class="version-models">{% for role, model in c.run.protocol.models.items() %}<li>{{ role }}: <span 
+class="model">{{ model }}</span></li>{% endfor %}</ul>
+-      <span class="note">{{ c.run.budget.models_used | length }} distinct model(s) called</span>{% else %}—{% endif 
+%}</td>{% endfor %}</tr>
+-    <tr><th>Calls</th>{% for c in columns %}<td>{{ c.run.budget.totals.calls if c.run else "—" }}</td>{% endfor 
+%}</tr>
+-    <tr><th>Tokens</th>{% for c in columns %}<td>{% if c.run %}{% set t = c.run.budget.totals %}{{ t.prompt_tokens }} 
++ {{ t.completion_tokens }} = {{ t.total_tokens }}{% else %}—{% endif %}</td>{% endfor %}</tr>
+-    <tr><th>Cost</th>{% for c in columns %}<td>{% if c.run %}${{ "%.6f" | format(c.run.budget.totals.cost_usd) }}{% 
+else %}—{% endif %}</td>{% endfor %}</tr>
+-    <tr><th>Time</th>{% for c in columns %}<td>{% if c.run %}{% set t = c.run.budget.totals %}{{ "%.1f" | 
+format(t.latency_ms / 1000) }} s model{% if t.wall_time_ms is not none %} · {{ "%.1f" | format(t.wall_time_ms / 1000) 
+}} s wall{% endif %}{% else %}—{% endif %}</td>{% endfor %}</tr>
++      <span class="note">{{ c.run.budget.models_used | length }} distinct model(s) called</span>{% else %}�?{% endif 
+%}</td>{% endfor %}</tr>
++    <tr><th>Calls</th>{% for c in columns %}<td>{{ c.run.budget.totals.calls if c.run else "�?" }}</td>{% endfor 
+%}</tr>
++    <tr><th>Tokens</th>{% for c in columns %}<td>{% if c.run %}{% set t = c.run.budget.totals %}{{ t.prompt_tokens }} 
++ {{ t.completion_tokens }} = {{ t.total_tokens }}{% else %}�?{% endif %}</td>{% endfor %}</tr>
++    <tr><th>Cost</th>{% for c in columns %}<td>{% if c.run %}${{ "%.6f" | format(c.run.budget.totals.cost_usd) }}{% 
+else %}�?{% endif %}</td>{% endfor %}</tr>
++    <tr><th>Time</th>{% for c in columns %}<td>{% if c.run %}{% set t = c.run.budget.totals %}{{ "%.1f" | 
+format(t.latency_ms / 1000) }} s model{% if t.wall_time_ms is not none %} � {{ "%.1f" | format(t.wall_time_ms / 1000) 
+}} s wall{% endif %}{% else %}�?{% endif %}</td>{% endfor %}</tr>
+   </tbody>
+ </table>
+ </div>
++{% endif %}
+ <p class="note">Read each run's protocol for the reasons behind every ruling. The judgment is yours.</p>
+ {% endblock %}
+
+
+timestamp=2026-12-25T12:23:42.091Z level=INFO run=d40a109b message=tracking 
+hash=6d4ae5d97177d231e7f903bd157ac6f92bf36d33 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-25T12:23:42.596Z level=INFO run=d40a109b message=loop session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 
+step=7
+timestamp=2026-12-25T12:23:42.975Z level=INFO run=d40a109b message=tracking 
+hash=6d4ae5d97177d231e7f903bd157ac6f92bf36d33 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-25T12:23:43.015Z level=INFO run=d40a109b message=process session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 
+messageID=msg_2ad28330a001aXChJA6iPshztG
+timestamp=2026-12-25T12:23:43.017Z level=INFO run=d40a109b message=stream providerID=opencode modelID=big-pickle 
+session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 small=false agent=build mode=primary
+timestamp=2026-12-25T12:23:43.022Z level=INFO run=d40a109b message="llm runtime selected" llm.runtime=ai-sdk 
+llm.provider=opencode llm.model=big-pickle
+timestamp=2026-12-25T12:23:49.368Z level=INFO run=d40a109b message="resolved path" 
+arg="\"src\\tribunal\\web\\templates\\compare.html\"" 
+resolved="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\src\\tribunal\\web\\templates\\compare.html"
+timestamp=2026-12-25T12:23:49.369Z level=INFO run=d40a109b message="resolved path" 
+arg="\"src\\tribunal\\web\\templates\\compare.html\"" 
+resolved="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\src\\tribunal\\web\\templates\\compare.html"
+timestamp=2026-12-25T12:23:49.370Z level=INFO run=d40a109b message=evaluated permission=bash pattern="Get-Content 
+-LiteralPath \"src\\tribunal\\web\\templates\\compare.html\" -Raw" action.permission=* action.action=allow 
+action.pattern=*
+timestamp=2026-12-25T12:23:49.370Z level=INFO run=d40a109b message=evaluated permission=bash pattern="Select-Object 
+-First 1" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-25T12:23:49.370Z level=INFO run=d40a109b message=evaluated permission=bash pattern=Out-Null 
+action.permission=* action.action=allow action.pattern=*
+$ Get-Content -LiteralPath "src\tribunal\web\templates\compare.html" -Raw | Select-Object -First 1 | Out-Null; 
+(Get-Content -LiteralPath "src\tribunal\web\templates\compare.html" -Raw).Substring(0,400)
+{% extends "base.html" %}
+{% block title %}Compare versions ��� {{ case_id }} ��� Tribunal{% endblock %}
+{% block content %}
+<h1>Compare versions ��� {{ case_id }}</h1>
+<p class="note">The latest Version 1 run and the latest Version 2 run of this case, next to each other. Each judge's 
+verdict
+  is shown on its own. This page does not count, combine or score verdicts, within a run or across version
+
+timestamp=2026-12-25T12:23:50.563Z level=INFO run=d40a109b message=tracking 
+hash=6d4ae5d97177d231e7f903bd157ac6f92bf36d33 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-25T12:23:50.883Z level=INFO run=d40a109b message=loop session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 
+step=8
+timestamp=2026-12-25T12:23:51.221Z level=INFO run=d40a109b message=tracking 
+hash=6d4ae5d97177d231e7f903bd157ac6f92bf36d33 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-25T12:23:51.242Z level=INFO run=d40a109b message=process session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 
+messageID=msg_2ad285367001l9cHh7rrsrTs1r
+timestamp=2026-12-25T12:23:51.243Z level=INFO run=d40a109b message=stream providerID=opencode modelID=big-pickle 
+session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 small=false agent=build mode=primary
+timestamp=2026-12-25T12:23:51.245Z level=INFO run=d40a109b message="llm runtime selected" llm.runtime=ai-sdk 
+llm.provider=opencode llm.model=big-pickle
+timestamp=2026-12-25T12:24:08.980Z level=INFO run=d40a109b message="resolved path" 
+arg="\"src\\tribunal\\web\\templates\\compare.html\"" 
+resolved="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\src\\tribunal\\web\\templates\\compare.html"
+timestamp=2026-12-25T12:24:08.981Z level=INFO run=d40a109b message="resolved path" arg=UTF8 
+resolved="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\UTF8"
+timestamp=2026-12-25T12:24:08.982Z level=INFO run=d40a109b message=evaluated permission=bash pattern="Set-Content 
+-LiteralPath \"src\\tribunal\\web\\templates\\compare.html\" -Encoding UTF8" action.permission=* action.action=allow 
+action.pattern=*
+$ @'
+{% extends "base.html" %}
+{% block title %}Compare versions — {{ case_id }} — Tribunal{% endblock %}
+{% block content %}
+<h1>Compare versions — {{ case_id }}</h1>
+<p class="note">The latest Version 1 run and the latest Version 2 run of this case, next to each other. Each judge's 
+verdict
+  is shown on its own. This page does not count, combine or score verdicts, within a run or across versions.</p>
+
+{% if not columns[0].run and not columns[1].run %}
+<div class="card empty-state">
+  <p><strong>No runs of this case yet.</strong></p>
+  <p>There are no Version 1 or Version 2 runs of {{ case_id }} to compare yet.</p>
+  <p><a class="button" href="/case/{{ case_id }}">Run this case</a></p>
+</div>
+{% else %}
+<div class="card table-wrap">
+<table class="compare">
+  <thead>
+    <tr><th></th>{% for c in columns %}<th data-version="{{ c.version }}">{{ c.label }}<span class="kind">{{ 
+c.full_label }}</span></th>{% endfor %}</tr>
+  </thead>
+  <tbody>
+    <tr><th>Run</th>{% for c in columns %}<td>{% if c.run %}<a href="/runs/{{ c.run.protocol.run_id }}">{{ 
+c.run.protocol.run_id }}</a>{% else %}<span class="empty">No {{ c.label }} run of this case yet.</span>{% endif 
+%}</td>{% endfor %}</tr>
+    <tr><th>Status</th>{% for c in columns %}<td>{% if c.run %}<span class="pill pill-{{ c.run.protocol.status | lower 
+}}">{{ c.run.protocol.status }}</span>{% else %}—{% endif %}</td>{% endfor %}</tr>
+    {% for j in judges %}
+    <tr class="judge-row" data-judge="{{ j.judge }}"><th>{{ j.name }} <span class="kind">{{ j.title }}</span></th>
+      {% for c in columns %}<td>
+        {% set ns = namespace(r=none) %}
+        {% if c.run %}{% for r in c.run.protocol.rulings %}{% if r.judge == j.judge %}{% set ns.r = r %}{% endif %}{% 
+endfor %}{% endif %}
+        {% if ns.r and ns.r.ruling %}<span class="verdict">{{ ns.r.ruling.verdict }}</span><span class="model">{{ 
+ns.r.model }}</span>
+        {% elif ns.r %}<span class="failure-title">FAILED</span> <span class="note">{{ (ns.r.failure.kind if 
+ns.r.failure else "no output") | replace("_", " ") }}</span>
+        {% else %}—{% endif %}
+      </td>{% endfor %}
+    </tr>
+    {% endfor %}
+    <tr><th>Models by role</th>{% for c in columns %}<td>{% if c.run and c.run.protocol.models %}
+      <ul class="version-models">{% for role, model in c.run.protocol.models.items() %}<li>{{ role }}: <span 
+class="model">{{ model }}</span></li>{% endfor %}</ul>
+      <span class="note">{{ c.run.budget.models_used | length }} distinct model(s) called</span>{% else %}—{% endif 
+%}</td>{% endfor %}</tr>
+    <tr><th>Calls</th>{% for c in columns %}<td>{{ c.run.budget.totals.calls if c.run else "—" }}</td>{% endfor %}</tr>
+    <tr><th>Tokens</th>{% for c in columns %}<td>{% if c.run %}{% set t = c.run.budget.totals %}{{ t.prompt_tokens }} 
++ {{ t.completion_tokens }} = {{ t.total_tokens }}{% else %}—{% endif %}</td>{% endfor %}</tr>
+    <tr><th>Cost</th>{% for c in columns %}<td>{% if c.run %}${{ "%.6f" | format(c.run.budget.totals.cost_usd) }}{% 
+else %}—{% endif %}</td>{% endfor %}</tr>
+    <tr><th>Time</th>{% for c in columns %}<td>{% if c.run %}{% set t = c.run.budget.totals %}{{ "%.1f" | 
+format(t.latency_ms / 1000) }} s model{% if t.wall_time_ms is not none %} · {{ "%.1f" | format(t.wall_time_ms / 1000) 
+}} s wall{% endif %}{% else %}—{% endif %}</td>{% endfor %}</tr>
+  </tbody>
+</table>
+</div>
+{% endif %}
+<p class="note">Read each run's protocol for the reasons behind every ruling. The judgment is yours.</p>
+{% endblock %}
+'@ | Set-Content -LiteralPath "src\tribunal\web\templates\compare.html" -Encoding UTF8
+(no output)
+
+timestamp=2026-12-25T12:24:10.332Z level=INFO run=d40a109b message=tracking 
+hash=5bd3699596d9c69640abdadb539f53e9cd8859f4 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-25T12:24:10.813Z level=INFO run=d40a109b message=loop session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 
+step=9
+timestamp=2026-12-25T12:24:11.188Z level=INFO run=d40a109b message=tracking 
+hash=5bd3699596d9c69640abdadb539f53e9cd8859f4 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-25T12:24:11.214Z level=INFO run=d40a109b message=process session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 
+messageID=msg_2ad28a144001tJqidRRXVSToC5
+timestamp=2026-12-25T12:24:11.215Z level=INFO run=d40a109b message=stream providerID=opencode modelID=big-pickle 
+session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 small=false agent=build mode=primary
+timestamp=2026-12-25T12:24:11.218Z level=INFO run=d40a109b message="llm runtime selected" llm.runtime=ai-sdk 
+llm.provider=opencode llm.model=big-pickle
+timestamp=2026-12-25T12:24:24.396Z level=INFO run=d40a109b message=evaluated permission=edit 
+pattern="src\\tribunal\\web\\templates\\live.html" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-25T12:24:24.398Z level=INFO run=d40a109b message=formatting 
+file="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\src\\tribunal\\web\\templates\\live.html"
+timestamp=2026-12-25T12:24:24.407Z level=INFO run=d40a109b message="touching file" 
+file="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\src\\tribunal\\web\\templates\\live.html"
+← Edit src/tribunal/web/templates/live.html
+Index: C:\Users\acer\OneDrive\Desktop\Tribunal\tribunal\src\tribunal\web\templates\live.html
+===================================================================
+--- C:\Users\acer\OneDrive\Desktop\Tribunal\tribunal\src\tribunal\web\templates\live.html
++++ C:\Users\acer\OneDrive\Desktop\Tribunal\tribunal\src\tribunal\web\templates\live.html
+@@ -1,16 +1,18 @@
+ {% extends "base.html" %}
+-{% block title %}Running {{ case_id }} · Tribunal{% endblock %}
++{% block title %}Running {{ case_id }} — Tribunal{% endblock %}
+ {% block content %}
+ <h1>Running {{ case_id }}</h1>
+-<p class="note">Run <code>{{ run_id }}</code> · {{ version }} · Elapsed <span id="elapsed">0:00</span> · <span 
+id="run-state">running</span></p>
++<p class="note">Run <code>{{ run_id }}</code> — {{ version }} — Elapsed <span id="elapsed">0:00</span> — <span 
+id="run-state">running</span></p>
++<p class="note">A single call can take up to 4 minutes.</p>
+ 
+ <ol class="card progress" id="progress" data-run="{{ run_id }}" data-started="{{ started }}">
+   {% for r in roles %}
+   <li class="role-row" id="role-{{ r.id }}" data-status="waiting">
+     <span class="dot" aria-hidden="true"></span>
+-    <span class="who"><strong>{{ r.name }}</strong> <span class="kind">{{ r.kind }} · {{ r.detail }}</span></span>
++    <span class="who"><strong>{{ r.name }}</strong> <span class="kind">{{ r.kind }} — {{ r.detail }}</span></span>
+     <span class="status">waiting</span>
++    <span class="role-time" aria-label="time running"></span>
+     <span class="reason"></span>
+   </li>
+   {% endfor %}
+ </ol>
+
+
+timestamp=2026-12-25T12:24:25.230Z level=INFO run=d40a109b message=tracking 
+hash=5eee7400df583851c22b18fee0db6493a887e52b cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-25T12:24:25.688Z level=INFO run=d40a109b message=loop session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 
+step=10
+timestamp=2026-12-25T12:24:26.055Z level=INFO run=d40a109b message=tracking 
+hash=5eee7400df583851c22b18fee0db6493a887e52b cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-25T12:24:26.082Z level=INFO run=d40a109b message=process session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 
+messageID=msg_2ad28db5c001ZZtlRLE6pj4jJ5
+timestamp=2026-12-25T12:24:26.084Z level=INFO run=d40a109b message=stream providerID=opencode modelID=big-pickle 
+session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 small=false agent=build mode=primary
+timestamp=2026-12-25T12:24:26.088Z level=INFO run=d40a109b message="llm runtime selected" llm.runtime=ai-sdk 
+llm.provider=opencode llm.model=big-pickle
+timestamp=2026-12-25T12:24:39.309Z level=INFO run=d40a109b message="resolved path" 
+arg="\"src\\tribunal\\web\\static\\live.js\"" 
+resolved="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\src\\tribunal\\web\\static\\live.js"
+timestamp=2026-12-25T12:24:39.310Z level=INFO run=d40a109b message="resolved path" arg=UTF8 
+resolved="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\UTF8"
+timestamp=2026-12-25T12:24:39.310Z level=INFO run=d40a109b message=evaluated permission=bash pattern="Set-Content 
+-LiteralPath \"src\\tribunal\\web\\static\\live.js\" -Encoding UTF8" action.permission=* action.action=allow 
+action.pattern=*
+$ @'
+// Live progress for one run via Server-Sent Events (spec §7.1 step 3).
+(function () {
+  const list = document.getElementById("progress");
+  if (!list) return;
+  const runId = list.dataset.run;
+  const started = Number(list.dataset.started);
+  const elapsed = document.getElementById("elapsed");
+  const state = document.getElementById("run-state");
+  let finished = false;
+  const roleStarted = {}; // role id -> ms timestamp when it started running
+
+  function fmt(seconds) {
+    const s = Math.max(0, Math.floor(seconds));
+    return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+  }
+
+  function tick() {
+    const now = Date.now();
+    elapsed.textContent = fmt((now - started) / 1000);
+    Object.keys(roleStarted).forEach(function (id) {
+      const row = document.getElementById("role-" + id);
+      if (!row || row.dataset.status !== "running") return;
+      const t = row.querySelector(".role-time");
+      if (t) t.textContent = fmt((now - roleStarted[id]) / 1000);
+    });
+  }
+  const timer = setInterval(tick, 1000);
+  tick();
+
+  function setRole(id, status, reason) {
+    const row = document.getElementById("role-" + id);
+    if (!row) return;
+    if (status === "running" && !roleStarted[id]) roleStarted[id] = Date.now();
+    row.dataset.status = status;
+    row.querySelector(".status").textContent = status;
+    row.querySelector(".reason").textContent = reason || "";
+    const t = row.querySelector(".role-time");
+    if (t) {
+      if (status === "running") {
+        t.textContent = fmt((Date.now() - roleStarted[id]) / 1000);
+      } else if (status !== "running" && rowStartedHas(id)) {
+        // keep final elapsed visible (stopped)
+        t.textContent = t.textContent || "";
+      }
+    }
+    // when ended (done/failed) stop updating by leaving status != running; keep last shown time
+  }
+
+  function rowStartedHas(id) { return Object.prototype.hasOwnProperty.call(roleStarted, id); }
+
+  const source = new EventSource("/runs/" + encodeURIComponent(runId) + "/events");
+  const fallback = document.getElementById("fallback");
+  source.onopen = function () { fallback.hidden = true; };
+  source.onmessage = function (msg) {
+    fallback.hidden = true;
+    const ev = JSON.parse(msg.data);
+    if (ev.type === "role") setRole(ev.role, ev.status, ev.reason);
+    if (ev.type === "done") {
+      finished = true;
+      source.close();
+      clearInterval(timer);
+      tick();
+      // freeze running timers at their last value
+      Object.keys(roleStarted).forEach(function (id) {
+        const row = document.getElementById("role-" + id);
+        if (!row) return;
+        if (row.dataset.status === "running") {
+          row.dataset.status = "done";
+          row.querySelector(".status").textContent = "done";
+        }
+      });
+      state.textContent = "ended: " + ev.status;
+      state.className = "state-" + String(ev.status).toLowerCase();
+      setTimeout(function () { window.location.href = "/runs/" + encodeURIComponent(runId); }, 900);
+    }
+  };
+  // The browser retries a dropped connection by itself (readyState CONNECTING); say so instead of looking frozen.
+  source.onerror = function () {
+    if (!finished) fallback.hidden = false;
+  };
+})();
+'@ | Set-Content -LiteralPath "src\tribunal\web\static\live.js" -Encoding UTF8
+(no output)
+
+timestamp=2026-12-25T12:24:40.726Z level=INFO run=d40a109b message=tracking 
+hash=1e6a8b5d274d3ba182d1761ebbc1f1a515dd47ee cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-25T12:24:41.190Z level=INFO run=d40a109b message=loop session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 
+step=11
+timestamp=2026-12-25T12:24:41.516Z level=INFO run=d40a109b message=tracking 
+hash=1e6a8b5d274d3ba182d1761ebbc1f1a515dd47ee cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-25T12:24:41.539Z level=INFO run=d40a109b message=process session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 
+messageID=msg_2ad2917ed001mjPI4xj6W5cgFj
+timestamp=2026-12-25T12:24:41.541Z level=INFO run=d40a109b message=stream providerID=opencode modelID=big-pickle 
+session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 small=false agent=build mode=primary
+timestamp=2026-12-25T12:24:41.544Z level=INFO run=d40a109b message="llm runtime selected" llm.runtime=ai-sdk 
+llm.provider=opencode llm.model=big-pickle
+timestamp=2026-12-25T12:24:47.147Z level=INFO run=d40a109b message=evaluated permission=edit 
+pattern="src\\tribunal\\web\\static\\style.css" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-25T12:24:47.149Z level=INFO run=d40a109b message=formatting 
+file="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\src\\tribunal\\web\\static\\style.css"
+timestamp=2026-12-25T12:24:47.157Z level=INFO run=d40a109b message="touching file" 
+file="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\src\\tribunal\\web\\static\\style.css"
+← Edit src/tribunal/web/static/style.css
+Index: C:\Users\acer\OneDrive\Desktop\Tribunal\tribunal\src\tribunal\web\static\style.css
+===================================================================
+--- C:\Users\acer\OneDrive\Desktop\Tribunal\tribunal\src\tribunal\web\static\style.css
++++ C:\Users\acer\OneDrive\Desktop\Tribunal\tribunal\src\tribunal\web\static\style.css
+@@ -83,8 +83,11 @@
+ .role-row .kind { color: var(--muted); font-size: .85rem; }
+ .role-row .status { font-weight: 600; font-size: .9rem; }
+ .role-row .reason { grid-column: 2 / 4; color: var(--fail); font-size: .85rem; }
+ .role-row .reason:empty { display: none; }
++.role-row .role-time { color: var(--muted); font-size: .85rem; min-width: 3.5rem; text-align: right; 
+font-variant-numeric: tabular-nums; }
++.role-row .role-time:empty { visibility: hidden; }
++.empty-state { text-align: center; padding: 1.5rem 1rem; }
+ .role-row[data-status="running"] .dot { background: var(--accent); animation: pulse 1s infinite; }
+ .role-row[data-status="done"] .dot { background: var(--ok); }
+ .role-row[data-status="done"] .status { color: var(--ok); }
+ .role-row[data-status="failed"] .dot { background: var(--fail); }
+
+
+timestamp=2026-12-25T12:24:47.925Z level=INFO run=d40a109b message=tracking 
+hash=e630c87086bde32ea338f08bb02ca2c2258cb519 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-25T12:24:48.438Z level=INFO run=d40a109b message=loop session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 
+step=12
+timestamp=2026-12-25T12:24:48.821Z level=INFO run=d40a109b message=tracking 
+hash=e630c87086bde32ea338f08bb02ca2c2258cb519 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-25T12:24:48.851Z level=INFO run=d40a109b message=process session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 
+messageID=msg_2ad29343c001dJ8V0VWj4Y9IwG
+timestamp=2026-12-25T12:24:48.853Z level=INFO run=d40a109b message=stream providerID=opencode modelID=big-pickle 
+session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 small=false agent=build mode=primary
+timestamp=2026-12-25T12:24:48.857Z level=INFO run=d40a109b message="llm runtime selected" llm.runtime=ai-sdk 
+llm.provider=opencode llm.model=big-pickle
+timestamp=2026-12-25T12:25:13.909Z level=INFO run=d40a109b message=evaluated permission=edit 
+pattern="tests\\test_web.py" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-25T12:25:13.911Z level=INFO run=d40a109b message=formatting 
+file="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\tests\\test_web.py"
+timestamp=2026-12-25T12:25:13.922Z level=INFO run=d40a109b message="touching file" 
+file="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\tests\\test_web.py"
+← Edit tests/test_web.py
+Index: C:\Users\acer\OneDrive\Desktop\Tribunal\tribunal\tests\test_web.py
+===================================================================
+--- C:\Users\acer\OneDrive\Desktop\Tribunal\tribunal\tests\test_web.py
++++ C:\Users\acer\OneDrive\Desktop\Tribunal\tribunal\tests\test_web.py
+@@ -439,9 +439,12 @@
+ 
+ def test_compare_page_shows_latest_v1_and_v2_side_by_side_without_combining(tmp_path):
+     app, client = make(tmp_path)
+     html = client.get(f"/compare/{CASE}").text
+-    assert "No Version 1 run of this case yet." in html and "No Version 2 run of this case yet." in html
++    text = visible_text(html)
++    assert "No runs of this case yet." in text
++    assert f'href="/case/{CASE}"' in html
++    assert '<table class="compare">' not in html
+     v1_id, _ = _run_and_open(app, client, "v1-single")
+     time.sleep(1.1)
+     v2_id, _ = _run_and_open(app, client, "v2-seven")
+     html = client.get(f"/compare/{CASE}").text
+
+
+timestamp=2026-12-25T12:25:14.645Z level=INFO run=d40a109b message=tracking 
+hash=66d376536976de2df02fc0ad73e0c1809ad66c1e cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-25T12:25:15.193Z level=INFO run=d40a109b message=loop session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 
+step=13
+timestamp=2026-12-25T12:25:15.521Z level=INFO run=d40a109b message=tracking 
+hash=66d376536976de2df02fc0ad73e0c1809ad66c1e cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-25T12:25:15.548Z level=INFO run=d40a109b message=process session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 
+messageID=msg_2ad299cbe001VFnStGsUlGlqHN
+timestamp=2026-12-25T12:25:15.550Z level=INFO run=d40a109b message=stream providerID=opencode modelID=big-pickle 
+session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 small=false agent=build mode=primary
+timestamp=2026-12-25T12:25:15.553Z level=INFO run=d40a109b message="llm runtime selected" llm.runtime=ai-sdk 
+llm.provider=opencode llm.model=big-pickle
+timestamp=2026-12-25T12:25:27.187Z level=INFO run=d40a109b message=evaluated permission=edit 
+pattern="tests\\test_web.py" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-25T12:25:27.188Z level=INFO run=d40a109b message=formatting 
+file="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\tests\\test_web.py"
+timestamp=2026-12-25T12:25:27.197Z level=INFO run=d40a109b message="touching file" 
+file="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\tests\\test_web.py"
+← Edit tests/test_web.py
+Index: C:\Users\acer\OneDrive\Desktop\Tribunal\tribunal\tests\test_web.py
+===================================================================
+--- C:\Users\acer\OneDrive\Desktop\Tribunal\tribunal\tests\test_web.py
++++ C:\Users\acer\OneDrive\Desktop\Tribunal\tribunal\tests\test_web.py
+@@ -528,8 +528,32 @@
+     _, client = make(tmp_path)
+     assert client.get("/compare/NOPE-1").status_code == 404
+ 
+ 
++def test_compare_page_with_only_one_version_keeps_table_and_per_cell_message(tmp_path):
++    app, client = make(tmp_path)
++    v1_id, _ = _run_and_open(app, client, "v1-single")
++    html = client.get(f"/compare/{CASE}").text
++    text = visible_text(html)
++    assert '<table class="compare">' in html
++    assert f"/runs/{v1_id}" in html
++    assert "No Version 2 run of this case yet." in text
++    assert "No runs of this case yet." not in text
++    # the missing version's cells keep the per-cell placeholder
++    assert html.count("No Version 2 run of this case yet.") == 1
++
++
++def test_compare_page_no_runs_links_to_case(tmp_path):
++    _, client = make(tmp_path)
++    html = client.get(f"/compare/{CASE}").text
++    text = visible_text(html)
++    assert "No runs of this case yet." in text
++    assert "no Version 1 or Version 2 runs" in text
++    assert f'href="/case/{CASE}"' in html
++    assert "Run this case" in text
++    assert '<table class="compare">' not in html
++
++
+ def test_live_page_shows_the_version(tmp_path):
+     started = threading.Event()
+ 
+     def slow(role, messages, n):  # hold the first call so the live page is read while the run is active
+
+
+timestamp=2026-12-25T12:25:27.994Z level=INFO run=d40a109b message=tracking 
+hash=73668d022536db5770c755d6d24ea8b1cede9d61 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-25T12:25:28.513Z level=INFO run=d40a109b message=loop session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 
+step=14
+timestamp=2026-12-25T12:25:28.891Z level=INFO run=d40a109b message=tracking 
+hash=73668d022536db5770c755d6d24ea8b1cede9d61 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-25T12:25:28.919Z level=INFO run=d40a109b message=process session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 
+messageID=msg_2ad29d0c7001FzTHrI6X7hlYPt
+timestamp=2026-12-25T12:25:28.920Z level=INFO run=d40a109b message=stream providerID=opencode modelID=big-pickle 
+session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 small=false agent=build mode=primary
+timestamp=2026-12-25T12:25:28.922Z level=INFO run=d40a109b message="llm runtime selected" llm.runtime=ai-sdk 
+llm.provider=opencode llm.model=big-pickle
+timestamp=2026-12-25T12:25:56.509Z level=INFO run=d40a109b message="resolved path" 
+arg="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" 
+resolved="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal"
+timestamp=2026-12-25T12:25:56.510Z level=INFO run=d40a109b message=evaluated permission=bash 
+pattern=".venv\\Scripts\\python -m pytest -q 2>&1" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-25T12:25:56.510Z level=INFO run=d40a109b message=evaluated permission=bash pattern="Select-Object 
+-Last 40" action.permission=* action.action=allow action.pattern=*
+$ cd C:\Users\acer\OneDrive\Desktop\Tribunal\tribunal; .venv\Scripts\python -m pytest -q 2>&1 | Select-Object 
+-Last 40
+........................................................................ [ 39%]
+........................................................................ [ 78%]
+........................................                                 [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\starlette\testclient.py:40
+  C:\Users\acer\OneDrive\Desktop\Tribunal\tribunal\.venv\Lib\site-packages\starlette\testclient.py:40: 
+DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+184 passed, 1 warning in 15.58s
+
+timestamp=2026-12-25T12:26:15.580Z level=INFO run=d40a109b message=tracking 
+hash=73668d022536db5770c755d6d24ea8b1cede9d61 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-25T12:26:15.907Z level=INFO run=d40a109b message=loop session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 
+step=15
+timestamp=2026-12-25T12:26:16.261Z level=INFO run=d40a109b message=tracking 
+hash=73668d022536db5770c755d6d24ea8b1cede9d61 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-25T12:26:16.281Z level=INFO run=d40a109b message=process session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 
+messageID=msg_2ad2a89e9001sga31YadKKy4kE
+timestamp=2026-12-25T12:26:16.282Z level=INFO run=d40a109b message=stream providerID=opencode modelID=big-pickle 
+session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 small=false agent=build mode=primary
+timestamp=2026-12-25T12:26:16.285Z level=INFO run=d40a109b message="llm runtime selected" llm.runtime=ai-sdk 
+llm.provider=opencode llm.model=big-pickle
+timestamp=2026-12-25T12:26:48.007Z level=INFO run=d40a109b message=evaluated permission=edit 
+pattern="src\\tribunal\\web\\static\\live.js" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-25T12:26:48.009Z level=INFO run=d40a109b message=formatting 
+file="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\src\\tribunal\\web\\static\\live.js"
+timestamp=2026-12-25T12:26:48.016Z level=INFO run=d40a109b message="touching file" 
+file="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\src\\tribunal\\web\\static\\live.js"
+← Edit src/tribunal/web/static/live.js
+Index: C:\Users\acer\OneDrive\Desktop\Tribunal\tribunal\src\tribunal\web\static\live.js
+===================================================================
+--- C:\Users\acer\OneDrive\Desktop\Tribunal\tribunal\src\tribunal\web\static\live.js
++++ C:\Users\acer\OneDrive\Desktop\Tribunal\tribunal\src\tribunal\web\static\live.js
+@@ -58,18 +58,9 @@
+ if (ev.type === "done") {
+   finished = true;
+   source.close();
+   clearInterval(timer);
+-  tick();
+-  // freeze running timers at their last value
+-  Object.keys(roleStarted).forEach(function (id) {
+-    const row = document.getElementById("role-" + id);
+-    if (!row) return;
+-    if (row.dataset.status === "running") {
+-      row.dataset.status = "done";
+-      row.querySelector(".status").textContent = "done";
+-    }
+-  });
++  tick(); // render final elapsed times, then stop
+   state.textContent = "ended: " + ev.status;
+   state.className = "state-" + String(ev.status).toLowerCase();
+   setTimeout(function () { window.location.href = "/runs/" + encodeURIComponent(runId); }, 900);
+ }
+
+
+timestamp=2026-12-25T12:26:48.704Z level=INFO run=d40a109b message=tracking 
+hash=4a08571627b7af0dd68e574d0218c32d1b583041 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-25T12:26:49.142Z level=INFO run=d40a109b message=loop session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 
+step=16
+timestamp=2026-12-25T12:26:49.455Z level=INFO run=d40a109b message=tracking 
+hash=4a08571627b7af0dd68e574d0218c32d1b583041 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-25T12:26:49.480Z level=INFO run=d40a109b message=process session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 
+messageID=msg_2ad2b0bbc001pH2NBxzf3FreOU
+timestamp=2026-12-25T12:26:49.481Z level=INFO run=d40a109b message=stream providerID=opencode modelID=big-pickle 
+session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 small=false agent=build mode=primary
+timestamp=2026-12-25T12:26:49.484Z level=INFO run=d40a109b message="llm runtime selected" llm.runtime=ai-sdk 
+llm.provider=opencode llm.model=big-pickle
+timestamp=2026-12-25T12:27:23.066Z level=INFO run=d40a109b message=evaluated permission=edit 
+pattern="tests\\test_web.py" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-25T12:27:23.069Z level=INFO run=d40a109b message=formatting 
+file="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\tests\\test_web.py"
+timestamp=2026-12-25T12:27:23.076Z level=INFO run=d40a109b message="touching file" 
+file="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal\\tests\\test_web.py"
+← Edit tests/test_web.py
+Index: C:\Users\acer\OneDrive\Desktop\Tribunal\tribunal\tests\test_web.py
+===================================================================
+--- C:\Users\acer\OneDrive\Desktop\Tribunal\tribunal\tests\test_web.py
++++ C:\Users\acer\OneDrive\Desktop\Tribunal\tribunal\tests\test_web.py
+@@ -567,8 +567,26 @@
+     assert "Version 2 (v2-seven" in html and html.count('class="role-row"') == 7
+     wait_done(app, run_id)
+ 
+ 
++def test_live_page_shows_per_role_timer_and_four_minute_note(tmp_path):
++    started = threading.Event()
++
++    def slow(role, messages, n):
++        started.wait(5)
++        return default_responder(role, messages, n)
++
++    app, client = make(tmp_path, responder=slow)
++    run_id = start_run(app, client, "v1-single")
++    html = client.get(f"/runs/{run_id}/live").text
++    started.set()
++    assert "A single call can take up to 4 minutes." in visible_text(html)
++    assert html.count("A single call can take up to 4 minutes.") == 1
++    assert html.count('class="role-time"') == 7
++    assert 'data-status="waiting"' in html
++    wait_done(app, run_id)
++
++
+ # --------------------------------------------------------------------------- design review fixes (DESIGN_REVIEW.md)
+ 
+ 
+ def test_budget_stop_card_explains_itself_and_does_not_just_say_run_again(tmp_path):
+
+
+timestamp=2026-12-25T12:27:23.808Z level=INFO run=d40a109b message=tracking 
+hash=836273a3e76f80933514d7491f39d21c67a5d3d1 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-25T12:27:24.284Z level=INFO run=d40a109b message=loop session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 
+step=17
+timestamp=2026-12-25T12:27:24.612Z level=INFO run=d40a109b message=tracking 
+hash=836273a3e76f80933514d7491f39d21c67a5d3d1 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-25T12:27:24.635Z level=INFO run=d40a109b message=process session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 
+messageID=msg_2ad2b9502001ocgOTXAPEUh5n6
+timestamp=2026-12-25T12:27:24.636Z level=INFO run=d40a109b message=stream providerID=opencode modelID=big-pickle 
+session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 small=false agent=build mode=primary
+timestamp=2026-12-25T12:27:24.638Z level=INFO run=d40a109b message="llm runtime selected" llm.runtime=ai-sdk 
+llm.provider=opencode llm.model=big-pickle
+timestamp=2026-12-25T12:27:28.758Z level=INFO run=d40a109b message="resolved path" 
+arg="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" 
+resolved="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal"
+timestamp=2026-12-25T12:27:28.759Z level=INFO run=d40a109b message=evaluated permission=bash 
+pattern=".venv\\Scripts\\python -m pytest -q 2>&1" action.permission=* action.action=allow action.pattern=*
+timestamp=2026-12-25T12:27:28.759Z level=INFO run=d40a109b message=evaluated permission=bash pattern="Select-Object 
+-Last 10" action.permission=* action.action=allow action.pattern=*
+$ cd C:\Users\acer\OneDrive\Desktop\Tribunal\tribunal; .venv\Scripts\python -m pytest -q 2>&1 | Select-Object 
+-Last 10
+........................................................................ [ 38%]
+........................................................................ [ 77%]
+.........................................                                [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\starlette\testclient.py:40
+  C:\Users\acer\OneDrive\Desktop\Tribunal\tribunal\.venv\Lib\site-packages\starlette\testclient.py:40: 
+DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+185 passed, 1 warning in 15.45s
+
+timestamp=2026-12-25T12:27:46.924Z level=INFO run=d40a109b message=tracking 
+hash=836273a3e76f80933514d7491f39d21c67a5d3d1 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-25T12:27:47.245Z level=INFO run=d40a109b message=loop session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 
+step=18
+timestamp=2026-12-25T12:27:47.572Z level=INFO run=d40a109b message=tracking 
+hash=836273a3e76f80933514d7491f39d21c67a5d3d1 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-25T12:27:47.593Z level=INFO run=d40a109b message=process session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 
+messageID=msg_2ad2beeb5001e1qAsFK9SEcKg0
+timestamp=2026-12-25T12:27:47.594Z level=INFO run=d40a109b message=stream providerID=opencode modelID=big-pickle 
+session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 small=false agent=build mode=primary
+timestamp=2026-12-25T12:27:47.596Z level=INFO run=d40a109b message="llm runtime selected" llm.runtime=ai-sdk 
+llm.provider=opencode llm.model=big-pickle
+**Plan:** Fix D-4 in `compare.html` (empty-state card + `/case/<case>` link when neither version has a run; keep table/per-cell message when only one exists). Fix D-5 in `live.html`/`live.js`/`style.css` (one “up to 4 minutes” note; per-role `m:ss` timer updated every second, stops updating when role leaves `running`/on run end). Add fake-client web tests in `tests/test_web.py`. Only those 5 files touched.
+
+**Changes**
+- `compare.html`: when both columns lack runs, show clear “No runs of this case yet.” message + “Run this case” link to `/case/{{ case_id }}` (no dash table). Table remains for the one-run case.
+- `live.html`: added single 4-minute note and per-role `.role-time` slot.
+- `live.js`: tracks per-role start time; ticks running-role timers as `m:ss` every second; freezes on role end/run completion.
+- `style.css`: styles for `.role-time` and `.empty-state`.
+- `tests/test_web.py`: updated compare no-runs expectation; added tests for no-runs link/empty state, one-version-keeps-table, and live per-role timer + 4-minute note (fake client).
+
+**Tests:** `.venv/Scripts/python -m pytest -q` → `185 passed, 1 warning` (existing Starlette/anyio deprecation).
+timestamp=2026-12-25T12:28:14.599Z level=INFO run=d40a109b message=tracking 
+hash=836273a3e76f80933514d7491f39d21c67a5d3d1 cwd="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal" git="C:\\Use
+rs\\acer\\.local\\share\\opencode\\snapshot\\83e3aeb44a40227f00c5f03341a8725ef5be0abd\\84fac41b857ad34c76a8f265b5bbfa07
+f82df3bb"
+timestamp=2026-12-25T12:28:14.935Z level=INFO run=d40a109b message=loop session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6 
+step=19
+timestamp=2026-12-25T12:28:14.940Z level=INFO run=d40a109b message="exiting loop" 
+session.id=ses_d52da7ed0ffefEcfT8Z39Kl6o6
+timestamp=2026-12-25T12:28:14.973Z level=INFO run=d40a109b message="disposing instance" 
+directory="C:\\Users\\acer\\OneDrive\\Desktop\\Tribunal\\tribunal"

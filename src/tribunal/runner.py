@@ -156,7 +156,7 @@ class Runner:
             rec.started_at = now_iso()
         elif status in (DONE, ROLE_FAILED):
             rec.finished_at = now_iso()
-        self._emit("role", role=rec.id, kind=rec.kind, status=status,
+        self._emit("role", role=rec.id, kind=rec.kind, status=status, started_at=rec.started_at,
                    reason=rec.failure.message if rec.failure else None)
 
     # -- sequence

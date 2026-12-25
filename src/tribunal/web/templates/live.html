@@ -3,6 +3,7 @@
 {% block content %}
 <h1>Running {{ case_id }}</h1>
 <p class="note">Run <code>{{ run_id }}</code> · {{ version }} · Elapsed <span id="elapsed">0:00</span> · <span id="run-state">running</span></p>
+<p class="note">A single call can take up to 4 minutes.</p>
 
 <ol class="card progress" id="progress" data-run="{{ run_id }}" data-started="{{ started }}">
   {% for r in roles %}
@@ -10,6 +11,7 @@
     <span class="dot" aria-hidden="true"></span>
     <span class="who"><strong>{{ r.name }}</strong> <span class="kind">{{ r.kind }} · {{ r.detail }}</span></span>
     <span class="status">waiting</span>
+    <span class="role-time" aria-label="time running"></span>
     <span class="reason"></span>
   </li>
   {% endfor %}

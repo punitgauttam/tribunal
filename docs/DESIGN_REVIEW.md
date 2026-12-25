@@ -1,6 +1,6 @@
 # Design review of the interface (session 4)
 
-Review date: 25 Dec 2026. Reviewer: Claude Code. Two issues were fixed by OpenCode in T-17.
+Review date: 25 Dec 2026. Reviewer: Claude Code. Five issues were fixed by Claude Code; D-4 and D-5 were fixed by OpenCode in T-17 (see `docs/AUDIT_TRAIL.md`).
 
 Every page was checked against spec §7 and the course's two design tests:
 
@@ -47,12 +47,14 @@ Method: I read every template, the CSS and `live.js`, and the routes in `web/app
 ### D-4 · The compare page with no runs was an empty grid of dashes — fixed by OpenCode (T-17)
 - **Rule:** §7.4 (empty).
 - **Before:** on a fresh deployment, or after a redeploy, `/compare/TRB-JS-001` showed a table with "No Version 1 run of this case yet" in one cell and "—" in every other, and no judge rows at all. It neither said what to do nor linked to the run.
-- **After:** see T-17 below.
+- **After:** with no run of either version, the page shows a card "No runs of this case yet. There are no Version 1 or Version 2 runs of TRB-JS-001 to compare yet." with a **Run this case** button to `/case/TRB-JS-001`, and no table. With one version only, the table stays, and the missing version's cells keep "No Version 2 run of this case yet."
+- **Tests (OpenCode):** `test_compare_page_no_runs_links_to_case`, `test_compare_page_with_only_one_version_keeps_table_and_per_cell_message`, and the updated first assertions of `test_compare_page_shows_latest_v1_and_v2_side_by_side_without_combining`.
 
 ### D-5 · A running role gave no sign of time, so a slow call looked frozen (live page) — fixed by OpenCode (T-17)
 - **Rule:** §7.4 (slow: "live progress per role, never a blank page").
 - **Before:** a role showed only "running" for as long as its call lasted, up to 240 s (D-008). The page showed only the total elapsed time, so a long call looked the same as a hung page.
-- **After:** see T-17 below.
+- **After:** the page says once, "A single call can take up to 4 minutes." Each running role shows its own time running (m:ss), updated every second, which stops when the role ends. In review, Claude Code made the time count from the server's start time of the role (`started_at`, now in every role event), not from when the browser heard of it. A page opened mid-run therefore shows the true time instead of 0:00.
+- **Tests:** `test_live_page_shows_per_role_timer_and_four_minute_note` (OpenCode); `test_role_events_carry_the_server_start_time_for_the_live_timer` (Claude Code).
 
 ### D-6 · History did not admit that it is lost on restart — fixed by Claude Code
 - **Rule:** legible (admits).
@@ -73,3 +75,10 @@ Method: I read every template, the CSS and `live.js`, and the routes in `web/app
 - **Wrong paths (§7.1):** each has its own error page with a red banner, the words "No run was started", and a way back. Covered by tests: no key, run in progress (button disabled and a 409 page), no or unknown version, v2 with a shared model, invalid pasted sheet, valid sheet without profiles.
 - **A failure looks like a failure:** failure cards are red-bordered, start with "FAILED — <role>", and take the place of the missing output. A FAILED run's banner says "It produced no verdict", and the closing line becomes "Run the case again". PARTIAL is amber, never green.
 - **Not changed (polish, no rule broken):** the nav link "Compare versions" points to TRB-JS-001, the only case. Times in History are UTC, which the column heading says.
+
+## Problems found while reviewing OpenCode's T-17 change (fixed by Claude Code)
+
+- **A byte-order mark** (U+FEFF) at the start of `compare.html` and `live.js`. In a Jinja child template, text before `{% extends %}` is sent to the browser, so every compare page began with an invisible character before `<!DOCTYPE html>`, which can put browsers into quirks mode. Removed. `test_every_page_starts_with_the_doctype` now checks every page, and that no template, script or stylesheet starts with a BOM.
+- **Separators changed without being asked:** "·" became "—" in the compare and live titles and on the live page, which made them differ from the other pages. Restored.
+- **Dead code in `live.js`:** a branch that assigned a value to itself. Removed.
+- **The timer started when the browser heard of the role,** not when the role started. Fixed with `started_at` (see D-5).
