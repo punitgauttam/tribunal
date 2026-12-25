@@ -1,0 +1,33 @@
+== gate output in CI (pull_request run 51826148323) ==
+[FAIL] pytest: 1 failed, 187 passed, 1 warning in 8.72s
+[PASS] saved runs: 6 run(s) verified
+[PASS] links: 149 link(s) in 9 file(s)
+[PASS] hygiene: banned files: none; key-shaped strings: none; key in tracked files: not checked (key not set)
+MERGE GATE: FAIL
+
+== gh pr view 1 ==
+{"checks":[{"conclusion":"FAILURE","name":"gate","workflowName":"merge-gate"},{"conclusion":"FAILURE","name":"gate","workflowName":"merge-gate"}],"head":"74860d2","mergeStateStatus":"BLOCKED","mergeable":"MERGEABLE","number":1,"state":"OPEN"}
+
+== gh pr merge 1 --merge ==
+X Pull request punitgauttam/tribunal#1 is not mergeable: the base branch policy prohibits the merge.
+To have the pull request merged after all the requirements have been met, add the `--auto` flag.
+To use administrator privileges to immediately merge the pull request, add the `--admin` flag.
+exit 1
+
+== gh pr merge 1 --merge --admin (owner tries to bypass) ==
+GraphQL: Required status check "gate" is failing. (mergePullRequest)
+exit 1
+
+== git push origin proof/failing-gate:main (direct push to main) ==
+remote: error: GH006: Protected branch update failed for refs/heads/main.        
+remote: 
+remote: - Required status check "gate" is failing.        
+To https://github.com/punitgauttam/tribunal.git
+ ! [remote rejected] proof/failing-gate -> main (protected branch hook declined)
+error: failed to push some refs to 'https://github.com/punitgauttam/tribunal.git'
+exit 1
+
+== after closing ==
+{"closedAt":"2026-12-25T18:04:13Z","mergedAt":null,"state":"CLOSED"}
+main on GitHub: 5417511
+tests/test_gate_proof.py on main: not found (404)
