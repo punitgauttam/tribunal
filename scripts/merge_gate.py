@@ -38,8 +38,9 @@ def tracked() -> list[str]:
 
 def check_pytest() -> tuple[bool, str]:
     out = run([PY, "-m", "pytest", "-q"])
-    last = (out.stdout.strip().splitlines() or ["no output"])[-1]
-    return out.returncode == 0, last
+    lines = out.stdout.strip().splitlines() or ["no output"]
+    failed = [ln for ln in lines if ln.startswith(("FAILED ", "ERROR "))]
+    return out.returncode == 0, "\n  ".join([lines[-1]] + failed)  # name each failing test
 
 
 def check_runs() -> tuple[bool, str]:

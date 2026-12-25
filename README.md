@@ -100,6 +100,7 @@ Start here, in this order:
 | `docs/agent-logs/` | Console logs of the OpenCode turns |
 | `scripts/merge_gate.py` | The checks a change must pass before merge or deploy |
 | `.github/workflows/merge-gate.yml` | Runs the merge gate on every push and pull request, with no secrets (D-018) |
+| `docs/merge-gate-proof/` | Proof that `main` refuses a failing change: PR #1, a deliberately failing test, refused and closed unmerged |
 | `case/TRB-JS-001/` | Charge sheet, rules, output formats, advocate and judge profiles |
 | `config/models.yaml` | The two versions: which model each role uses, and the per-run cost cap |
 | `src/tribunal/` | Application code |
@@ -114,6 +115,7 @@ pip install -r requirements.txt
 cp .env.example .env               # then put your OpenRouter key in .env
 pytest -q                          # no network: tests use a fake model client
 python scripts/merge_gate.py        # pytest + verify every saved run + links + hygiene (also run by CI on every push and PR)
+# Changes to main: branch -> gh pr create -> the 'gate' check passes -> merge (main is protected, D-018)
 
 # one run from the command line (writes runs/<run_id>/)
 PYTHONPATH=src python -m tribunal run TRB-JS-001 --version v1-single   # or v2-seven
