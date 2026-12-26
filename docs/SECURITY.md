@@ -28,7 +28,7 @@ The main risk is **prompt injection**. Every role reads text from outside (a cha
 
 ## Least privilege
 
-- **Agents:** no tools, no network, no file access (move 2). Each role sees only what spec §4 gives it (sealed context; see `docs/COORDINATION.md`).
+- **Agents:** no tools, no network, no file access (move 2). Each role sees only what spec §4 gives it (sealed context: [`COORDINATION.md`](COORDINATION.md)).
 - **The web app:** no accounts and no admin pages. It writes only run folders and the SQLite index under `runs/`. Docs pages and the OpenAPI schema are switched off (`docs_url=None`, `openapi_url=None`).
 - **CI:** the merge-gate workflow has `permissions: contents: read` and no secrets. Tests use the fake client and never reach the network ([`../.github/workflows/merge-gate.yml`](../.github/workflows/merge-gate.yml), D-018).
 - **Changes:** `main` takes changes only through a pull request whose `gate` check passed, and that rule binds admins too (D-018, T-FINAL-6).
