@@ -96,6 +96,7 @@ Start here, in this order:
 | `docs/BUILD_PLAN.md` | The planned build turns |
 | `docs/EVIDENCE.md` | Every requirement mapped to the file, test or run that proves it |
 | `docs/VISION.md` | Product vision: user, primary usefulness, scope, next tests |
+| `docs/LESSONS.md` | Lessons from the record (audit trail, decisions, design review), each with what now enforces it; read by agents before every task |
 | `docs/DESIGN_REVIEW.md` | Interface review against spec §7, before and after per issue |
 | `docs/agent-logs/` | Console logs of the OpenCode turns |
 | `scripts/merge_gate.py` | The checks a change must pass before merge or deploy |
