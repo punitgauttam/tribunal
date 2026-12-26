@@ -1,6 +1,6 @@
 # AGENTS.md — context for coding agents
 
-Read this file and `docs/SPECIFICATION.md` before every task. The specification is the source of truth; if a task conflicts with it, stop and say so instead of guessing.
+Read this file, `docs/SPECIFICATION.md` and `docs/LESSONS.md` before every task. The specification is the source of truth; if a task conflicts with it, stop and say so instead of guessing.
 
 ## What this project is
 
@@ -36,7 +36,8 @@ Python 3.11+, FastAPI, Jinja2, vanilla JS, SQLite index, httpx, pytest, Render d
 3. Make the change. Add or update tests.
 4. Run `pytest -q`. Report what passed and what did not.
 5. Summarise what changed and why, in 3–6 lines, so it can go into the commit message and `docs/AUDIT_TRAIL.md`.
-6. Do not commit, push or deploy unless asked.
+6. Every change goes through a pull request; `main` is protected and refuses anything else (D-018). Work on a branch (`git switch -c <branch>`), commit there, and run `python scripts/merge_gate.py` locally. Then `git push -u origin <branch>`, open a PR with `gh pr create`, and wait for the `gate` check (`gh pr checks <n> --watch`). Merge only when it passes (`gh pr merge <n> --merge --delete-branch`). Never push to `main` directly, never bypass or weaken the gate, and never rewrite history. Deploying to Render stays a manual step for the team.
+7. Read `docs/LESSONS.md` before starting: it lists the mistakes already made here and what now prevents each. When a task's audit entry records a new mistake worth not repeating, add it there.
 
 ## Do not
 
