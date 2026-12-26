@@ -74,13 +74,14 @@ From the `budget.json` of every saved run of the two versions (all COMPLETE, cas
 | `run-20261224-063817` | Version 2 | local | 7 | 45 272 | 0.00374 | 225 s |
 | `run-20261224-074417` | Version 2 | deployed | 7 | 47 104 | 0.00480 | 200 s |
 | `run-20261225-174558` | Version 2 | deployed | 8 | 43 347 | 0.00376 | 171 s |
+| `run-20261226-155900` | Version 2 | deployed | 7 | 47 900 | 0.00389 | 313 s |
 
 - **Version 1** costs nothing: one free model (`nvidia/nemotron-3.5-super-vl:free`) plays all seven roles. It takes about 6 minutes, because every call goes to the same free model.
-- **Version 2** costs **$0.0041 on average** (range $0.0037–$0.0048) and takes about 3.3 minutes. By role over the three runs, the costs were:
+- **Version 2** costs **$0.0040 on average** (range $0.0037–$0.0048) and takes about 3.8 minutes (171–313 s; the two free models are the slowest calls). By role over the four runs, the costs were:
   - Jon Snow (`mistralai/mistral-5-flash`): $0.0010–$0.0019;
   - Judge A (`openai/gpt-6-luna`): $0.0010–$0.0012;
   - Tyrion: about $0.0006;
   - Judge B: about $0.0005–$0.0007;
   - Grey Worm: about $0.0005;
   - Daenerys and Judge C, on free models: $0.
-- The per-run cap of $0.25 is about 60 times the cost of a Version 2 run. The whole project, probes included, cost $0.0166 (T-FINAL-5).
+- The per-run cap of $0.25 is about 60 times the cost of a Version 2 run. The whole project, probes included, cost $0.0205 (T-22).
