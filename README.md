@@ -67,7 +67,7 @@ Start here, in this order:
 
 1. **[`docs/SPECIFICATION.md`](docs/SPECIFICATION.md)**: what the system must do (§4 the run, §7 the interface) and how each part is checked (§9). It is the source of truth. It changed four times: to v0.2 because of real-run evidence (D-008); to v0.3 for the paste box, the call-log download and two new checks (D-011 – D-013); to v0.4 for the two versions (D-014); and to v0.4.1 for paid models and the per-run cost cap (D-016).
 2. **[`AGENTS.md`](AGENTS.md)**: the context file the coding agent read before every turn: fixed points (one model client, every call logged, isolation, no merging, loud failures, secrets) and the workflow.
-3. **[`docs/BUILD_PLAN.md`](docs/BUILD_PLAN.md)**: the eight planned agent turns. **[`docs/VISION.md`](docs/VISION.md)**: who the Tribunal is for, its one primary usefulness, what it settled, and what real use should test next. **[`docs/DESIGN_REVIEW.md`](docs/DESIGN_REVIEW.md)**: the interface checked against spec §7, with the before and after of each fix.
+3. **[`docs/BUILD_PLAN.md`](docs/BUILD_PLAN.md)**: the eight planned agent turns. **[`docs/VISION.md`](docs/VISION.md)**: who the Tribunal is for, its one primary usefulness, what it settled, and what real use should test next. **[`docs/DESIGN_REVIEW.md`](docs/DESIGN_REVIEW.md)**: the interface checked against spec §7, with the before and after of each fix. **[`docs/SECURITY.md`](docs/SECURITY.md)**: where outside text enters, the four bounding moves against prompt injection, least privilege, secrets, dependencies, and what is still not solved.
 4. **[`docs/AUDIT_TRAIL.md`](docs/AUDIT_TRAIL.md)**: one entry per turn (T-01 to T-17, R-01, T-FINAL, T-FINAL-2, T-FINAL-3, T-FINAL-4; T-15 to T-17 by OpenCode, logs in [`docs/agent-logs/`](docs/agent-logs/)): spec section, what was asked, what was done, how it was checked (real `pytest` results), and the commit hash.
 5. **[`docs/DECISIONS.md`](docs/DECISIONS.md)**: every decision with its reason (D-001 to D-017), including model changes forced by rate limits, the old three-step arrangement (history), the two versions and how their models were chosen.
 6. **[`docs/runs/`](docs/runs/)**: real runs (protocol.md, protocol.json, budget.json; runs from 23 Dec on also calls.jsonl), model probes in `probes/`, COMPLETE, PARTIAL and FAILED, indexed in [`docs/runs/README.md`](docs/runs/README.md). [`docs/runs/verify_run.py`](docs/runs/verify_run.py) re-checks a run's formats, isolation, budget totals and secrets from its saved files.
@@ -96,6 +96,7 @@ Start here, in this order:
 | `docs/BUILD_PLAN.md` | The planned build turns |
 | `docs/EVIDENCE.md` | Every requirement mapped to the file, test or run that proves it |
 | `docs/VISION.md` | Product vision: user, primary usefulness, scope, next tests |
+| `docs/SECURITY.md` | Entry points for outside text, data blocks in prompts, no tools, output checks, secrets, open risks |
 | `docs/LESSONS.md` | Lessons from the record (audit trail, decisions, design review), each with what now enforces it; read by agents before every task |
 | `docs/DESIGN_REVIEW.md` | Interface review against spec §7, before and after per issue |
 | `docs/agent-logs/` | Console logs of the OpenCode turns |
